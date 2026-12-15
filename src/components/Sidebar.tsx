@@ -14,7 +14,8 @@ import {
   Activity,
   FileText,
   Layers,
-  Lock
+  Lock,
+  Server
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -26,6 +27,8 @@ interface SidebarProps {
 export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, pendingApprovalsCount }) => {
   const navItems = [
     { id: 'dashboard', label: 'Dashboard & Metrics', icon: LayoutDashboard },
+    { id: 'architecture', label: 'Phase 0 Architecture', icon: Layers },
+    { id: 'backend', label: 'Phase 1 Backend & DB', icon: Server },
     { id: 'agents', label: 'Agent Studio', icon: Bot },
     { id: 'workflows', label: 'Workflow Engine', icon: Workflow },
     { id: 'connectors', label: 'Connector Hub & Tools', icon: Layers },

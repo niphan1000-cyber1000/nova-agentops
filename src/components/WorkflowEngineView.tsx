@@ -37,12 +37,24 @@ export const WorkflowEngineView: React.FC<WorkflowEngineViewProps> = ({
 
   const selectedWorkflow = workflows.find((w) => w.id === selectedWorkflowId) || workflows[0];
 
-  const handleExecute = () => {
+  const handleExecute = async () => {
     setIsExecuting(true);
     onRunWorkflow(selectedWorkflow.id);
-    setTimeout(() => {
-      setIsExecuting(false);
-    }, 2000);
+    try {
+      const res = await fetch('/api/v1/workflows/execute', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ workflowId: selectedWorkflow.id, prompt: selectedWorkflow.description })
+      });
+      const data = await res.json();
+      console.log('LangGraph execution result:', data);
+    } catch (err) {
+      console.error('Workflow execution error:', err);
+    } finally {
+      setTimeout(() => {
+        setIsExecuting(false);
+      }, 1500);
+    }
   };
 
   return (

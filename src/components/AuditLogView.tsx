@@ -29,7 +29,15 @@ export const AuditLogView: React.FC<AuditLogViewProps> = ({ auditLogs }) => {
           <p className="text-xs text-slate-400">Cryptographically signed event ledger tracking every agent decision, tool invocation, and permission verification.</p>
         </div>
         <button
-          onClick={() => alert('Audit logs exported successfully as JSON & CSV ledger.')}
+          onClick={() => {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(auditLogs, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", `nova_audit_ledger_${Date.now()}.json`);
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+          }}
           className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2 cursor-pointer transition-all"
         >
           <Download className="w-4 h-4 text-cyan-400" />

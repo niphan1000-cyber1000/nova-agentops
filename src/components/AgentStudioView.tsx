@@ -6,6 +6,7 @@
 import React, { useState } from 'react';
 import { Agent } from '../types/agentops';
 import { Bot, Sliders, CheckCircle2, Wrench, Sparkles, Terminal, Play, Save, RefreshCw } from 'lucide-react';
+import { runAgentWithGemini } from '../services/geminiService';
 
 interface AgentStudioViewProps {
   agents: Agent[];
@@ -28,21 +29,22 @@ export const AgentStudioView: React.FC<AgentStudioViewProps> = ({ agents, onUpda
     setTimeout(() => setSuccessMessage(''), 3000);
   };
 
-  const handleTestAgent = () => {
+  const handleTestAgent = async () => {
     setIsTesting(true);
     setTestOutput('');
-    setTimeout(() => {
-      setIsTesting(false);
-      setTestOutput(
-        `[${selectedAgent.name} Execution Log]\n` +
-        `Model: ${selectedAgent.model} | Temp: ${selectedAgent.temperature} | MaxTokens: ${selectedAgent.maxTokens}\n` +
-        `Assigned Tools: ${selectedAgent.assignedTools.join(', ')}\n\n` +
-        `Analysis Result:\n` +
-        `- Requirement parsed successfully with strict security compliance.\n` +
-        `- Identified 3 potential threat vectors (Token replay, CSRF, Brute force).\n` +
-        `- Recommended mitigation: Implement sliding window rate limiter & secure httpOnly cookies.`
+    try {
+      const response = await runAgentWithGemini(
+        selectedAgent.systemPrompt,
+        testPrompt,
+        selectedAgent.model,
+        selectedAgent.temperature
       );
-    }, 1200);
+      setTestOutput(response);
+    } catch (err: any) {
+      setTestOutput(`Error executing Gemini agent: ${err.message || err}`);
+    } finally {
+      setIsTesting(false);
+    }
   };
 
   return (

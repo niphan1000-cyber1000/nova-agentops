@@ -14,6 +14,8 @@ import { HumanReviewView } from './components/HumanReviewView';
 import { EvaluationLabView } from './components/EvaluationLabView';
 import { MonitoringView } from './components/MonitoringView';
 import { AuditLogView } from './components/AuditLogView';
+import { ArchitectureView } from './components/ArchitectureView';
+import { BackendFoundationView } from './components/BackendFoundationView';
 import { PortfolioExportModal } from './components/PortfolioExportModal';
 
 import {
@@ -159,6 +161,8 @@ export default function App() {
                 onNavigate={setActiveTab}
               />
             )}
+            {activeTab === 'architecture' && <ArchitectureView />}
+            {activeTab === 'backend' && <BackendFoundationView />}
             {activeTab === 'agents' && <AgentStudioView agents={agents} onUpdateAgent={handleUpdateAgent} />}
             {activeTab === 'workflows' && (
               <WorkflowEngineView

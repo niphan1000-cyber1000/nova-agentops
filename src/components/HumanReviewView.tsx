@@ -72,14 +72,36 @@ export const HumanReviewView: React.FC<HumanReviewViewProps> = ({ pendingApprova
 
               <div className="flex items-center justify-end space-x-3 pt-3 border-t border-slate-800">
                 <button
-                  onClick={() => onReject(item.id)}
+                  onClick={async () => {
+                    try {
+                      await fetch('/api/v1/approvals/action', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ approvalId: item.id, action: 'REJECTED' })
+                      });
+                    } catch (err) {
+                      console.error(err);
+                    }
+                    onReject(item.id);
+                  }}
                   className="bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-1.5 cursor-pointer transition-all"
                 >
                   <XCircle className="w-4 h-4" />
                   <span>Reject & Abort Step</span>
                 </button>
                 <button
-                  onClick={() => onApprove(item.id)}
+                  onClick={async () => {
+                    try {
+                      await fetch('/api/v1/approvals/action', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ approvalId: item.id, action: 'APPROVED' })
+                      });
+                    } catch (err) {
+                      console.error(err);
+                    }
+                    onApprove(item.id);
+                  }}
                   className="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2 rounded-xl text-xs font-semibold flex items-center space-x-1.5 cursor-pointer transition-all shadow-lg shadow-emerald-500/20"
                 >
                   <CheckCircle2 className="w-4 h-4" />
