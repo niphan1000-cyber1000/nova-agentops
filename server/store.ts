@@ -5,6 +5,7 @@
 
 import fs from 'fs';
 import path from 'path';
+import { Pool } from 'pg';
 import type {
   Agent,
   AuditLog,
@@ -37,10 +38,15 @@ export interface NovaState {
   requestLatencies: number[];
   errorCount: number;
   totalRequests: number;
+  adminCredentialHash?: string;
 }
 
-const DATA_DIR = path.resolve(process.cwd(), '.nova-data');
-const STATE_FILE = path.join(DATA_DIR, 'state.json');
+function getStateFilePath(): string {
+  if (process.env.NOVA_STATE_FILE) {
+    return path.resolve(process.env.NOVA_STATE_FILE);
+  }
+  return path.resolve(process.cwd(), '.nova-data', 'state.json');
+}
 
 function cloneDefaults(): NovaState {
   return {
@@ -58,12 +64,66 @@ function cloneDefaults(): NovaState {
 }
 
 let cachedState: NovaState | null = null;
+let pgPool: Pool | null = null;
+let storageMode: 'postgresql' | 'local_json' = 'local_json';
+
+export function getStorageMode(): 'postgresql' | 'local_json' {
+  return storageMode;
+}
+
+export function resetInMemoryCacheForTests(): void {
+  cachedState = null;
+}
+
+export async function initStore(): Promise<void> {
+  const databaseUrl = process.env.DATABASE_URL?.trim();
+  if (!databaseUrl) {
+    storageMode = 'local_json';
+    loadState();
+    return;
+  }
+
+  try {
+    pgPool = new Pool({ connectionString: databaseUrl });
+    await pgPool.query(
+      `CREATE TABLE IF NOT EXISTS nova_platform_state (
+        id TEXT PRIMARY KEY,
+        state JSONB NOT NULL,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )`
+    );
+    const result = await pgPool.query<{ state: NovaState }>(
+      'SELECT state FROM nova_platform_state WHERE id = $1',
+      ['default']
+    );
+    if (result.rows.length > 0 && result.rows[0]?.state) {
+      const defaults = cloneDefaults();
+      cachedState = { ...defaults, ...result.rows[0].state };
+    } else {
+      cachedState = cloneDefaults();
+      await pgPool.query(
+        `INSERT INTO nova_platform_state (id, state)
+         VALUES ($1, $2::jsonb)
+         ON CONFLICT (id) DO UPDATE SET state = EXCLUDED.state, updated_at = NOW()`,
+        ['default', JSON.stringify(cachedState)]
+      );
+    }
+    storageMode = 'postgresql';
+    console.log('NOVA AgentOps persistence initialized on PostgreSQL.');
+  } catch (err) {
+    console.warn('PostgreSQL unavailable, falling back to local JSON store:', err);
+    pgPool = null;
+    storageMode = 'local_json';
+    loadState();
+  }
+}
 
 export function loadState(): NovaState {
   if (cachedState) return cachedState;
+  const stateFile = getStateFilePath();
   try {
-    if (fs.existsSync(STATE_FILE)) {
-      const raw = fs.readFileSync(STATE_FILE, 'utf-8');
+    if (fs.existsSync(stateFile)) {
+      const raw = fs.readFileSync(stateFile, 'utf-8');
       const parsed = JSON.parse(raw) as Partial<NovaState>;
       const defaults = cloneDefaults();
       cachedState = {
@@ -77,6 +137,7 @@ export function loadState(): NovaState {
         requestLatencies: parsed.requestLatencies ?? defaults.requestLatencies,
         errorCount: parsed.errorCount ?? defaults.errorCount,
         totalRequests: parsed.totalRequests ?? defaults.totalRequests,
+        adminCredentialHash: parsed.adminCredentialHash,
       };
       return cachedState;
     }
@@ -90,14 +151,33 @@ export function loadState(): NovaState {
 
 export function saveState(state: NovaState): void {
   cachedState = state;
+  if (pgPool && storageMode === 'postgresql') {
+    void pgPool
+      .query(
+        `INSERT INTO nova_platform_state (id, state, updated_at)
+         VALUES ($1, $2::jsonb, NOW())
+         ON CONFLICT (id) DO UPDATE SET state = EXCLUDED.state, updated_at = NOW()`,
+        ['default', JSON.stringify(state)]
+      )
+      .catch((err) => console.error('Failed to persist state to PostgreSQL:', err));
+    return;
+  }
+
+  const stateFile = getStateFilePath();
   try {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
+    const dir = path.dirname(stateFile);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
     }
-    fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2), 'utf-8');
+    fs.writeFileSync(stateFile, JSON.stringify(state, null, 2), 'utf-8');
   } catch (err) {
     console.warn('Failed to persist state to disk:', err);
   }
+}
+
+export function toPublicState(state: NovaState) {
+  const { adminCredentialHash: _omit, ...publicRest } = state;
+  return publicRest;
 }
 
 export function appendAuditLog(

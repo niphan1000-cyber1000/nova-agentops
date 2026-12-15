@@ -12,10 +12,19 @@ interface ReleaseCheck {
   detail: string;
 }
 
-export const EnterpriseReleaseView: React.FC = () => {
+interface EnterpriseReleaseViewProps {
+  authToken: string | null;
+  onAuthRequired: (reason?: string) => void;
+}
+
+export const EnterpriseReleaseView: React.FC<EnterpriseReleaseViewProps> = ({
+  authToken,
+  onAuthRequired,
+}) => {
   const [releaseStatus, setReleaseStatus] = useState<any>(null);
   const [verifying, setVerifying] = useState<boolean>(false);
   const [verificationResult, setVerificationResult] = useState<any>(null);
+  const [verifyError, setVerifyError] = useState<string>('');
 
   const fetchReleaseStatus = async () => {
     try {
@@ -34,13 +43,23 @@ export const EnterpriseReleaseView: React.FC = () => {
   const handleVerifyRelease = async () => {
     setVerifying(true);
     setVerificationResult(null);
+    setVerifyError('');
     try {
-      const res = await fetch('/api/v1/release/verify', { method: 'POST' });
+      const headers: Record<string, string> = {};
+      if (authToken) headers.Authorization = `Bearer ${authToken}`;
+      const res = await fetch('/api/v1/release/verify', { method: 'POST', headers });
       const data = await res.json();
-      setVerificationResult(data);
-      await fetchReleaseStatus();
-    } catch (err) {
-      console.error('Release verification failed', err);
+      if (!res.ok) {
+        if (res.status === 401) {
+          onAuthRequired('Sign in as Admin to sign off Release v1.0.0.');
+        }
+        setVerifyError(data.error || 'Release verification failed.');
+      } else {
+        setVerificationResult(data);
+        await fetchReleaseStatus();
+      }
+    } catch (err: any) {
+      setVerifyError(err.message || 'Release verification failed.');
     } finally {
       setVerifying(false);
     }
@@ -70,6 +89,13 @@ export const EnterpriseReleaseView: React.FC = () => {
       </div>
 
       {/* Release Status Grid */}
+      {verifyError && (
+        <div className="bg-red-500/10 border border-red-500/40 rounded-xl p-3 text-xs text-red-300 flex items-center gap-2">
+          <AlertTriangle className="w-4 h-4 shrink-0" />
+          <span>{verifyError}</span>
+        </div>
+      )}
+
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-3">
           <div className="flex items-center space-x-2 text-cyan-400">

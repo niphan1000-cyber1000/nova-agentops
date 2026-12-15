@@ -57,7 +57,7 @@ var require_main = __commonJS({
     var fs5 = __require("fs");
     var path6 = __require("path");
     var os2 = __require("os");
-    var crypto4 = __require("crypto");
+    var crypto5 = __require("crypto");
     var TIPS = [
       "\u25C8 encrypted .env [www.dotenvx.com]",
       "\u25C8 secrets for agents [www.dotenvx.com]",
@@ -301,7 +301,7 @@ var require_main = __commonJS({
       const authTag = ciphertext.subarray(-16);
       ciphertext = ciphertext.subarray(12, -16);
       try {
-        const aesgcm = crypto4.createDecipheriv("aes-256-gcm", key, nonce);
+        const aesgcm = crypto5.createDecipheriv("aes-256-gcm", key, nonce);
         aesgcm.setAuthTag(authTag);
         return `${aesgcm.update(ciphertext)}${aesgcm.final()}`;
       } catch (error3) {
@@ -14489,7 +14489,7 @@ var require_mime_types = __commonJS({
       }
       return exports.types[extension3] || false;
     }
-    function populateMaps(extensions, types3) {
+    function populateMaps(extensions, types4) {
       var preference = ["nginx", "apache", void 0, "iana"];
       Object.keys(db).forEach(function forEachMimeType(type) {
         var mime = db[type];
@@ -14500,14 +14500,14 @@ var require_mime_types = __commonJS({
         extensions[type] = exts;
         for (var i5 = 0; i5 < exts.length; i5++) {
           var extension3 = exts[i5];
-          if (types3[extension3]) {
-            var from = preference.indexOf(db[types3[extension3]].source);
+          if (types4[extension3]) {
+            var from = preference.indexOf(db[types4[extension3]].source);
             var to = preference.indexOf(mime.source);
-            if (types3[extension3] !== "application/octet-stream" && (from > to || from === to && types3[extension3].substr(0, 12) === "application/")) {
+            if (types4[extension3] !== "application/octet-stream" && (from > to || from === to && types4[extension3].substr(0, 12) === "application/")) {
               continue;
             }
           }
-          types3[extension3] = type;
+          types4[extension3] = type;
         }
       });
     }
@@ -14527,23 +14527,23 @@ var require_type_is = __commonJS({
     module.exports.match = mimeMatch;
     function typeis(value2, types_) {
       var i5;
-      var types3 = types_;
+      var types4 = types_;
       var val = tryNormalizeType(value2);
       if (!val) {
         return false;
       }
-      if (types3 && !Array.isArray(types3)) {
-        types3 = new Array(arguments.length - 1);
-        for (i5 = 0; i5 < types3.length; i5++) {
-          types3[i5] = arguments[i5 + 1];
+      if (types4 && !Array.isArray(types4)) {
+        types4 = new Array(arguments.length - 1);
+        for (i5 = 0; i5 < types4.length; i5++) {
+          types4[i5] = arguments[i5 + 1];
         }
       }
-      if (!types3 || !types3.length) {
+      if (!types4 || !types4.length) {
         return val;
       }
       var type;
-      for (i5 = 0; i5 < types3.length; i5++) {
-        if (mimeMatch(normalize4(type = types3[i5]), val)) {
+      for (i5 = 0; i5 < types4.length; i5++) {
+        if (mimeMatch(normalize4(type = types4[i5]), val)) {
           return type[0] === "+" || type.indexOf("*") !== -1 ? val : type;
         }
       }
@@ -14553,18 +14553,18 @@ var require_type_is = __commonJS({
       return req.headers["transfer-encoding"] !== void 0 || !isNaN(req.headers["content-length"]);
     }
     function typeofrequest(req, types_) {
-      var types3 = types_;
+      var types4 = types_;
       if (!hasbody(req)) {
         return null;
       }
       if (arguments.length > 2) {
-        types3 = new Array(arguments.length - 1);
-        for (var i5 = 0; i5 < types3.length; i5++) {
-          types3[i5] = arguments[i5 + 1];
+        types4 = new Array(arguments.length - 1);
+        for (var i5 = 0; i5 < types4.length; i5++) {
+          types4[i5] = arguments[i5 + 1];
         }
       }
       var value2 = req.headers["content-type"];
-      return typeis(value2, types3);
+      return typeis(value2, types4);
     }
     function normalize4(type) {
       if (typeof type !== "string") {
@@ -17519,7 +17519,7 @@ var require_stringify = __commonJS({
       return copy || value2;
     };
     var defaultFormat = formats["default"];
-    var defaults = {
+    var defaults2 = {
       addQueryPrefix: false,
       allowDots: false,
       allowEmptyArrays: false,
@@ -17578,14 +17578,14 @@ var require_stringify = __commonJS({
       }
       if (obj === null) {
         if (strictNullHandling) {
-          return formatter(encoder && !encodeValuesOnly ? encoder(prefix, defaults.encoder, charset, "key", format2) : prefix);
+          return formatter(encoder && !encodeValuesOnly ? encoder(prefix, defaults2.encoder, charset, "key", format2) : prefix);
         }
         obj = "";
       }
       if (isNonNullishPrimitive(obj) || utils.isBuffer(obj)) {
         if (encoder) {
-          var keyValue = encodeValuesOnly ? prefix : encoder(prefix, defaults.encoder, charset, "key", format2);
-          return [formatter(keyValue) + "=" + formatter(encoder(obj, defaults.encoder, charset, "value", format2))];
+          var keyValue = encodeValuesOnly ? prefix : encoder(prefix, defaults2.encoder, charset, "key", format2);
+          return [formatter(keyValue) + "=" + formatter(encoder(obj, defaults2.encoder, charset, "value", format2))];
         }
         return [formatter(prefix) + "=" + formatter(String(obj))];
       }
@@ -17597,7 +17597,7 @@ var require_stringify = __commonJS({
       if (generateArrayPrefix === "comma" && isArray2(obj)) {
         if (encoder) {
           obj = utils.maybeMap(obj, function(v2) {
-            return v2 == null ? v2 : encoder(v2, defaults.encoder, charset, "value", format2);
+            return v2 == null ? v2 : encoder(v2, defaults2.encoder, charset, "value", format2);
           });
         }
         objKeys = [{ value: obj.length > 0 ? obj.length === 1 && obj[0] == null ? null : utils.toCoercible(obj).join(",") : void 0 }];
@@ -17610,7 +17610,7 @@ var require_stringify = __commonJS({
       var encodedPrefix = String(prefix);
       var adjustedPrefix = commaRoundTrip && isArray2(obj) && obj.length === 1 ? encodedPrefix + "[]" : encodedPrefix;
       if (allowEmptyArrays && isArray2(obj) && obj.length === 0 && Object.keys(obj).length === 0) {
-        return formatter(encoder && !encodeValuesOnly ? encoder(adjustedPrefix, defaults.encoder, charset, "key", format2) : adjustedPrefix) + "[]";
+        return formatter(encoder && !encodeValuesOnly ? encoder(adjustedPrefix, defaults2.encoder, charset, "key", format2) : adjustedPrefix) + "[]";
       }
       sideChannel.set(object2, { depth: currentDepth, step });
       for (var j2 = 0; j2 < objKeys.length; ++j2) {
@@ -17653,7 +17653,7 @@ var require_stringify = __commonJS({
     };
     var normalizeStringifyOptions = function normalizeStringifyOptions2(opts) {
       if (!opts) {
-        return defaults;
+        return defaults2;
       }
       if (typeof opts.allowEmptyArrays !== "undefined" && typeof opts.allowEmptyArrays !== "boolean") {
         throw new TypeError("`allowEmptyArrays` option can only be `true` or `false`, when provided");
@@ -17664,7 +17664,7 @@ var require_stringify = __commonJS({
       if (opts.encoder !== null && typeof opts.encoder !== "undefined" && typeof opts.encoder !== "function") {
         throw new TypeError("Encoder has to be a function.");
       }
-      var charset = opts.charset || defaults.charset;
+      var charset = opts.charset || defaults2.charset;
       if (typeof opts.charset !== "undefined" && opts.charset !== "utf-8" && opts.charset !== "iso-8859-1") {
         throw new TypeError("The charset option must be either utf-8, iso-8859-1, or undefined");
       }
@@ -17676,7 +17676,7 @@ var require_stringify = __commonJS({
         format2 = opts.format;
       }
       var formatter = formats.formatters[format2];
-      var filter2 = defaults.filter;
+      var filter2 = defaults2.filter;
       if (typeof opts.filter === "function" || isArray2(opts.filter)) {
         filter2 = opts.filter;
       }
@@ -17686,33 +17686,33 @@ var require_stringify = __commonJS({
       } else if ("indices" in opts) {
         arrayFormat = opts.indices ? "indices" : "repeat";
       } else {
-        arrayFormat = defaults.arrayFormat;
+        arrayFormat = defaults2.arrayFormat;
       }
       if (typeof opts.commaRoundTrip !== "undefined" && typeof opts.commaRoundTrip !== "boolean") {
         throw new TypeError("`commaRoundTrip` must be a boolean, or absent");
       }
-      var allowDots = typeof opts.allowDots === "undefined" ? opts.encodeDotInKeys === true ? true : defaults.allowDots : !!opts.allowDots;
+      var allowDots = typeof opts.allowDots === "undefined" ? opts.encodeDotInKeys === true ? true : defaults2.allowDots : !!opts.allowDots;
       return {
-        addQueryPrefix: typeof opts.addQueryPrefix === "boolean" ? opts.addQueryPrefix : defaults.addQueryPrefix,
+        addQueryPrefix: typeof opts.addQueryPrefix === "boolean" ? opts.addQueryPrefix : defaults2.addQueryPrefix,
         allowDots,
-        allowEmptyArrays: typeof opts.allowEmptyArrays === "boolean" ? !!opts.allowEmptyArrays : defaults.allowEmptyArrays,
+        allowEmptyArrays: typeof opts.allowEmptyArrays === "boolean" ? !!opts.allowEmptyArrays : defaults2.allowEmptyArrays,
         arrayFormat,
         charset,
-        charsetSentinel: typeof opts.charsetSentinel === "boolean" ? opts.charsetSentinel : defaults.charsetSentinel,
+        charsetSentinel: typeof opts.charsetSentinel === "boolean" ? opts.charsetSentinel : defaults2.charsetSentinel,
         commaRoundTrip: !!opts.commaRoundTrip,
-        delimiter: typeof opts.delimiter === "undefined" ? defaults.delimiter : opts.delimiter,
-        depth: typeof opts.depth === "number" ? opts.depth : defaults.depth,
-        encode: typeof opts.encode === "boolean" ? opts.encode : defaults.encode,
-        encodeDotInKeys: typeof opts.encodeDotInKeys === "boolean" ? opts.encodeDotInKeys : defaults.encodeDotInKeys,
-        encoder: typeof opts.encoder === "function" ? opts.encoder : defaults.encoder,
-        encodeValuesOnly: typeof opts.encodeValuesOnly === "boolean" ? opts.encodeValuesOnly : defaults.encodeValuesOnly,
+        delimiter: typeof opts.delimiter === "undefined" ? defaults2.delimiter : opts.delimiter,
+        depth: typeof opts.depth === "number" ? opts.depth : defaults2.depth,
+        encode: typeof opts.encode === "boolean" ? opts.encode : defaults2.encode,
+        encodeDotInKeys: typeof opts.encodeDotInKeys === "boolean" ? opts.encodeDotInKeys : defaults2.encodeDotInKeys,
+        encoder: typeof opts.encoder === "function" ? opts.encoder : defaults2.encoder,
+        encodeValuesOnly: typeof opts.encodeValuesOnly === "boolean" ? opts.encodeValuesOnly : defaults2.encodeValuesOnly,
         filter: filter2,
         format: format2,
         formatter,
-        serializeDate: typeof opts.serializeDate === "function" ? opts.serializeDate : defaults.serializeDate,
-        skipNulls: typeof opts.skipNulls === "boolean" ? opts.skipNulls : defaults.skipNulls,
+        serializeDate: typeof opts.serializeDate === "function" ? opts.serializeDate : defaults2.serializeDate,
+        skipNulls: typeof opts.skipNulls === "boolean" ? opts.skipNulls : defaults2.skipNulls,
         sort: typeof opts.sort === "function" ? opts.sort : null,
-        strictNullHandling: typeof opts.strictNullHandling === "boolean" ? opts.strictNullHandling : defaults.strictNullHandling
+        strictNullHandling: typeof opts.strictNullHandling === "boolean" ? opts.strictNullHandling : defaults2.strictNullHandling
       };
     };
     module.exports = function(object2, opts) {
@@ -17839,7 +17839,7 @@ var require_parse = __commonJS({
       }
       return result;
     };
-    var defaults = {
+    var defaults2 = {
       allowDots: false,
       allowEmptyArrays: false,
       allowPrototypes: false,
@@ -18001,13 +18001,13 @@ var require_parse = __commonJS({
         var key;
         var val;
         if (pos === -1) {
-          key = options.decoder(part, defaults.decoder, charset, "key");
+          key = options.decoder(part, defaults2.decoder, charset, "key");
           if (key === null) {
             continue;
           }
           val = options.strictNullHandling ? null : "";
         } else {
-          key = options.decoder(part.slice(0, pos), defaults.decoder, charset, "key");
+          key = options.decoder(part.slice(0, pos), defaults2.decoder, charset, "key");
           if (key === null) {
             continue;
           }
@@ -18023,7 +18023,7 @@ var require_parse = __commonJS({
               isArray2(obj[key]) && (options.duplicates === "combine" || isEmptyBracketKey) ? obj[key].length : 0
             ),
             function(encodedVal) {
-              return options.decoder(encodedVal, defaults.decoder, charset, "value");
+              return options.decoder(encodedVal, defaults2.decoder, charset, "value");
             }
           );
         }
@@ -18176,7 +18176,7 @@ var require_parse = __commonJS({
     };
     var normalizeParseOptions = function normalizeParseOptions2(opts) {
       if (!opts) {
-        return defaults;
+        return defaults2;
       }
       if (typeof opts.allowEmptyArrays !== "undefined" && typeof opts.allowEmptyArrays !== "boolean") {
         throw new TypeError("`allowEmptyArrays` option can only be `true` or `false`, when provided");
@@ -18193,35 +18193,35 @@ var require_parse = __commonJS({
       if (typeof opts.throwOnLimitExceeded !== "undefined" && typeof opts.throwOnLimitExceeded !== "boolean") {
         throw new TypeError("`throwOnLimitExceeded` option must be a boolean");
       }
-      var charset = typeof opts.charset === "undefined" ? defaults.charset : opts.charset;
-      var duplicates = typeof opts.duplicates === "undefined" ? defaults.duplicates : opts.duplicates;
+      var charset = typeof opts.charset === "undefined" ? defaults2.charset : opts.charset;
+      var duplicates = typeof opts.duplicates === "undefined" ? defaults2.duplicates : opts.duplicates;
       if (duplicates !== "combine" && duplicates !== "first" && duplicates !== "last") {
         throw new TypeError("The duplicates option must be either combine, first, or last");
       }
-      var allowDots = typeof opts.allowDots === "undefined" ? opts.decodeDotInKeys === true ? true : defaults.allowDots : !!opts.allowDots;
+      var allowDots = typeof opts.allowDots === "undefined" ? opts.decodeDotInKeys === true ? true : defaults2.allowDots : !!opts.allowDots;
       return {
         allowDots,
-        allowEmptyArrays: typeof opts.allowEmptyArrays === "boolean" ? !!opts.allowEmptyArrays : defaults.allowEmptyArrays,
-        allowPrototypes: typeof opts.allowPrototypes === "boolean" ? opts.allowPrototypes : defaults.allowPrototypes,
-        allowSparse: typeof opts.allowSparse === "boolean" ? opts.allowSparse : defaults.allowSparse,
-        arrayLimit: typeof opts.arrayLimit === "number" ? opts.arrayLimit : defaults.arrayLimit,
+        allowEmptyArrays: typeof opts.allowEmptyArrays === "boolean" ? !!opts.allowEmptyArrays : defaults2.allowEmptyArrays,
+        allowPrototypes: typeof opts.allowPrototypes === "boolean" ? opts.allowPrototypes : defaults2.allowPrototypes,
+        allowSparse: typeof opts.allowSparse === "boolean" ? opts.allowSparse : defaults2.allowSparse,
+        arrayLimit: typeof opts.arrayLimit === "number" ? opts.arrayLimit : defaults2.arrayLimit,
         charset,
-        charsetSentinel: typeof opts.charsetSentinel === "boolean" ? opts.charsetSentinel : defaults.charsetSentinel,
-        comma: typeof opts.comma === "boolean" ? opts.comma : defaults.comma,
-        decodeDotInKeys: typeof opts.decodeDotInKeys === "boolean" ? opts.decodeDotInKeys : defaults.decodeDotInKeys,
-        decoder: typeof opts.decoder === "function" ? opts.decoder : defaults.decoder,
-        delimiter: typeof opts.delimiter === "string" || utils.isRegExp(opts.delimiter) ? opts.delimiter : defaults.delimiter,
+        charsetSentinel: typeof opts.charsetSentinel === "boolean" ? opts.charsetSentinel : defaults2.charsetSentinel,
+        comma: typeof opts.comma === "boolean" ? opts.comma : defaults2.comma,
+        decodeDotInKeys: typeof opts.decodeDotInKeys === "boolean" ? opts.decodeDotInKeys : defaults2.decodeDotInKeys,
+        decoder: typeof opts.decoder === "function" ? opts.decoder : defaults2.decoder,
+        delimiter: typeof opts.delimiter === "string" || utils.isRegExp(opts.delimiter) ? opts.delimiter : defaults2.delimiter,
         // eslint-disable-next-line no-implicit-coercion, no-extra-parens
-        depth: typeof opts.depth === "number" || opts.depth === false ? +opts.depth : defaults.depth,
+        depth: typeof opts.depth === "number" || opts.depth === false ? +opts.depth : defaults2.depth,
         duplicates,
         ignoreQueryPrefix: opts.ignoreQueryPrefix === true,
-        interpretNumericEntities: typeof opts.interpretNumericEntities === "boolean" ? opts.interpretNumericEntities : defaults.interpretNumericEntities,
-        parameterLimit: typeof opts.parameterLimit === "number" ? opts.parameterLimit : defaults.parameterLimit,
+        interpretNumericEntities: typeof opts.interpretNumericEntities === "boolean" ? opts.interpretNumericEntities : defaults2.interpretNumericEntities,
+        parameterLimit: typeof opts.parameterLimit === "number" ? opts.parameterLimit : defaults2.parameterLimit,
         parseArrays: opts.parseArrays !== false,
-        plainObjects: typeof opts.plainObjects === "boolean" ? opts.plainObjects : defaults.plainObjects,
-        strictDepth: typeof opts.strictDepth === "boolean" ? !!opts.strictDepth : defaults.strictDepth,
-        strictMerge: typeof opts.strictMerge === "boolean" ? !!opts.strictMerge : defaults.strictMerge,
-        strictNullHandling: typeof opts.strictNullHandling === "boolean" ? opts.strictNullHandling : defaults.strictNullHandling,
+        plainObjects: typeof opts.plainObjects === "boolean" ? opts.plainObjects : defaults2.plainObjects,
+        strictDepth: typeof opts.strictDepth === "boolean" ? !!opts.strictDepth : defaults2.strictDepth,
+        strictMerge: typeof opts.strictMerge === "boolean" ? !!opts.strictMerge : defaults2.strictMerge,
+        strictNullHandling: typeof opts.strictNullHandling === "boolean" ? opts.strictNullHandling : defaults2.strictNullHandling,
         throwOnLimitExceeded: typeof opts.throwOnLimitExceeded === "boolean" ? opts.throwOnLimitExceeded : false
       };
     };
@@ -19990,14 +19990,14 @@ var require_etag = __commonJS({
   "node_modules/etag/index.js"(exports, module) {
     "use strict";
     module.exports = etag;
-    var crypto4 = __require("crypto");
+    var crypto5 = __require("crypto");
     var Stats = __require("fs").Stats;
     var toString2 = Object.prototype.toString;
     function entitytag(entity) {
       if (entity.length === 0) {
         return '"0-2jmj7l5rSw0yVb/vlWAYkK/YBwk"';
       }
-      var hash2 = crypto4.createHash("sha1").update(entity, "utf8").digest("base64").substring(0, 27);
+      var hash2 = crypto5.createHash("sha1").update(entity, "utf8").digest("base64").substring(0, 27);
       var len = typeof entity === "string" ? Buffer.byteLength(entity, "utf8") : entity.length;
       return '"' + len.toString(16) + "-" + hash2 + '"';
     }
@@ -21775,10 +21775,10 @@ var require_utils2 = __commonJS({
     exports.normalizeType = function(type) {
       return ~type.indexOf("/") ? acceptParams(type) : { value: mime.lookup(type), params: {} };
     };
-    exports.normalizeTypes = function(types3) {
+    exports.normalizeTypes = function(types4) {
       var ret = [];
-      for (var i5 = 0; i5 < types3.length; ++i5) {
-        ret.push(exports.normalizeType(types3[i5]));
+      for (var i5 = 0; i5 < types4.length; ++i5) {
+        ret.push(exports.normalizeType(types4[i5]));
       }
       return ret;
     };
@@ -22682,23 +22682,23 @@ var require_accepts = __commonJS({
       this.negotiator = new Negotiator(req);
     }
     Accepts.prototype.type = Accepts.prototype.types = function(types_) {
-      var types3 = types_;
-      if (types3 && !Array.isArray(types3)) {
-        types3 = new Array(arguments.length);
-        for (var i5 = 0; i5 < types3.length; i5++) {
-          types3[i5] = arguments[i5];
+      var types4 = types_;
+      if (types4 && !Array.isArray(types4)) {
+        types4 = new Array(arguments.length);
+        for (var i5 = 0; i5 < types4.length; i5++) {
+          types4[i5] = arguments[i5];
         }
       }
-      if (!types3 || types3.length === 0) {
+      if (!types4 || types4.length === 0) {
         return this.negotiator.mediaTypes();
       }
       if (!this.headers.accept) {
-        return types3[0];
+        return types4[0];
       }
-      var mimes2 = types3.map(extToMime);
+      var mimes2 = types4.map(extToMime);
       var accepts = this.negotiator.mediaTypes(mimes2.filter(validMime));
       var first = accepts[0];
-      return first ? types3[mimes2.indexOf(first)] : false;
+      return first ? types4[mimes2.indexOf(first)] : false;
     };
     Accepts.prototype.encoding = Accepts.prototype.encodings = function(encodings_) {
       var encodings = encodings_;
@@ -22823,9 +22823,9 @@ var require_request = __commonJS({
       if (null != query2[name]) return query2[name];
       return defaultValue;
     };
-    req.is = function is2(types3) {
-      var arr = types3;
-      if (!Array.isArray(types3)) {
+    req.is = function is2(types4) {
+      var arr = types4;
+      if (!Array.isArray(types4)) {
         arr = new Array(arguments.length);
         for (var i5 = 0; i5 < arr.length; i5++) {
           arr[i5] = arguments[i5];
@@ -22915,11 +22915,11 @@ var require_request = __commonJS({
 // node_modules/cookie-signature/index.js
 var require_cookie_signature = __commonJS({
   "node_modules/cookie-signature/index.js"(exports) {
-    var crypto4 = __require("crypto");
+    var crypto5 = __require("crypto");
     exports.sign = function(val, secret) {
       if ("string" !== typeof val) throw new TypeError("Cookie value must be provided as a string.");
       if (null == secret) throw new TypeError("Secret key must be provided.");
-      return val + "." + crypto4.createHmac("sha256", secret).update(val).digest("base64").replace(/\=+$/, "");
+      return val + "." + crypto5.createHmac("sha256", secret).update(val).digest("base64").replace(/\=+$/, "");
     };
     exports.unsign = function(val, secret) {
       if ("string" !== typeof val) throw new TypeError("Signed cookie string must be provided.");
@@ -22928,7 +22928,7 @@ var require_cookie_signature = __commonJS({
       return sha1(mac) == sha1(val) ? str : false;
     };
     function sha1(str) {
-      return crypto4.createHash("sha1").update(str).digest("hex");
+      return crypto5.createHash("sha1").update(str).digest("hex");
     }
   }
 });
@@ -28087,9 +28087,9 @@ function isPlainObject$1(value2) {
   if (Symbol.toStringTag in value2) return Object.prototype.toString.call(value2) === "[object Module]";
   return true;
 }
-function _defu(baseObject, defaults, namespace = ".", merger) {
-  if (!isPlainObject$1(defaults)) return _defu(baseObject, {}, namespace, merger);
-  const object2 = Object.assign({}, defaults);
+function _defu(baseObject, defaults2, namespace = ".", merger) {
+  if (!isPlainObject$1(defaults2)) return _defu(baseObject, {}, namespace, merger);
+  const object2 = Object.assign({}, defaults2);
   for (const key in baseObject) {
     if (key === "__proto__" || key === "constructor") continue;
     const value2 = baseObject[key];
@@ -28113,10 +28113,10 @@ function isLogObj(arg) {
   if (arg.stack) return false;
   return true;
 }
-function _normalizeLogLevel(input, types3 = {}, defaultLevel = 3) {
+function _normalizeLogLevel(input, types4 = {}, defaultLevel = 3) {
   if (input === void 0) return defaultLevel;
   if (typeof input === "number") return input;
-  if (types3[input] && types3[input].level !== void 0) return types3[input].level;
+  if (types4[input] && types4[input].level !== void 0) return types4[input].level;
   return defaultLevel;
 }
 function createConsola$1(options = {}) {
@@ -28296,7 +28296,7 @@ function _getDefaultLogLevel() {
   return LogLevels.info;
 }
 function createTestingLogger() {
-  const types3 = [
+  const types4 = [
     "silent",
     "fatal",
     "error",
@@ -28313,7 +28313,7 @@ function createTestingLogger() {
     "verbose"
   ];
   const ret = /* @__PURE__ */ Object.create(null);
-  for (const type of types3) ret[type] = (...args2) => console.log(...args2);
+  for (const type of types4) ret[type] = (...args2) => console.log(...args2);
   return ret;
 }
 var LogLevels, LogTypes, defu, paused, queue, Consola, bracket, BasicReporter, env, argv, platform, isDisabled, isForced, isWindows, isDumbTerminal, isCompatibleTerminal, isCI, isColorSupported, colorDefs, colors, ansiRegex$1, boxStylePresets, defaultStyle, r2, i, o2, t, f2, l, I2, T2, a, g, R2, A2, C2, y2, _2, c2, O2, D, L2, S2, u2, N2, F2, regex, emojiRegex, segmenter, defaultIgnorableCodePointRegex, TYPE_COLOR_MAP, LEVEL_COLOR_MAP, unicode, s, TYPE_ICONS, FancyReporter, logger_exports, logger;
@@ -28365,11 +28365,11 @@ var init_logger_Boq60GmA = __esm({
       * @param {Partial<ConsolaOptions>} [options={}] - Configuration options for the Consola instance.
       */
       constructor(options = {}) {
-        const types3 = options.types || LogTypes;
+        const types4 = options.types || LogTypes;
         this.options = defu({
           ...options,
           defaults: { ...options.defaults },
-          level: _normalizeLogLevel(options.level, types3),
+          level: _normalizeLogLevel(options.level, types4),
           reporters: [...options.reporters || []]
         }, {
           types: LogTypes,
@@ -28381,14 +28381,14 @@ var init_logger_Boq60GmA = __esm({
             compact: true
           }
         });
-        for (const type in types3) {
-          const defaults = {
+        for (const type in types4) {
+          const defaults2 = {
             type,
             ...this.options.defaults,
-            ...types3[type]
+            ...types4[type]
           };
-          this[type] = this._wrapLogFn(defaults);
-          this[type].raw = this._wrapLogFn(defaults, true);
+          this[type] = this._wrapLogFn(defaults2);
+          this[type].raw = this._wrapLogFn(defaults2, true);
         }
         if (this.options.mockFn) this.mockTypes();
         this._lastLog = {};
@@ -28442,12 +28442,12 @@ var init_logger_Boq60GmA = __esm({
       * @param {InputLogObject} defaults - Default properties to include in any log from the new instance. See {@link InputLogObject}.
       * @returns {ConsolaInstance} A new Consola instance. See {@link ConsolaInstance}.
       */
-      withDefaults(defaults) {
+      withDefaults(defaults2) {
         return this.create({
           ...this.options,
           defaults: {
             ...this.options.defaults,
-            ...defaults
+            ...defaults2
           }
         });
       }
@@ -28577,27 +28577,27 @@ var init_logger_Boq60GmA = __esm({
           this[type].raw = this[type];
         }
       }
-      _wrapLogFn(defaults, isRaw) {
+      _wrapLogFn(defaults2, isRaw) {
         return (...args2) => {
           if (paused) {
             queue.push([
               this,
-              defaults,
+              defaults2,
               args2,
               isRaw
             ]);
             return;
           }
-          return this._logFn(defaults, args2, isRaw);
+          return this._logFn(defaults2, args2, isRaw);
         };
       }
-      _logFn(defaults, args2, isRaw) {
-        if ((defaults.level || 0) > this.level) return false;
+      _logFn(defaults2, args2, isRaw) {
+        if ((defaults2.level || 0) > this.level) return false;
         const logObj = {
           date: /* @__PURE__ */ new Date(),
           args: [],
-          ...defaults,
-          level: _normalizeLogLevel(defaults.level, this.options.types)
+          ...defaults2,
+          level: _normalizeLogLevel(defaults2.level, this.options.types)
         };
         if (!isRaw && args2.length === 1 && isLogObj(args2[0])) Object.assign(logObj, args2[0]);
         else logObj.args = [...args2];
@@ -40939,7 +40939,7 @@ for your current platform.`);
       return { binPath, isWASM };
     }
     var child_process = __require("child_process");
-    var crypto4 = __require("crypto");
+    var crypto5 = __require("crypto");
     var path22 = __require("path");
     var fs22 = __require("fs");
     var os22 = __require("os");
@@ -41247,7 +41247,7 @@ More information: The file containing the code for esbuild's JavaScript API (${_
       afterClose(null);
     };
     var randomFileName = () => {
-      return path22.join(os22.tmpdir(), `esbuild-${crypto4.randomBytes(32).toString("hex")}`);
+      return path22.join(os22.tmpdir(), `esbuild-${crypto5.randomBytes(32).toString("hex")}`);
     };
     var workerThreadService = null;
     var startWorkerThreadService = (worker_threads2) => {
@@ -65499,7 +65499,7 @@ var init_build = __esm({
         for (let i5 = 0; i5 < length; i5++) output = encodeTable[divmod32(uint32Array, base)] + output;
         return output;
       }
-      let crypto4 = void 0;
+      let crypto5 = void 0;
       let createXXHash64 = void 0;
       let createMd4 = void 0;
       let BatchedHash = void 0;
@@ -65521,17 +65521,17 @@ var init_build = __esm({
           }
           hash2 = new BatchedHash(createMd4());
         } else if (algorithm === "native-md4") {
-          if (typeof crypto4 === "undefined") {
-            crypto4 = (/* @__PURE__ */ __require5())("crypto");
+          if (typeof crypto5 === "undefined") {
+            crypto5 = (/* @__PURE__ */ __require5())("crypto");
             if (BulkUpdateDecorator === void 0) BulkUpdateDecorator = require_BulkUpdateDecorator();
           }
-          hash2 = new BulkUpdateDecorator(() => crypto4.createHash("md4"), "md4");
+          hash2 = new BulkUpdateDecorator(() => crypto5.createHash("md4"), "md4");
         } else {
-          if (typeof crypto4 === "undefined") {
-            crypto4 = (/* @__PURE__ */ __require5())("crypto");
+          if (typeof crypto5 === "undefined") {
+            crypto5 = (/* @__PURE__ */ __require5())("crypto");
             if (BulkUpdateDecorator === void 0) BulkUpdateDecorator = require_BulkUpdateDecorator();
           }
-          hash2 = new BulkUpdateDecorator(() => crypto4.createHash(algorithm), algorithm);
+          hash2 = new BulkUpdateDecorator(() => crypto5.createHash(algorithm), algorithm);
         }
         hash2.update(buffer);
         if (digestType === "base26" || digestType === "base32" || digestType === "base36" || digestType === "base49" || digestType === "base52" || digestType === "base58" || digestType === "base62" || digestType === "base64safe") return encodeBufferToBase(hash2.digest(), digestType === "base64safe" ? 64 : digestType.substr(4), maxLength);
@@ -65994,7 +65994,7 @@ var init_build = __esm({
       Object.defineProperty(exports, "__esModule", { value: true });
       var util_1 = require_util();
       var node_1 = __importDefault(require_node$1());
-      var types3 = __importStar(require_types2());
+      var types4 = __importStar(require_types2());
       exports.default = (function(_super) {
         __extends(Container2, _super);
         function Container2(opts) {
@@ -66168,55 +66168,55 @@ var init_build = __esm({
         Container2.prototype.walkAttributes = function(callback2) {
           var _this = this;
           return this.walk(function(selector) {
-            if (selector.type === types3.ATTRIBUTE) return callback2.call(_this, selector);
+            if (selector.type === types4.ATTRIBUTE) return callback2.call(_this, selector);
           });
         };
         Container2.prototype.walkClasses = function(callback2) {
           var _this = this;
           return this.walk(function(selector) {
-            if (selector.type === types3.CLASS) return callback2.call(_this, selector);
+            if (selector.type === types4.CLASS) return callback2.call(_this, selector);
           });
         };
         Container2.prototype.walkCombinators = function(callback2) {
           var _this = this;
           return this.walk(function(selector) {
-            if (selector.type === types3.COMBINATOR) return callback2.call(_this, selector);
+            if (selector.type === types4.COMBINATOR) return callback2.call(_this, selector);
           });
         };
         Container2.prototype.walkComments = function(callback2) {
           var _this = this;
           return this.walk(function(selector) {
-            if (selector.type === types3.COMMENT) return callback2.call(_this, selector);
+            if (selector.type === types4.COMMENT) return callback2.call(_this, selector);
           });
         };
         Container2.prototype.walkIds = function(callback2) {
           var _this = this;
           return this.walk(function(selector) {
-            if (selector.type === types3.ID) return callback2.call(_this, selector);
+            if (selector.type === types4.ID) return callback2.call(_this, selector);
           });
         };
         Container2.prototype.walkNesting = function(callback2) {
           var _this = this;
           return this.walk(function(selector) {
-            if (selector.type === types3.NESTING) return callback2.call(_this, selector);
+            if (selector.type === types4.NESTING) return callback2.call(_this, selector);
           });
         };
         Container2.prototype.walkPseudos = function(callback2) {
           var _this = this;
           return this.walk(function(selector) {
-            if (selector.type === types3.PSEUDO) return callback2.call(_this, selector);
+            if (selector.type === types4.PSEUDO) return callback2.call(_this, selector);
           });
         };
         Container2.prototype.walkTags = function(callback2) {
           var _this = this;
           return this.walk(function(selector) {
-            if (selector.type === types3.TAG) return callback2.call(_this, selector);
+            if (selector.type === types4.TAG) return callback2.call(_this, selector);
           });
         };
         Container2.prototype.walkUniversals = function(callback2) {
           var _this = this;
           return this.walk(function(selector) {
-            if (selector.type === types3.UNIVERSAL) return callback2.call(_this, selector);
+            if (selector.type === types4.UNIVERSAL) return callback2.call(_this, selector);
           });
         };
         Container2.prototype.split = function(callback2) {
@@ -66357,10 +66357,10 @@ var init_build = __esm({
     }));
     require_cssesc = /* @__PURE__ */ __commonJSMin2(((exports, module) => {
       var hasOwnProperty = {}.hasOwnProperty;
-      var merge = function merge2(options, defaults) {
-        if (!options) return defaults;
+      var merge = function merge2(options, defaults2) {
+        if (!options) return defaults2;
         var result = {};
-        for (var key in defaults) result[key] = hasOwnProperty.call(options, key) ? options[key] : defaults[key];
+        for (var key in defaults2) result[key] = hasOwnProperty.call(options, key) ? options[key] : defaults2[key];
         return result;
       };
       var regexAnySingleEscape = /[ -,\.\/:-@\[-\^`\{-~]/;
@@ -67558,7 +67558,7 @@ var init_build = __esm({
       var sortAscending_1 = __importDefault(require_sortAscending());
       var tokenize_1 = __importStar(require_tokenize());
       var tokens = __importStar(require_tokenTypes());
-      var types3 = __importStar(require_types2());
+      var types4 = __importStar(require_types2());
       var util_1 = require_util();
       var WHITESPACE_TOKENS = (_a2 = {}, _a2[tokens.space] = true, _a2[tokens.cr] = true, _a2[tokens.feed] = true, _a2[tokens.newline] = true, _a2[tokens.tab] = true, _a2);
       var WHITESPACE_EQUIV_TOKENS = __assign(__assign({}, WHITESPACE_TOKENS), (_b = {}, _b[tokens.comment] = true, _b));
@@ -68057,7 +68057,7 @@ var init_build = __esm({
           var unbalanced = 1;
           var openingToken = this.currToken;
           this.position++;
-          if (last && last.type === types3.PSEUDO) {
+          if (last && last.type === types4.PSEUDO) {
             var selector = new selector_1.default({
               source: { start: tokenStart(this.tokens[this.position]) },
               sourceIndex: this.tokens[this.position][tokenize_1.FIELDS.START_POS]
@@ -70489,15 +70489,15 @@ var require_node3 = __commonJS({
       get proxyOf() {
         return this;
       }
-      constructor(defaults = {}) {
+      constructor(defaults2 = {}) {
         this.raws = {};
         this[isClean] = false;
         this[my] = true;
-        for (let name of Object.keys(defaults)) {
+        for (let name of Object.keys(defaults2)) {
           if (name === "__proto__") continue;
           if (name === "nodes") {
             this.nodes = [];
-            for (let node of defaults[name]) {
+            for (let node of defaults2[name]) {
               if (typeof node.clone === "function" && node.parent) {
                 this.append(node.clone());
               } else {
@@ -70505,7 +70505,7 @@ var require_node3 = __commonJS({
               }
             }
           } else {
-            this[name] = defaults[name];
+            this[name] = defaults2[name];
           }
         }
       }
@@ -70841,8 +70841,8 @@ var require_comment2 = __commonJS({
     "use strict";
     var Node2 = require_node3();
     var Comment2 = class extends Node2 {
-      constructor(defaults) {
-        super(defaults);
+      constructor(defaults2) {
+        super(defaults2);
         this.type = "comment";
       }
     };
@@ -70860,11 +70860,11 @@ var require_declaration = __commonJS({
       get variable() {
         return this.prop.startsWith("--") || this.prop[0] === "$";
       }
-      constructor(defaults) {
-        if (defaults && typeof defaults.value !== "undefined" && typeof defaults.value !== "string") {
-          defaults = { ...defaults, value: String(defaults.value) };
+      constructor(defaults2) {
+        if (defaults2 && typeof defaults2.value !== "undefined" && typeof defaults2.value !== "string") {
+          defaults2 = { ...defaults2, value: String(defaults2.value) };
         }
-        super(defaults);
+        super(defaults2);
         this.type = "decl";
       }
     };
@@ -71301,8 +71301,8 @@ var require_at_rule = __commonJS({
     "use strict";
     var Container2 = require_container2();
     var AtRule2 = class extends Container2 {
-      constructor(defaults) {
-        super(defaults);
+      constructor(defaults2) {
+        super(defaults2);
         this.type = "atrule";
       }
       append(...children) {
@@ -71328,8 +71328,8 @@ var require_document = __commonJS({
     var LazyResult;
     var Processor2;
     var Document2 = class extends Container2 {
-      constructor(defaults) {
-        super({ type: "document", ...defaults });
+      constructor(defaults2) {
+        super({ type: "document", ...defaults2 });
         if (!this.nodes) {
           this.nodes = [];
         }
@@ -73955,8 +73955,8 @@ var require_root2 = __commonJS({
     var LazyResult;
     var Processor2;
     var Root2 = class extends Container2 {
-      constructor(defaults) {
-        super(defaults);
+      constructor(defaults2) {
+        super(defaults2);
         this.type = "root";
         if (!this.nodes) this.nodes = [];
       }
@@ -74099,8 +74099,8 @@ var require_rule = __commonJS({
         let sep4 = match2 ? match2[0] : "," + this.raw("between", "beforeOpen");
         this.selector = values.join(sep4);
       }
-      constructor(defaults) {
-        super(defaults);
+      constructor(defaults2) {
+        super(defaults2);
         this.type = "rule";
         if (!this.nodes) this.nodes = [];
       }
@@ -74136,27 +74136,27 @@ var require_fromJSON = __commonJS({
       });
     }
     function constructNode(json2, inputs, children) {
-      let defaults = { ...json2 };
-      delete defaults.inputs;
-      delete defaults.nodes;
-      if (defaults.source) {
-        let { inputId, ...source } = defaults.source;
-        defaults.source = source;
+      let defaults2 = { ...json2 };
+      delete defaults2.inputs;
+      delete defaults2.nodes;
+      if (defaults2.source) {
+        let { inputId, ...source } = defaults2.source;
+        defaults2.source = source;
         if (inputId != null) {
-          defaults.source.input = inputs[inputId];
+          defaults2.source.input = inputs[inputId];
         }
       }
       let node;
-      if (defaults.type === "root") {
-        node = new Root2(defaults);
-      } else if (defaults.type === "decl") {
-        node = new Declaration2(defaults);
-      } else if (defaults.type === "rule") {
-        node = new Rule2(defaults);
-      } else if (defaults.type === "comment") {
-        node = new Comment2(defaults);
-      } else if (defaults.type === "atrule") {
-        node = new AtRule2(defaults);
+      if (defaults2.type === "root") {
+        node = new Root2(defaults2);
+      } else if (defaults2.type === "decl") {
+        node = new Declaration2(defaults2);
+      } else if (defaults2.type === "rule") {
+        node = new Rule2(defaults2);
+      } else if (defaults2.type === "comment") {
+        node = new Comment2(defaults2);
+      } else if (defaults2.type === "atrule") {
+        node = new AtRule2(defaults2);
       } else {
         throw new Error("Unknown node type: " + json2.type);
       }
@@ -75158,7 +75158,7 @@ var require_result = __commonJS({
   "node_modules/postcss/lib/result.js"(exports, module) {
     "use strict";
     var Warning2 = require_warning();
-    var Result2 = class {
+    var Result3 = class {
       get content() {
         return this.css;
       }
@@ -75187,8 +75187,8 @@ var require_result = __commonJS({
         return this.messages.filter((i5) => i5.type === "warning");
       }
     };
-    module.exports = Result2;
-    Result2.default = Result2;
+    module.exports = Result3;
+    Result3.default = Result3;
   }
 });
 
@@ -75215,7 +75215,7 @@ var require_lazy_result = __commonJS({
     var Document2 = require_document();
     var MapGenerator = require_map_generator();
     var parse7 = require_parse5();
-    var Result2 = require_result();
+    var Result3 = require_result();
     var Root2 = require_root2();
     var stringify3 = require_stringify3();
     var { isClean, my } = require_symbols();
@@ -75340,7 +75340,7 @@ var require_lazy_result = __commonJS({
         let root2;
         if (typeof css === "object" && css !== null && (css.type === "root" || css.type === "document")) {
           root2 = cleanMarks(css);
-        } else if (css instanceof _LazyResult || css instanceof Result2) {
+        } else if (css instanceof _LazyResult || css instanceof Result3) {
           root2 = cleanMarks(css.root);
           if (css.map) {
             if (typeof opts.map === "undefined") opts.map = {};
@@ -75362,7 +75362,7 @@ var require_lazy_result = __commonJS({
             Container2.rebuild(root2);
           }
         }
-        this.result = new Result2(processor, root2, opts);
+        this.result = new Result3(processor, root2, opts);
         this.helpers = { ...postcss2, postcss: postcss2, result: this.result };
         this.plugins = this.processor.plugins.map((plugin2) => {
           if (typeof plugin2 === "object" && plugin2.prepare) {
@@ -75740,7 +75740,7 @@ var require_no_work_result = __commonJS({
     "use strict";
     var MapGenerator = require_map_generator();
     var parse7 = require_parse5();
-    var Result2 = require_result();
+    var Result3 = require_result();
     var stringify3 = require_stringify3();
     var warnOnce = require_warn_once();
     var NoWorkResult = class {
@@ -75791,7 +75791,7 @@ var require_no_work_result = __commonJS({
         this._opts = opts;
         this._map = void 0;
         let str = stringify3;
-        this.result = new Result2(this._processor, void 0, this._opts);
+        this.result = new Result3(this._processor, void 0, this._opts);
         this.result.css = css;
         let self2 = this;
         Object.defineProperty(this.result, "root", {
@@ -75925,7 +75925,7 @@ var require_postcss = __commonJS({
     var Node2 = require_node3();
     var parse7 = require_parse5();
     var Processor2 = require_processor2();
-    var Result2 = require_result();
+    var Result3 = require_result();
     var Root2 = require_root2();
     var Rule2 = require_rule();
     var stringify3 = require_stringify3();
@@ -75971,12 +75971,12 @@ var require_postcss = __commonJS({
     postcss2.parse = parse7;
     postcss2.fromJSON = fromJSON2;
     postcss2.list = list2;
-    postcss2.comment = (defaults) => new Comment2(defaults);
-    postcss2.atRule = (defaults) => new AtRule2(defaults);
-    postcss2.decl = (defaults) => new Declaration2(defaults);
-    postcss2.rule = (defaults) => new Rule2(defaults);
-    postcss2.root = (defaults) => new Root2(defaults);
-    postcss2.document = (defaults) => new Document2(defaults);
+    postcss2.comment = (defaults2) => new Comment2(defaults2);
+    postcss2.atRule = (defaults2) => new AtRule2(defaults2);
+    postcss2.decl = (defaults2) => new Declaration2(defaults2);
+    postcss2.rule = (defaults2) => new Rule2(defaults2);
+    postcss2.root = (defaults2) => new Root2(defaults2);
+    postcss2.document = (defaults2) => new Document2(defaults2);
     postcss2.CssSyntaxError = CssSyntaxError2;
     postcss2.Declaration = Declaration2;
     postcss2.Container = Container2;
@@ -75985,7 +75985,7 @@ var require_postcss = __commonJS({
     postcss2.Comment = Comment2;
     postcss2.Warning = Warning2;
     postcss2.AtRule = AtRule2;
-    postcss2.Result = Result2;
+    postcss2.Result = Result3;
     postcss2.Input = Input2;
     postcss2.Rule = Rule2;
     postcss2.Root = Root2;
@@ -78791,8 +78791,8 @@ function deepClone(value2) {
   if (typeof value2 === "object" && value2 != null) throw new Error("Cannot deep clone non-plain object");
   return value2;
 }
-function mergeWithDefaultsRecursively(defaults, values) {
-  const merged = defaults;
+function mergeWithDefaultsRecursively(defaults2, values) {
+  const merged = defaults2;
   for (const key in values) {
     const value2 = values[key];
     if (value2 === void 0) continue;
@@ -78809,8 +78809,8 @@ function mergeWithDefaultsRecursively(defaults, values) {
   }
   return merged;
 }
-function mergeWithDefaults(defaults, values) {
-  return mergeWithDefaultsRecursively(deepClone(defaults), values);
+function mergeWithDefaults(defaults2, values) {
+  return mergeWithDefaultsRecursively(deepClone(defaults2), values);
 }
 function setupRollupOptionCompat(buildConfig) {
   buildConfig.rolldownOptions ??= buildConfig.rollupOptions;
@@ -78858,12 +78858,12 @@ function setupHmrWsOptionCompat(serverConfig) {
   });
   serverConfig.hmr = hmrProxy;
 }
-function mergeConfigRecursively(defaults, overrides, rootPath) {
-  const merged = { ...defaults };
+function mergeConfigRecursively(defaults2, overrides, rootPath) {
+  const merged = { ...defaults2 };
   if (rollupOptionsRootPaths.has(rootPath)) setupRollupOptionCompat(merged);
   if (rootPath === "server") setupHmrWsOptionCompat(merged);
   if (rootPath === "server.hmr") for (const key of wsOptionKeys) {
-    const descriptor = Object.getOwnPropertyDescriptor(defaults, key);
+    const descriptor = Object.getOwnPropertyDescriptor(defaults2, key);
     if (descriptor) Object.defineProperty(merged, key, descriptor);
   }
   for (const key in overrides) {
@@ -78915,9 +78915,9 @@ function mergeConfigRecursively(defaults, overrides, rootPath) {
   }
   return merged;
 }
-function mergeConfig(defaults, overrides, isRoot2 = true) {
-  if (typeof defaults === "function" || typeof overrides === "function") throw new Error(`Cannot merge config in form of callback`);
-  return mergeConfigRecursively(defaults, overrides, isRoot2 ? "" : ".");
+function mergeConfig(defaults2, overrides, isRoot2 = true) {
+  if (typeof defaults2 === "function" || typeof overrides === "function") throw new Error(`Cannot merge config in form of callback`);
+  return mergeConfigRecursively(defaults2, overrides, isRoot2 ? "" : ".");
 }
 function mergeInput(a5, b5) {
   if (!a5) return b5;
@@ -81951,9 +81951,9 @@ function htmlFallbackMiddleware(root2, spaFallback, clientEnvironment) {
   };
 }
 function getNodeAssetAttributes(node, additionalAssetSources) {
-  const defaults = DEFAULT_HTML_ASSET_SOURCES[node.nodeName];
+  const defaults2 = DEFAULT_HTML_ASSET_SOURCES[node.nodeName];
   const additional = additionalAssetSources?.[node.nodeName];
-  if (!defaults && !additional) return [];
+  if (!defaults2 && !additional) return [];
   const attributes = {};
   for (const attr of node.attrs) attributes[getAttrKey(attr)] = attr.value;
   if ("vite-ignore" in attributes) return [{
@@ -81980,9 +81980,9 @@ function getNodeAssetAttributes(node, additionalAssetSources) {
       location: node.sourceCodeLocation.attrs[key]
     });
   }
-  if (defaults) {
-    defaults.srcAttributes?.forEach((key) => handleAttributeKey(key, "src", defaults.filter));
-    defaults.srcsetAttributes?.forEach((key) => handleAttributeKey(key, "srcset", defaults.filter));
+  if (defaults2) {
+    defaults2.srcAttributes?.forEach((key) => handleAttributeKey(key, "src", defaults2.filter));
+    defaults2.srcsetAttributes?.forEach((key) => handleAttributeKey(key, "srcset", defaults2.filter));
   }
   if (additional) {
     additional.srcAttributes?.forEach((key) => handleAttributeKey(key, "src", additional.filter));
@@ -98617,26 +98617,26 @@ Error: ${e5.message}`);
           message += `"${name}" ${type} `;
         }
         message += "must be ";
-        const types3 = [];
+        const types4 = [];
         const instances = [];
         const other = [];
         for (const value2 of expected) {
           assert.ok(typeof value2 === "string", "All expected entries have to be of type string");
-          if (kTypes.has(value2)) types3.push(value2.toLowerCase());
+          if (kTypes.has(value2)) types4.push(value2.toLowerCase());
           else if (classRegExp.exec(value2) === null) {
             assert.ok(value2 !== "object", 'The value "object" should be written as "Object"');
             other.push(value2);
           } else instances.push(value2);
         }
         if (instances.length > 0) {
-          const pos = types3.indexOf("object");
+          const pos = types4.indexOf("object");
           if (pos !== -1) {
-            types3.slice(pos, 1);
+            types4.slice(pos, 1);
             instances.push("Object");
           }
         }
-        if (types3.length > 0) {
-          message += `${types3.length > 1 ? "one of type" : "of type"} ${formatList(types3, "or")}`;
+        if (types4.length > 0) {
+          message += `${types4.length > 1 ? "one of type" : "of type"} ${formatList(types4, "or")}`;
           if (instances.length > 0 || other.length > 0) message += " or ";
         }
         if (instances.length > 0) {
@@ -103228,7 +103228,7 @@ ${err22.stack || err22.message}
         "use strict";
         var assign = require_object_assign();
         var vary = require_vary2();
-        var defaults = {
+        var defaults2 = {
           origin: "*",
           methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
           preflightContinue: false,
@@ -103366,7 +103366,7 @@ ${err22.stack || err22.message}
             optionsCallback(req, function(err2, options) {
               if (err2) next(err2);
               else {
-                var corsOptions = assign({}, defaults, options);
+                var corsOptions = assign({}, defaults2, options);
                 var originCallback = null;
                 if (corsOptions.origin && typeof corsOptions.origin === "function") originCallback = corsOptions.origin;
                 else if (corsOptions.origin) originCallback = function(origin, cb) {
@@ -121423,8 +121423,8 @@ var require_gaxios = __commonJS({
        * The Gaxios class is responsible for making HTTP requests.
        * @param defaults The default set of options to be used for this instance.
        */
-      constructor(defaults) {
-        this.defaults = defaults || {};
+      constructor(defaults2) {
+        this.defaults = defaults2 || {};
         this.interceptors = {
           request: new interceptor_js_1.GaxiosInterceptorManager(),
           response: new interceptor_js_1.GaxiosInterceptorManager()
@@ -124568,22 +124568,22 @@ var require_crypto2 = __commonJS({
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.NodeCrypto = void 0;
-    var crypto4 = __require("crypto");
+    var crypto5 = __require("crypto");
     var NodeCrypto = class {
       async sha256DigestBase64(str) {
-        return crypto4.createHash("sha256").update(str).digest("base64");
+        return crypto5.createHash("sha256").update(str).digest("base64");
       }
       randomBytesBase64(count) {
-        return crypto4.randomBytes(count).toString("base64");
+        return crypto5.randomBytes(count).toString("base64");
       }
       async verify(pubkey, data, signature) {
-        const verifier = crypto4.createVerify("RSA-SHA256");
+        const verifier = crypto5.createVerify("RSA-SHA256");
         verifier.update(data);
         verifier.end();
         return verifier.verify(pubkey, signature, "base64");
       }
       async sign(privateKey, data) {
-        const signer = crypto4.createSign("RSA-SHA256");
+        const signer = crypto5.createSign("RSA-SHA256");
         signer.update(data);
         signer.end();
         return signer.sign(privateKey, "base64");
@@ -124601,7 +124601,7 @@ var require_crypto2 = __commonJS({
        *   string in hexadecimal encoding.
        */
       async sha256DigestHex(str) {
-        return crypto4.createHash("sha256").update(str).digest("hex");
+        return crypto5.createHash("sha256").update(str).digest("hex");
       }
       /**
        * Computes the HMAC hash of a message using the provided crypto key and the
@@ -124613,7 +124613,7 @@ var require_crypto2 = __commonJS({
        */
       async signWithHmacSha256(key, msg) {
         const cryptoKey = typeof key === "string" ? key : toBuffer(key);
-        return toArrayBuffer(crypto4.createHmac("sha256", cryptoKey).update(msg).digest());
+        return toArrayBuffer(crypto5.createHmac("sha256", cryptoKey).update(msg).digest());
       }
     };
     exports.NodeCrypto = NodeCrypto;
@@ -125468,10 +125468,10 @@ var require_oauth2client = __commonJS({
        * https://github.com/googleapis/google-auth-library-nodejs/blob/main/samples/oauth2-codeVerifier.js
        */
       async generateCodeVerifierAsync() {
-        const crypto4 = (0, crypto_1.createCrypto)();
-        const randomString = crypto4.randomBytesBase64(96);
+        const crypto5 = (0, crypto_1.createCrypto)();
+        const randomString = crypto5.randomBytesBase64(96);
         const codeVerifier = randomString.replace(/\+/g, "~").replace(/=/g, "_").replace(/\//g, "-");
-        const unencodedCodeChallenge = await crypto4.sha256DigestBase64(codeVerifier);
+        const unencodedCodeChallenge = await crypto5.sha256DigestBase64(codeVerifier);
         const codeChallenge = unencodedCodeChallenge.split("=")[0].replace(/\+/g, "-").replace(/\//g, "_");
         return { codeVerifier, codeChallenge };
       }
@@ -125912,7 +125912,7 @@ var require_oauth2client = __commonJS({
        * @return Returns a promise resolving to LoginTicket on verification.
        */
       async verifySignedJwtWithCertsAsync(jwt, certs, requiredAudience, issuers, maxExpiry) {
-        const crypto4 = (0, crypto_1.createCrypto)();
+        const crypto5 = (0, crypto_1.createCrypto)();
         if (!maxExpiry) {
           maxExpiry = _OAuth2Client.DEFAULT_MAX_TOKEN_LIFETIME_SECS_;
         }
@@ -125925,7 +125925,7 @@ var require_oauth2client = __commonJS({
         let envelope;
         let payload;
         try {
-          envelope = JSON.parse(crypto4.decodeBase64StringUtf8(segments[0]));
+          envelope = JSON.parse(crypto5.decodeBase64StringUtf8(segments[0]));
         } catch (err2) {
           if (err2 instanceof Error) {
             err2.message = `Can't parse token envelope: ${segments[0]}': ${err2.message}`;
@@ -125936,7 +125936,7 @@ var require_oauth2client = __commonJS({
           throw new Error("Can't parse token envelope: " + segments[0]);
         }
         try {
-          payload = JSON.parse(crypto4.decodeBase64StringUtf8(segments[1]));
+          payload = JSON.parse(crypto5.decodeBase64StringUtf8(segments[1]));
         } catch (err2) {
           if (err2 instanceof Error) {
             err2.message = `Can't parse token payload '${segments[0]}`;
@@ -125953,7 +125953,7 @@ var require_oauth2client = __commonJS({
         if (envelope.alg === "ES256") {
           signature = formatEcdsa.joseToDer(signature, "ES256").toString("base64");
         }
-        const verified = await crypto4.verify(cert, signed, signature);
+        const verified = await crypto5.verify(cert, signed, signature);
         if (!verified) {
           throw new Error("Invalid token signature: " + jwt);
         }
@@ -126328,14 +126328,14 @@ var require_buffer_equal_constant_time = __commonJS({
 var require_jwa = __commonJS({
   "node_modules/jwa/index.js"(exports, module) {
     var Buffer4 = require_safe_buffer().Buffer;
-    var crypto4 = __require("crypto");
+    var crypto5 = __require("crypto");
     var formatEcdsa = require_ecdsa_sig_formatter();
     var util = __require("util");
     var MSG_INVALID_ALGORITHM = '"%s" is not a valid algorithm.\n  Supported algorithms are:\n  "HS256", "HS384", "HS512", "RS256", "RS384", "RS512", "PS256", "PS384", "PS512", "ES256", "ES384", "ES512" and "none".';
     var MSG_INVALID_SECRET = "secret must be a string or buffer";
     var MSG_INVALID_VERIFIER_KEY = "key must be a string or a buffer";
     var MSG_INVALID_SIGNER_KEY = "key must be a string, a buffer or an object";
-    var supportsKeyObjects = typeof crypto4.createPublicKey === "function";
+    var supportsKeyObjects = typeof crypto5.createPublicKey === "function";
     if (supportsKeyObjects) {
       MSG_INVALID_VERIFIER_KEY += " or a KeyObject";
       MSG_INVALID_SECRET += "or a KeyObject";
@@ -126425,17 +126425,17 @@ var require_jwa = __commonJS({
       return function sign(thing, secret) {
         checkIsSecretKey(secret);
         thing = normalizeInput(thing);
-        var hmac = crypto4.createHmac("sha" + bits, secret);
+        var hmac = crypto5.createHmac("sha" + bits, secret);
         var sig = (hmac.update(thing), hmac.digest("base64"));
         return fromBase64(sig);
       };
     }
     var bufferEqual;
-    var timingSafeEqual = "timingSafeEqual" in crypto4 ? function timingSafeEqual2(a5, b5) {
+    var timingSafeEqual = "timingSafeEqual" in crypto5 ? function timingSafeEqual2(a5, b5) {
       if (a5.byteLength !== b5.byteLength) {
         return false;
       }
-      return crypto4.timingSafeEqual(a5, b5);
+      return crypto5.timingSafeEqual(a5, b5);
     } : function timingSafeEqual2(a5, b5) {
       if (!bufferEqual) {
         bufferEqual = require_buffer_equal_constant_time();
@@ -126452,7 +126452,7 @@ var require_jwa = __commonJS({
       return function sign(thing, privateKey) {
         checkIsPrivateKey(privateKey);
         thing = normalizeInput(thing);
-        var signer = crypto4.createSign("RSA-SHA" + bits);
+        var signer = crypto5.createSign("RSA-SHA" + bits);
         var sig = (signer.update(thing), signer.sign(privateKey, "base64"));
         return fromBase64(sig);
       };
@@ -126462,7 +126462,7 @@ var require_jwa = __commonJS({
         checkIsPublicKey(publicKey);
         thing = normalizeInput(thing);
         signature = toBase64(signature);
-        var verifier = crypto4.createVerify("RSA-SHA" + bits);
+        var verifier = crypto5.createVerify("RSA-SHA" + bits);
         verifier.update(thing);
         return verifier.verify(publicKey, signature, "base64");
       };
@@ -126471,11 +126471,11 @@ var require_jwa = __commonJS({
       return function sign(thing, privateKey) {
         checkIsPrivateKey(privateKey);
         thing = normalizeInput(thing);
-        var signer = crypto4.createSign("RSA-SHA" + bits);
+        var signer = crypto5.createSign("RSA-SHA" + bits);
         var sig = (signer.update(thing), signer.sign({
           key: privateKey,
-          padding: crypto4.constants.RSA_PKCS1_PSS_PADDING,
-          saltLength: crypto4.constants.RSA_PSS_SALTLEN_DIGEST
+          padding: crypto5.constants.RSA_PKCS1_PSS_PADDING,
+          saltLength: crypto5.constants.RSA_PSS_SALTLEN_DIGEST
         }, "base64"));
         return fromBase64(sig);
       };
@@ -126485,12 +126485,12 @@ var require_jwa = __commonJS({
         checkIsPublicKey(publicKey);
         thing = normalizeInput(thing);
         signature = toBase64(signature);
-        var verifier = crypto4.createVerify("RSA-SHA" + bits);
+        var verifier = crypto5.createVerify("RSA-SHA" + bits);
         verifier.update(thing);
         return verifier.verify({
           key: publicKey,
-          padding: crypto4.constants.RSA_PKCS1_PSS_PADDING,
-          saltLength: crypto4.constants.RSA_PSS_SALTLEN_DIGEST
+          padding: crypto5.constants.RSA_PKCS1_PSS_PADDING,
+          saltLength: crypto5.constants.RSA_PSS_SALTLEN_DIGEST
         }, signature, "base64");
       };
     }
@@ -129066,14 +129066,14 @@ var require_awsrequestsigner = __commonJS({
       }
     };
     exports.AwsRequestSigner = AwsRequestSigner;
-    async function sign(crypto4, key, msg) {
-      return await crypto4.signWithHmacSha256(key, msg);
+    async function sign(crypto5, key, msg) {
+      return await crypto5.signWithHmacSha256(key, msg);
     }
-    async function getSigningKey(crypto4, key, dateStamp, region, serviceName) {
-      const kDate = await sign(crypto4, `AWS4${key}`, dateStamp);
-      const kRegion = await sign(crypto4, kDate, region);
-      const kService = await sign(crypto4, kRegion, serviceName);
-      const kSigning = await sign(crypto4, kService, "aws4_request");
+    async function getSigningKey(crypto5, key, dateStamp, region, serviceName) {
+      const kDate = await sign(crypto5, `AWS4${key}`, dateStamp);
+      const kRegion = await sign(crypto5, kDate, region);
+      const kService = await sign(crypto5, kRegion, serviceName);
+      const kSigning = await sign(crypto5, kService, "aws4_request");
       return kSigning;
     }
     async function generateAuthenticationHeaderMap(options) {
@@ -130039,7 +130039,7 @@ var require_gdchclient = __commonJS({
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.GdchClient = exports.GDCH_SERVICE_ACCOUNT_TYPE = void 0;
-    var crypto4 = __require("crypto");
+    var crypto5 = __require("crypto");
     var fs5 = __require("fs");
     var https2 = __require("https");
     var oauth2client_1 = require_oauth2client();
@@ -130230,7 +130230,7 @@ var require_gdchclient = __commonJS({
         const encodedHeader = this.base64UrlEncode(JSON.stringify(header));
         const encodedPayload = this.base64UrlEncode(JSON.stringify(payload));
         const signingInput = `${encodedHeader}.${encodedPayload}`;
-        const signature = crypto4.sign("sha256", Buffer.from(signingInput), {
+        const signature = crypto5.sign("sha256", Buffer.from(signingInput), {
           key: this.privateKey,
           dsaEncoding: "ieee-p1363"
         });
@@ -131093,24 +131093,24 @@ var require_googleauth = __commonJS({
           const signed = await client.sign(data);
           return signed.signedBlob;
         }
-        const crypto4 = (0, crypto_1.createCrypto)();
+        const crypto5 = (0, crypto_1.createCrypto)();
         if (client instanceof jwtclient_1.JWT && client.key) {
-          const sign = await crypto4.sign(client.key, data);
+          const sign = await crypto5.sign(client.key, data);
           return sign;
         }
         const creds = await this.getCredentials();
         if (!creds.client_email) {
           throw new Error("Cannot sign data without `client_email`.");
         }
-        return this.signBlob(crypto4, creds.client_email, data, endpoint);
+        return this.signBlob(crypto5, creds.client_email, data, endpoint);
       }
-      async signBlob(crypto4, emailOrUniqueId, data, endpoint) {
+      async signBlob(crypto5, emailOrUniqueId, data, endpoint) {
         const url = new URL(endpoint + `${emailOrUniqueId}:signBlob`);
         const res = await this.request({
           method: "POST",
           url: url.href,
           data: {
-            payload: crypto4.encodeBase64StringUtf8(data)
+            payload: crypto5.encodeBase64StringUtf8(data)
           },
           retry: true,
           retryConfig: {
@@ -135312,6 +135312,5317 @@ var require_websocket_server2 = __commonJS({
   }
 });
 
+// node_modules/postgres-array/index.js
+var require_postgres_array = __commonJS({
+  "node_modules/postgres-array/index.js"(exports) {
+    "use strict";
+    exports.parse = function(source, transform3) {
+      return new ArrayParser(source, transform3).parse();
+    };
+    var ArrayParser = class _ArrayParser {
+      constructor(source, transform3) {
+        this.source = source;
+        this.transform = transform3 || identity;
+        this.position = 0;
+        this.entries = [];
+        this.recorded = [];
+        this.dimension = 0;
+      }
+      isEof() {
+        return this.position >= this.source.length;
+      }
+      nextCharacter() {
+        var character = this.source[this.position++];
+        if (character === "\\") {
+          return {
+            value: this.source[this.position++],
+            escaped: true
+          };
+        }
+        return {
+          value: character,
+          escaped: false
+        };
+      }
+      record(character) {
+        this.recorded.push(character);
+      }
+      newEntry(includeEmpty) {
+        var entry;
+        if (this.recorded.length > 0 || includeEmpty) {
+          entry = this.recorded.join("");
+          if (entry === "NULL" && !includeEmpty) {
+            entry = null;
+          }
+          if (entry !== null) entry = this.transform(entry);
+          this.entries.push(entry);
+          this.recorded = [];
+        }
+      }
+      consumeDimensions() {
+        if (this.source[0] === "[") {
+          while (!this.isEof()) {
+            var char = this.nextCharacter();
+            if (char.value === "=") break;
+          }
+        }
+      }
+      parse(nested) {
+        var character, parser, quote;
+        this.consumeDimensions();
+        while (!this.isEof()) {
+          character = this.nextCharacter();
+          if (character.value === "{" && !quote) {
+            this.dimension++;
+            if (this.dimension > 1) {
+              parser = new _ArrayParser(this.source.substr(this.position - 1), this.transform);
+              this.entries.push(parser.parse(true));
+              this.position += parser.position - 2;
+            }
+          } else if (character.value === "}" && !quote) {
+            this.dimension--;
+            if (!this.dimension) {
+              this.newEntry();
+              if (nested) return this.entries;
+            }
+          } else if (character.value === '"' && !character.escaped) {
+            if (quote) this.newEntry(true);
+            quote = !quote;
+          } else if (character.value === "," && !quote) {
+            this.newEntry();
+          } else {
+            this.record(character.value);
+          }
+        }
+        if (this.dimension !== 0) {
+          throw new Error("array dimension not balanced");
+        }
+        return this.entries;
+      }
+    };
+    function identity(value2) {
+      return value2;
+    }
+  }
+});
+
+// node_modules/pg-types/lib/arrayParser.js
+var require_arrayParser = __commonJS({
+  "node_modules/pg-types/lib/arrayParser.js"(exports, module) {
+    var array2 = require_postgres_array();
+    module.exports = {
+      create: function(source, transform3) {
+        return {
+          parse: function() {
+            return array2.parse(source, transform3);
+          }
+        };
+      }
+    };
+  }
+});
+
+// node_modules/postgres-date/index.js
+var require_postgres_date = __commonJS({
+  "node_modules/postgres-date/index.js"(exports, module) {
+    "use strict";
+    var DATE_TIME = /(\d{1,})-(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})(\.\d{1,})?.*?( BC)?$/;
+    var DATE = /^(\d{1,})-(\d{2})-(\d{2})( BC)?$/;
+    var TIME_ZONE = /([Z+-])(\d{2})?:?(\d{2})?:?(\d{2})?/;
+    var INFINITY = /^-?infinity$/;
+    module.exports = function parseDate(isoDate) {
+      if (INFINITY.test(isoDate)) {
+        return Number(isoDate.replace("i", "I"));
+      }
+      var matches2 = DATE_TIME.exec(isoDate);
+      if (!matches2) {
+        return getDate2(isoDate) || null;
+      }
+      var isBC = !!matches2[8];
+      var year = parseInt(matches2[1], 10);
+      if (isBC) {
+        year = bcYearToNegativeYear(year);
+      }
+      var month = parseInt(matches2[2], 10) - 1;
+      var day = matches2[3];
+      var hour = parseInt(matches2[4], 10);
+      var minute = parseInt(matches2[5], 10);
+      var second = parseInt(matches2[6], 10);
+      var ms = matches2[7];
+      ms = ms ? 1e3 * parseFloat(ms) : 0;
+      var date;
+      var offset2 = timeZoneOffset(isoDate);
+      if (offset2 != null) {
+        date = new Date(Date.UTC(year, month, day, hour, minute, second, ms));
+        if (is0To99(year)) {
+          date.setUTCFullYear(year);
+        }
+        if (offset2 !== 0) {
+          date.setTime(date.getTime() - offset2);
+        }
+      } else {
+        date = new Date(year, month, day, hour, minute, second, ms);
+        if (is0To99(year)) {
+          date.setFullYear(year);
+        }
+      }
+      return date;
+    };
+    function getDate2(isoDate) {
+      var matches2 = DATE.exec(isoDate);
+      if (!matches2) {
+        return;
+      }
+      var year = parseInt(matches2[1], 10);
+      var isBC = !!matches2[4];
+      if (isBC) {
+        year = bcYearToNegativeYear(year);
+      }
+      var month = parseInt(matches2[2], 10) - 1;
+      var day = matches2[3];
+      var date = new Date(year, month, day);
+      if (is0To99(year)) {
+        date.setFullYear(year);
+      }
+      return date;
+    }
+    function timeZoneOffset(isoDate) {
+      if (isoDate.endsWith("+00")) {
+        return 0;
+      }
+      var zone = TIME_ZONE.exec(isoDate.split(" ")[1]);
+      if (!zone) return;
+      var type = zone[1];
+      if (type === "Z") {
+        return 0;
+      }
+      var sign = type === "-" ? -1 : 1;
+      var offset2 = parseInt(zone[2], 10) * 3600 + parseInt(zone[3] || 0, 10) * 60 + parseInt(zone[4] || 0, 10);
+      return offset2 * sign * 1e3;
+    }
+    function bcYearToNegativeYear(year) {
+      return -(year - 1);
+    }
+    function is0To99(num) {
+      return num >= 0 && num < 100;
+    }
+  }
+});
+
+// node_modules/xtend/mutable.js
+var require_mutable = __commonJS({
+  "node_modules/xtend/mutable.js"(exports, module) {
+    module.exports = extend;
+    var hasOwnProperty = Object.prototype.hasOwnProperty;
+    function extend(target) {
+      for (var i5 = 1; i5 < arguments.length; i5++) {
+        var source = arguments[i5];
+        for (var key in source) {
+          if (hasOwnProperty.call(source, key)) {
+            target[key] = source[key];
+          }
+        }
+      }
+      return target;
+    }
+  }
+});
+
+// node_modules/postgres-interval/index.js
+var require_postgres_interval = __commonJS({
+  "node_modules/postgres-interval/index.js"(exports, module) {
+    "use strict";
+    var extend = require_mutable();
+    module.exports = PostgresInterval;
+    function PostgresInterval(raw) {
+      if (!(this instanceof PostgresInterval)) {
+        return new PostgresInterval(raw);
+      }
+      extend(this, parse7(raw));
+    }
+    var properties = ["seconds", "minutes", "hours", "days", "months", "years"];
+    PostgresInterval.prototype.toPostgres = function() {
+      var filtered = properties.filter(this.hasOwnProperty, this);
+      if (this.milliseconds && filtered.indexOf("seconds") < 0) {
+        filtered.push("seconds");
+      }
+      if (filtered.length === 0) return "0";
+      return filtered.map(function(property) {
+        var value2 = this[property] || 0;
+        if (property === "seconds" && this.milliseconds) {
+          value2 = (value2 + this.milliseconds / 1e3).toFixed(6).replace(/\.?0+$/, "");
+        }
+        return value2 + " " + property;
+      }, this).join(" ");
+    };
+    var propertiesISOEquivalent = {
+      years: "Y",
+      months: "M",
+      days: "D",
+      hours: "H",
+      minutes: "M",
+      seconds: "S"
+    };
+    var dateProperties = ["years", "months", "days"];
+    var timeProperties = ["hours", "minutes", "seconds"];
+    PostgresInterval.prototype.toISOString = PostgresInterval.prototype.toISO = function() {
+      var datePart = dateProperties.map(buildProperty, this).join("");
+      var timePart = timeProperties.map(buildProperty, this).join("");
+      return "P" + datePart + "T" + timePart;
+      function buildProperty(property) {
+        var value2 = this[property] || 0;
+        if (property === "seconds" && this.milliseconds) {
+          value2 = (value2 + this.milliseconds / 1e3).toFixed(6).replace(/0+$/, "");
+        }
+        return value2 + propertiesISOEquivalent[property];
+      }
+    };
+    var NUMBER = "([+-]?\\d+)";
+    var YEAR = NUMBER + "\\s+years?";
+    var MONTH = NUMBER + "\\s+mons?";
+    var DAY = NUMBER + "\\s+days?";
+    var TIME = "([+-])?([\\d]*):(\\d\\d):(\\d\\d)\\.?(\\d{1,6})?";
+    var INTERVAL = new RegExp([YEAR, MONTH, DAY, TIME].map(function(regexString) {
+      return "(" + regexString + ")?";
+    }).join("\\s*"));
+    var positions = {
+      years: 2,
+      months: 4,
+      days: 6,
+      hours: 9,
+      minutes: 10,
+      seconds: 11,
+      milliseconds: 12
+    };
+    var negatives = ["hours", "minutes", "seconds", "milliseconds"];
+    function parseMilliseconds(fraction) {
+      var microseconds = fraction + "000000".slice(fraction.length);
+      return parseInt(microseconds, 10) / 1e3;
+    }
+    function parse7(interval) {
+      if (!interval) return {};
+      var matches2 = INTERVAL.exec(interval);
+      var isNegative = matches2[8] === "-";
+      return Object.keys(positions).reduce(function(parsed, property) {
+        var position = positions[property];
+        var value2 = matches2[position];
+        if (!value2) return parsed;
+        value2 = property === "milliseconds" ? parseMilliseconds(value2) : parseInt(value2, 10);
+        if (!value2) return parsed;
+        if (isNegative && ~negatives.indexOf(property)) {
+          value2 *= -1;
+        }
+        parsed[property] = value2;
+        return parsed;
+      }, {});
+    }
+  }
+});
+
+// node_modules/postgres-bytea/index.js
+var require_postgres_bytea = __commonJS({
+  "node_modules/postgres-bytea/index.js"(exports, module) {
+    "use strict";
+    var bufferFrom = Buffer.from || Buffer;
+    module.exports = function parseBytea(input) {
+      if (/^\\x/.test(input)) {
+        return bufferFrom(input.substr(2), "hex");
+      }
+      var output = "";
+      var i5 = 0;
+      while (i5 < input.length) {
+        if (input[i5] !== "\\") {
+          output += input[i5];
+          ++i5;
+        } else {
+          if (/[0-7]{3}/.test(input.substr(i5 + 1, 3))) {
+            output += String.fromCharCode(parseInt(input.substr(i5 + 1, 3), 8));
+            i5 += 4;
+          } else {
+            var backslashes = 1;
+            while (i5 + backslashes < input.length && input[i5 + backslashes] === "\\") {
+              backslashes++;
+            }
+            for (var k5 = 0; k5 < Math.floor(backslashes / 2); ++k5) {
+              output += "\\";
+            }
+            i5 += Math.floor(backslashes / 2) * 2;
+          }
+        }
+      }
+      return bufferFrom(output, "binary");
+    };
+  }
+});
+
+// node_modules/pg-types/lib/textParsers.js
+var require_textParsers = __commonJS({
+  "node_modules/pg-types/lib/textParsers.js"(exports, module) {
+    var array2 = require_postgres_array();
+    var arrayParser = require_arrayParser();
+    var parseDate = require_postgres_date();
+    var parseInterval = require_postgres_interval();
+    var parseByteA = require_postgres_bytea();
+    function allowNull(fn3) {
+      return function nullAllowed(value2) {
+        if (value2 === null) return value2;
+        return fn3(value2);
+      };
+    }
+    function parseBool(value2) {
+      if (value2 === null) return value2;
+      return value2 === "TRUE" || value2 === "t" || value2 === "true" || value2 === "y" || value2 === "yes" || value2 === "on" || value2 === "1";
+    }
+    function parseBoolArray(value2) {
+      if (!value2) return null;
+      return array2.parse(value2, parseBool);
+    }
+    function parseBaseTenInt(string2) {
+      return parseInt(string2, 10);
+    }
+    function parseIntegerArray(value2) {
+      if (!value2) return null;
+      return array2.parse(value2, allowNull(parseBaseTenInt));
+    }
+    function parseBigIntegerArray(value2) {
+      if (!value2) return null;
+      return array2.parse(value2, allowNull(function(entry) {
+        return parseBigInteger(entry).trim();
+      }));
+    }
+    var parsePointArray = function(value2) {
+      if (!value2) {
+        return null;
+      }
+      var p4 = arrayParser.create(value2, function(entry) {
+        if (entry !== null) {
+          entry = parsePoint(entry);
+        }
+        return entry;
+      });
+      return p4.parse();
+    };
+    var parseFloatArray = function(value2) {
+      if (!value2) {
+        return null;
+      }
+      var p4 = arrayParser.create(value2, function(entry) {
+        if (entry !== null) {
+          entry = parseFloat(entry);
+        }
+        return entry;
+      });
+      return p4.parse();
+    };
+    var parseStringArray = function(value2) {
+      if (!value2) {
+        return null;
+      }
+      var p4 = arrayParser.create(value2);
+      return p4.parse();
+    };
+    var parseDateArray = function(value2) {
+      if (!value2) {
+        return null;
+      }
+      var p4 = arrayParser.create(value2, function(entry) {
+        if (entry !== null) {
+          entry = parseDate(entry);
+        }
+        return entry;
+      });
+      return p4.parse();
+    };
+    var parseIntervalArray = function(value2) {
+      if (!value2) {
+        return null;
+      }
+      var p4 = arrayParser.create(value2, function(entry) {
+        if (entry !== null) {
+          entry = parseInterval(entry);
+        }
+        return entry;
+      });
+      return p4.parse();
+    };
+    var parseByteAArray = function(value2) {
+      if (!value2) {
+        return null;
+      }
+      return array2.parse(value2, allowNull(parseByteA));
+    };
+    var parseInteger = function(value2) {
+      return parseInt(value2, 10);
+    };
+    var parseBigInteger = function(value2) {
+      var valStr = String(value2);
+      if (/^\d+$/.test(valStr)) {
+        return valStr;
+      }
+      return value2;
+    };
+    var parseJsonArray = function(value2) {
+      if (!value2) {
+        return null;
+      }
+      return array2.parse(value2, allowNull(JSON.parse));
+    };
+    var parsePoint = function(value2) {
+      if (value2[0] !== "(") {
+        return null;
+      }
+      value2 = value2.substring(1, value2.length - 1).split(",");
+      return {
+        x: parseFloat(value2[0]),
+        y: parseFloat(value2[1])
+      };
+    };
+    var parseCircle = function(value2) {
+      if (value2[0] !== "<" && value2[1] !== "(") {
+        return null;
+      }
+      var point = "(";
+      var radius = "";
+      var pointParsed = false;
+      for (var i5 = 2; i5 < value2.length - 1; i5++) {
+        if (!pointParsed) {
+          point += value2[i5];
+        }
+        if (value2[i5] === ")") {
+          pointParsed = true;
+          continue;
+        } else if (!pointParsed) {
+          continue;
+        }
+        if (value2[i5] === ",") {
+          continue;
+        }
+        radius += value2[i5];
+      }
+      var result = parsePoint(point);
+      result.radius = parseFloat(radius);
+      return result;
+    };
+    var init5 = function(register) {
+      register(20, parseBigInteger);
+      register(21, parseInteger);
+      register(23, parseInteger);
+      register(26, parseInteger);
+      register(700, parseFloat);
+      register(701, parseFloat);
+      register(16, parseBool);
+      register(1082, parseDate);
+      register(1114, parseDate);
+      register(1184, parseDate);
+      register(600, parsePoint);
+      register(651, parseStringArray);
+      register(718, parseCircle);
+      register(1e3, parseBoolArray);
+      register(1001, parseByteAArray);
+      register(1005, parseIntegerArray);
+      register(1007, parseIntegerArray);
+      register(1028, parseIntegerArray);
+      register(1016, parseBigIntegerArray);
+      register(1017, parsePointArray);
+      register(1021, parseFloatArray);
+      register(1022, parseFloatArray);
+      register(1231, parseFloatArray);
+      register(1014, parseStringArray);
+      register(1015, parseStringArray);
+      register(1008, parseStringArray);
+      register(1009, parseStringArray);
+      register(1040, parseStringArray);
+      register(1041, parseStringArray);
+      register(1115, parseDateArray);
+      register(1182, parseDateArray);
+      register(1185, parseDateArray);
+      register(1186, parseInterval);
+      register(1187, parseIntervalArray);
+      register(17, parseByteA);
+      register(114, JSON.parse.bind(JSON));
+      register(3802, JSON.parse.bind(JSON));
+      register(199, parseJsonArray);
+      register(3807, parseJsonArray);
+      register(3907, parseStringArray);
+      register(2951, parseStringArray);
+      register(791, parseStringArray);
+      register(1183, parseStringArray);
+      register(1270, parseStringArray);
+    };
+    module.exports = {
+      init: init5
+    };
+  }
+});
+
+// node_modules/pg-int8/index.js
+var require_pg_int8 = __commonJS({
+  "node_modules/pg-int8/index.js"(exports, module) {
+    "use strict";
+    var BASE = 1e6;
+    function readInt8(buffer) {
+      var high = buffer.readInt32BE(0);
+      var low = buffer.readUInt32BE(4);
+      var sign = "";
+      if (high < 0) {
+        high = ~high + (low === 0);
+        low = ~low + 1 >>> 0;
+        sign = "-";
+      }
+      var result = "";
+      var carry;
+      var t5;
+      var digits;
+      var pad2;
+      var l6;
+      var i5;
+      {
+        carry = high % BASE;
+        high = high / BASE >>> 0;
+        t5 = 4294967296 * carry + low;
+        low = t5 / BASE >>> 0;
+        digits = "" + (t5 - BASE * low);
+        if (low === 0 && high === 0) {
+          return sign + digits + result;
+        }
+        pad2 = "";
+        l6 = 6 - digits.length;
+        for (i5 = 0; i5 < l6; i5++) {
+          pad2 += "0";
+        }
+        result = pad2 + digits + result;
+      }
+      {
+        carry = high % BASE;
+        high = high / BASE >>> 0;
+        t5 = 4294967296 * carry + low;
+        low = t5 / BASE >>> 0;
+        digits = "" + (t5 - BASE * low);
+        if (low === 0 && high === 0) {
+          return sign + digits + result;
+        }
+        pad2 = "";
+        l6 = 6 - digits.length;
+        for (i5 = 0; i5 < l6; i5++) {
+          pad2 += "0";
+        }
+        result = pad2 + digits + result;
+      }
+      {
+        carry = high % BASE;
+        high = high / BASE >>> 0;
+        t5 = 4294967296 * carry + low;
+        low = t5 / BASE >>> 0;
+        digits = "" + (t5 - BASE * low);
+        if (low === 0 && high === 0) {
+          return sign + digits + result;
+        }
+        pad2 = "";
+        l6 = 6 - digits.length;
+        for (i5 = 0; i5 < l6; i5++) {
+          pad2 += "0";
+        }
+        result = pad2 + digits + result;
+      }
+      {
+        carry = high % BASE;
+        t5 = 4294967296 * carry + low;
+        digits = "" + t5 % BASE;
+        return sign + digits + result;
+      }
+    }
+    module.exports = readInt8;
+  }
+});
+
+// node_modules/pg-types/lib/binaryParsers.js
+var require_binaryParsers = __commonJS({
+  "node_modules/pg-types/lib/binaryParsers.js"(exports, module) {
+    var parseInt64 = require_pg_int8();
+    var parseBits = function(data, bits, offset2, invert, callback2) {
+      offset2 = offset2 || 0;
+      invert = invert || false;
+      callback2 = callback2 || function(lastValue, newValue, bits2) {
+        return lastValue * Math.pow(2, bits2) + newValue;
+      };
+      var offsetBytes = offset2 >> 3;
+      var inv = function(value2) {
+        if (invert) {
+          return ~value2 & 255;
+        }
+        return value2;
+      };
+      var mask = 255;
+      var firstBits = 8 - offset2 % 8;
+      if (bits < firstBits) {
+        mask = 255 << 8 - bits & 255;
+        firstBits = bits;
+      }
+      if (offset2) {
+        mask = mask >> offset2 % 8;
+      }
+      var result = 0;
+      if (offset2 % 8 + bits >= 8) {
+        result = callback2(0, inv(data[offsetBytes]) & mask, firstBits);
+      }
+      var bytes = bits + offset2 >> 3;
+      for (var i5 = offsetBytes + 1; i5 < bytes; i5++) {
+        result = callback2(result, inv(data[i5]), 8);
+      }
+      var lastBits = (bits + offset2) % 8;
+      if (lastBits > 0) {
+        result = callback2(result, inv(data[bytes]) >> 8 - lastBits, lastBits);
+      }
+      return result;
+    };
+    var parseFloatFromBits = function(data, precisionBits, exponentBits) {
+      var bias = Math.pow(2, exponentBits - 1) - 1;
+      var sign = parseBits(data, 1);
+      var exponent = parseBits(data, exponentBits, 1);
+      if (exponent === 0) {
+        return 0;
+      }
+      var precisionBitsCounter = 1;
+      var parsePrecisionBits = function(lastValue, newValue, bits) {
+        if (lastValue === 0) {
+          lastValue = 1;
+        }
+        for (var i5 = 1; i5 <= bits; i5++) {
+          precisionBitsCounter /= 2;
+          if ((newValue & 1 << bits - i5) > 0) {
+            lastValue += precisionBitsCounter;
+          }
+        }
+        return lastValue;
+      };
+      var mantissa = parseBits(data, precisionBits, exponentBits + 1, false, parsePrecisionBits);
+      if (exponent == Math.pow(2, exponentBits + 1) - 1) {
+        if (mantissa === 0) {
+          return sign === 0 ? Infinity : -Infinity;
+        }
+        return NaN;
+      }
+      return (sign === 0 ? 1 : -1) * Math.pow(2, exponent - bias) * mantissa;
+    };
+    var parseInt16 = function(value2) {
+      if (parseBits(value2, 1) == 1) {
+        return -1 * (parseBits(value2, 15, 1, true) + 1);
+      }
+      return parseBits(value2, 15, 1);
+    };
+    var parseInt32 = function(value2) {
+      if (parseBits(value2, 1) == 1) {
+        return -1 * (parseBits(value2, 31, 1, true) + 1);
+      }
+      return parseBits(value2, 31, 1);
+    };
+    var parseFloat32 = function(value2) {
+      return parseFloatFromBits(value2, 23, 8);
+    };
+    var parseFloat64 = function(value2) {
+      return parseFloatFromBits(value2, 52, 11);
+    };
+    var parseNumeric = function(value2) {
+      var sign = parseBits(value2, 16, 32);
+      if (sign == 49152) {
+        return NaN;
+      }
+      var weight = Math.pow(1e4, parseBits(value2, 16, 16));
+      var result = 0;
+      var digits = [];
+      var ndigits = parseBits(value2, 16);
+      for (var i5 = 0; i5 < ndigits; i5++) {
+        result += parseBits(value2, 16, 64 + 16 * i5) * weight;
+        weight /= 1e4;
+      }
+      var scale = Math.pow(10, parseBits(value2, 16, 48));
+      return (sign === 0 ? 1 : -1) * Math.round(result * scale) / scale;
+    };
+    var parseDate = function(isUTC, value2) {
+      var sign = parseBits(value2, 1);
+      var rawValue = parseBits(value2, 63, 1);
+      var result = new Date((sign === 0 ? 1 : -1) * rawValue / 1e3 + 9466848e5);
+      if (!isUTC) {
+        result.setTime(result.getTime() + result.getTimezoneOffset() * 6e4);
+      }
+      result.usec = rawValue % 1e3;
+      result.getMicroSeconds = function() {
+        return this.usec;
+      };
+      result.setMicroSeconds = function(value3) {
+        this.usec = value3;
+      };
+      result.getUTCMicroSeconds = function() {
+        return this.usec;
+      };
+      return result;
+    };
+    var parseArray = function(value2) {
+      var dim = parseBits(value2, 32);
+      var flags = parseBits(value2, 32, 32);
+      var elementType = parseBits(value2, 32, 64);
+      var offset2 = 96;
+      var dims = [];
+      for (var i5 = 0; i5 < dim; i5++) {
+        dims[i5] = parseBits(value2, 32, offset2);
+        offset2 += 32;
+        offset2 += 32;
+      }
+      var parseElement = function(elementType2) {
+        var length = parseBits(value2, 32, offset2);
+        offset2 += 32;
+        if (length == 4294967295) {
+          return null;
+        }
+        var result;
+        if (elementType2 == 23 || elementType2 == 20) {
+          result = parseBits(value2, length * 8, offset2);
+          offset2 += length * 8;
+          return result;
+        } else if (elementType2 == 25) {
+          result = value2.toString(this.encoding, offset2 >> 3, (offset2 += length << 3) >> 3);
+          return result;
+        } else {
+          console.log("ERROR: ElementType not implemented: " + elementType2);
+        }
+      };
+      var parse7 = function(dimension, elementType2) {
+        var array2 = [];
+        var i6;
+        if (dimension.length > 1) {
+          var count = dimension.shift();
+          for (i6 = 0; i6 < count; i6++) {
+            array2[i6] = parse7(dimension, elementType2);
+          }
+          dimension.unshift(count);
+        } else {
+          for (i6 = 0; i6 < dimension[0]; i6++) {
+            array2[i6] = parseElement(elementType2);
+          }
+        }
+        return array2;
+      };
+      return parse7(dims, elementType);
+    };
+    var parseText = function(value2) {
+      return value2.toString("utf8");
+    };
+    var parseBool = function(value2) {
+      if (value2 === null) return null;
+      return parseBits(value2, 8) > 0;
+    };
+    var init5 = function(register) {
+      register(20, parseInt64);
+      register(21, parseInt16);
+      register(23, parseInt32);
+      register(26, parseInt32);
+      register(1700, parseNumeric);
+      register(700, parseFloat32);
+      register(701, parseFloat64);
+      register(16, parseBool);
+      register(1114, parseDate.bind(null, false));
+      register(1184, parseDate.bind(null, true));
+      register(1e3, parseArray);
+      register(1007, parseArray);
+      register(1016, parseArray);
+      register(1008, parseArray);
+      register(1009, parseArray);
+      register(25, parseText);
+    };
+    module.exports = {
+      init: init5
+    };
+  }
+});
+
+// node_modules/pg-types/lib/builtins.js
+var require_builtins = __commonJS({
+  "node_modules/pg-types/lib/builtins.js"(exports, module) {
+    module.exports = {
+      BOOL: 16,
+      BYTEA: 17,
+      CHAR: 18,
+      INT8: 20,
+      INT2: 21,
+      INT4: 23,
+      REGPROC: 24,
+      TEXT: 25,
+      OID: 26,
+      TID: 27,
+      XID: 28,
+      CID: 29,
+      JSON: 114,
+      XML: 142,
+      PG_NODE_TREE: 194,
+      SMGR: 210,
+      PATH: 602,
+      POLYGON: 604,
+      CIDR: 650,
+      FLOAT4: 700,
+      FLOAT8: 701,
+      ABSTIME: 702,
+      RELTIME: 703,
+      TINTERVAL: 704,
+      CIRCLE: 718,
+      MACADDR8: 774,
+      MONEY: 790,
+      MACADDR: 829,
+      INET: 869,
+      ACLITEM: 1033,
+      BPCHAR: 1042,
+      VARCHAR: 1043,
+      DATE: 1082,
+      TIME: 1083,
+      TIMESTAMP: 1114,
+      TIMESTAMPTZ: 1184,
+      INTERVAL: 1186,
+      TIMETZ: 1266,
+      BIT: 1560,
+      VARBIT: 1562,
+      NUMERIC: 1700,
+      REFCURSOR: 1790,
+      REGPROCEDURE: 2202,
+      REGOPER: 2203,
+      REGOPERATOR: 2204,
+      REGCLASS: 2205,
+      REGTYPE: 2206,
+      UUID: 2950,
+      TXID_SNAPSHOT: 2970,
+      PG_LSN: 3220,
+      PG_NDISTINCT: 3361,
+      PG_DEPENDENCIES: 3402,
+      TSVECTOR: 3614,
+      TSQUERY: 3615,
+      GTSVECTOR: 3642,
+      REGCONFIG: 3734,
+      REGDICTIONARY: 3769,
+      JSONB: 3802,
+      REGNAMESPACE: 4089,
+      REGROLE: 4096
+    };
+  }
+});
+
+// node_modules/pg-types/index.js
+var require_pg_types = __commonJS({
+  "node_modules/pg-types/index.js"(exports) {
+    var textParsers = require_textParsers();
+    var binaryParsers = require_binaryParsers();
+    var arrayParser = require_arrayParser();
+    var builtinTypes = require_builtins();
+    exports.getTypeParser = getTypeParser;
+    exports.setTypeParser = setTypeParser;
+    exports.arrayParser = arrayParser;
+    exports.builtins = builtinTypes;
+    var typeParsers = {
+      text: {},
+      binary: {}
+    };
+    function noParse(val) {
+      return String(val);
+    }
+    function getTypeParser(oid, format2) {
+      format2 = format2 || "text";
+      if (!typeParsers[format2]) {
+        return noParse;
+      }
+      return typeParsers[format2][oid] || noParse;
+    }
+    function setTypeParser(oid, format2, parseFn) {
+      if (typeof format2 == "function") {
+        parseFn = format2;
+        format2 = "text";
+      }
+      typeParsers[format2][oid] = parseFn;
+    }
+    textParsers.init(function(oid, converter) {
+      typeParsers.text[oid] = converter;
+    });
+    binaryParsers.init(function(oid, converter) {
+      typeParsers.binary[oid] = converter;
+    });
+  }
+});
+
+// node_modules/pg/lib/defaults.js
+var require_defaults = __commonJS({
+  "node_modules/pg/lib/defaults.js"(exports, module) {
+    "use strict";
+    var user;
+    try {
+      user = process.platform === "win32" ? process.env.USERNAME : process.env.USER;
+    } catch {
+    }
+    module.exports = {
+      // database host. defaults to localhost
+      host: "localhost",
+      // database user's name
+      user,
+      // name of database to connect
+      database: void 0,
+      // database user's password
+      password: null,
+      // a Postgres connection string to be used instead of setting individual connection items
+      // NOTE:  Setting this value will cause it to override any other value (such as database or user) defined
+      // in the defaults object.
+      connectionString: void 0,
+      // database port
+      port: 5432,
+      // number of rows to return at a time from a prepared statement's
+      // portal. 0 will return all rows at once
+      rows: 0,
+      // binary result mode
+      binary: false,
+      // Connection pool options - see https://github.com/brianc/node-pg-pool
+      // number of connections to use in connection pool
+      // 0 will disable connection pooling
+      max: 10,
+      // max milliseconds a client can go unused before it is removed
+      // from the pool and destroyed
+      idleTimeoutMillis: 3e4,
+      client_encoding: "",
+      ssl: false,
+      // SSL negotiation style: 'postgres' (traditional SSLRequest) or 'direct'
+      sslnegotiation: void 0,
+      application_name: void 0,
+      fallback_application_name: void 0,
+      options: void 0,
+      parseInputDatesAsUTC: false,
+      // max milliseconds any query using this connection will execute for before timing out in error.
+      // false=unlimited
+      statement_timeout: false,
+      // Abort any statement that waits longer than the specified duration in milliseconds while attempting to acquire a lock.
+      // false=unlimited
+      lock_timeout: false,
+      // Terminate any session with an open transaction that has been idle for longer than the specified duration in milliseconds
+      // false=unlimited
+      idle_in_transaction_session_timeout: false,
+      // max milliseconds to wait for query to complete (client side)
+      query_timeout: false,
+      connect_timeout: 0,
+      keepalives: 1,
+      keepalives_idle: 0
+    };
+    var pgTypes = require_pg_types();
+    var parseBigInteger = pgTypes.getTypeParser(20, "text");
+    var parseBigIntegerArray = pgTypes.getTypeParser(1016, "text");
+    module.exports.__defineSetter__("parseInt8", function(val) {
+      pgTypes.setTypeParser(20, "text", val ? pgTypes.getTypeParser(23, "text") : parseBigInteger);
+      pgTypes.setTypeParser(1016, "text", val ? pgTypes.getTypeParser(1007, "text") : parseBigIntegerArray);
+    });
+  }
+});
+
+// node_modules/pg/lib/utils.js
+var require_utils6 = __commonJS({
+  "node_modules/pg/lib/utils.js"(exports, module) {
+    "use strict";
+    var defaults2 = require_defaults();
+    var nodeUtils = __require("util");
+    var { isDate } = __require("util/types");
+    var invalidDateDeprecationNotice = nodeUtils.deprecate(
+      () => {
+      },
+      "Sending an invalid date to Postgres is deprecated and will throw an error in the next major version of pg. Ensure any Date object passed as a query parameter is valid.",
+      "PG_INVALID_DATE"
+    );
+    function escapeElement(elementRepresentation) {
+      const escaped = elementRepresentation.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+      return '"' + escaped + '"';
+    }
+    function arrayString(val) {
+      let result = "{";
+      for (let i5 = 0; i5 < val.length; i5++) {
+        if (i5 > 0) {
+          result += ",";
+        }
+        let item = val[i5];
+        if (item == null) {
+          result += "NULL";
+        } else if (Array.isArray(item)) {
+          result += arrayString(item);
+        } else if (ArrayBuffer.isView(item)) {
+          if (!(item instanceof Buffer)) {
+            item = Buffer.from(item.buffer, item.byteOffset, item.byteLength);
+          }
+          result += "\\\\x" + item.toString("hex");
+        } else {
+          result += escapeElement(prepareValue(item));
+        }
+      }
+      result += "}";
+      return result;
+    }
+    var prepareValue = function(val, seen2) {
+      if (val == null) {
+        return null;
+      }
+      if (typeof val === "object") {
+        if (val instanceof Buffer) {
+          return val;
+        }
+        if (ArrayBuffer.isView(val)) {
+          return Buffer.from(val.buffer, val.byteOffset, val.byteLength);
+        }
+        if (isDate(val)) {
+          if (isNaN(val.getTime())) {
+            invalidDateDeprecationNotice();
+          }
+          if (defaults2.parseInputDatesAsUTC) {
+            return dateToStringUTC(val);
+          } else {
+            return dateToString(val);
+          }
+        }
+        if (Array.isArray(val)) {
+          return arrayString(val);
+        }
+        return prepareObject(val, seen2);
+      }
+      return val.toString();
+    };
+    function prepareObject(val, seen2) {
+      if (val && typeof val.toPostgres === "function") {
+        seen2 = seen2 || [];
+        if (seen2.indexOf(val) !== -1) {
+          throw new Error('circular reference detected while preparing "' + val + '" for query');
+        }
+        seen2.push(val);
+        return prepareValue(val.toPostgres(prepareValue), seen2);
+      }
+      return JSON.stringify(val);
+    }
+    function dateToString(date) {
+      let offset2 = -date.getTimezoneOffset();
+      let year = date.getFullYear();
+      const isBCYear = year < 1;
+      if (isBCYear) year = Math.abs(year) + 1;
+      let ret = String(year).padStart(4, "0") + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0") + "T" + String(date.getHours()).padStart(2, "0") + ":" + String(date.getMinutes()).padStart(2, "0") + ":" + String(date.getSeconds()).padStart(2, "0") + "." + String(date.getMilliseconds()).padStart(3, "0");
+      if (offset2 < 0) {
+        ret += "-";
+        offset2 *= -1;
+      } else {
+        ret += "+";
+      }
+      ret += String(Math.floor(offset2 / 60)).padStart(2, "0") + ":" + String(offset2 % 60).padStart(2, "0");
+      if (isBCYear) ret += " BC";
+      return ret;
+    }
+    function dateToStringUTC(date) {
+      let year = date.getUTCFullYear();
+      const isBCYear = year < 1;
+      if (isBCYear) year = Math.abs(year) + 1;
+      let ret = String(year).padStart(4, "0") + "-" + String(date.getUTCMonth() + 1).padStart(2, "0") + "-" + String(date.getUTCDate()).padStart(2, "0") + "T" + String(date.getUTCHours()).padStart(2, "0") + ":" + String(date.getUTCMinutes()).padStart(2, "0") + ":" + String(date.getUTCSeconds()).padStart(2, "0") + "." + String(date.getUTCMilliseconds()).padStart(3, "0");
+      ret += "+00:00";
+      if (isBCYear) ret += " BC";
+      return ret;
+    }
+    function normalizeQueryConfig(config, values, callback2) {
+      config = typeof config === "string" ? { text: config } : cloneQueryConfig(config);
+      if (values) {
+        if (typeof values === "function") {
+          config.callback = values;
+        } else {
+          config.values = values;
+        }
+      }
+      if (callback2) {
+        config.callback = callback2;
+      }
+      return config;
+    }
+    function cloneQueryConfig(config) {
+      if (config == null) {
+        return config;
+      }
+      return Object.defineProperties(Object.create(Object.getPrototypeOf(config)), Object.getOwnPropertyDescriptors(config));
+    }
+    var escapeIdentifier2 = function(str) {
+      return '"' + str.replace(/"/g, '""') + '"';
+    };
+    var escapeLiteral2 = function(str) {
+      let hasBackslash = false;
+      let escaped = "'";
+      if (str == null) {
+        return "''";
+      }
+      if (typeof str !== "string") {
+        return "''";
+      }
+      for (let i5 = 0; i5 < str.length; i5++) {
+        const c7 = str[i5];
+        if (c7 === "'") {
+          escaped += c7 + c7;
+        } else if (c7 === "\\") {
+          escaped += c7 + c7;
+          hasBackslash = true;
+        } else {
+          escaped += c7;
+        }
+      }
+      escaped += "'";
+      if (hasBackslash === true) {
+        escaped = " E" + escaped;
+      }
+      return escaped;
+    };
+    module.exports = {
+      prepareValue: function prepareValueWrapper(value2) {
+        return prepareValue(value2);
+      },
+      normalizeQueryConfig,
+      escapeIdentifier: escapeIdentifier2,
+      escapeLiteral: escapeLiteral2
+    };
+  }
+});
+
+// node_modules/pg/lib/crypto/utils.js
+var require_utils7 = __commonJS({
+  "node_modules/pg/lib/crypto/utils.js"(exports, module) {
+    var nodeCrypto = __require("crypto");
+    module.exports = {
+      postgresMd5PasswordHash,
+      randomBytes: randomBytes2,
+      deriveKey,
+      sha256,
+      hashByName,
+      hmacSha256,
+      md5
+    };
+    var webCrypto = nodeCrypto.webcrypto || globalThis.crypto;
+    var subtleCrypto = webCrypto.subtle;
+    var textEncoder = new TextEncoder();
+    function randomBytes2(length) {
+      return webCrypto.getRandomValues(Buffer.alloc(length));
+    }
+    async function md5(string2) {
+      try {
+        return nodeCrypto.createHash("md5").update(string2, "utf-8").digest("hex");
+      } catch (e5) {
+        const data = typeof string2 === "string" ? textEncoder.encode(string2) : string2;
+        const hash2 = await subtleCrypto.digest("MD5", data);
+        return Array.from(new Uint8Array(hash2)).map((b5) => b5.toString(16).padStart(2, "0")).join("");
+      }
+    }
+    async function postgresMd5PasswordHash(user, password, salt) {
+      const inner = await md5(password + user);
+      const outer = await md5(Buffer.concat([Buffer.from(inner), salt]));
+      return "md5" + outer;
+    }
+    async function sha256(text) {
+      return await subtleCrypto.digest("SHA-256", text);
+    }
+    async function hashByName(hashName, text) {
+      return await subtleCrypto.digest(hashName, text);
+    }
+    async function hmacSha256(keyBuffer, msg) {
+      const key = await subtleCrypto.importKey("raw", keyBuffer, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+      return await subtleCrypto.sign("HMAC", key, textEncoder.encode(msg));
+    }
+    async function deriveKey(password, salt, iterations) {
+      const key = await subtleCrypto.importKey("raw", textEncoder.encode(password), "PBKDF2", false, ["deriveBits"]);
+      const params = { name: "PBKDF2", hash: "SHA-256", salt, iterations };
+      return await subtleCrypto.deriveBits(params, key, 32 * 8, ["deriveBits"]);
+    }
+  }
+});
+
+// node_modules/pg/lib/crypto/cert-signatures.js
+var require_cert_signatures = __commonJS({
+  "node_modules/pg/lib/crypto/cert-signatures.js"(exports, module) {
+    function x509Error(msg, cert) {
+      return new Error("SASL channel binding: " + msg + " when parsing public certificate " + cert.toString("base64"));
+    }
+    function readASN1Length(data, index2) {
+      let length = data[index2++];
+      if (length < 128) return { length, index: index2 };
+      const lengthBytes = length & 127;
+      if (lengthBytes > 4) throw x509Error("bad length", data);
+      length = 0;
+      for (let i5 = 0; i5 < lengthBytes; i5++) {
+        length = length << 8 | data[index2++];
+      }
+      return { length, index: index2 };
+    }
+    function readASN1OID(data, index2) {
+      if (data[index2++] !== 6) throw x509Error("non-OID data", data);
+      const { length: OIDLength, index: indexAfterOIDLength } = readASN1Length(data, index2);
+      index2 = indexAfterOIDLength;
+      const lastIndex = index2 + OIDLength;
+      const byte1 = data[index2++];
+      let oid = (byte1 / 40 >> 0) + "." + byte1 % 40;
+      while (index2 < lastIndex) {
+        let value2 = 0;
+        while (index2 < lastIndex) {
+          const nextByte = data[index2++];
+          value2 = value2 << 7 | nextByte & 127;
+          if (nextByte < 128) break;
+        }
+        oid += "." + value2;
+      }
+      return { oid, index: index2 };
+    }
+    function expectASN1Seq(data, index2) {
+      if (data[index2++] !== 48) throw x509Error("non-sequence data", data);
+      return readASN1Length(data, index2);
+    }
+    function signatureAlgorithmHashFromCertificate(data, index2) {
+      if (index2 === void 0) index2 = 0;
+      index2 = expectASN1Seq(data, index2).index;
+      const { length: certInfoLength, index: indexAfterCertInfoLength } = expectASN1Seq(data, index2);
+      index2 = indexAfterCertInfoLength + certInfoLength;
+      index2 = expectASN1Seq(data, index2).index;
+      const { oid, index: indexAfterOID } = readASN1OID(data, index2);
+      switch (oid) {
+        // RSA
+        case "1.2.840.113549.1.1.4":
+          return "MD5";
+        case "1.2.840.113549.1.1.5":
+          return "SHA-1";
+        case "1.2.840.113549.1.1.11":
+          return "SHA-256";
+        case "1.2.840.113549.1.1.12":
+          return "SHA-384";
+        case "1.2.840.113549.1.1.13":
+          return "SHA-512";
+        case "1.2.840.113549.1.1.14":
+          return "SHA-224";
+        case "1.2.840.113549.1.1.15":
+          return "SHA512-224";
+        case "1.2.840.113549.1.1.16":
+          return "SHA512-256";
+        // ECDSA
+        case "1.2.840.10045.4.1":
+          return "SHA-1";
+        case "1.2.840.10045.4.3.1":
+          return "SHA-224";
+        case "1.2.840.10045.4.3.2":
+          return "SHA-256";
+        case "1.2.840.10045.4.3.3":
+          return "SHA-384";
+        case "1.2.840.10045.4.3.4":
+          return "SHA-512";
+        // RSASSA-PSS: hash is indicated separately
+        case "1.2.840.113549.1.1.10": {
+          index2 = indexAfterOID;
+          index2 = expectASN1Seq(data, index2).index;
+          if (data[index2++] !== 160) throw x509Error("non-tag data", data);
+          index2 = readASN1Length(data, index2).index;
+          index2 = expectASN1Seq(data, index2).index;
+          const { oid: hashOID } = readASN1OID(data, index2);
+          switch (hashOID) {
+            // standalone hash OIDs
+            case "1.2.840.113549.2.5":
+              return "MD5";
+            case "1.3.14.3.2.26":
+              return "SHA-1";
+            case "2.16.840.1.101.3.4.2.1":
+              return "SHA-256";
+            case "2.16.840.1.101.3.4.2.2":
+              return "SHA-384";
+            case "2.16.840.1.101.3.4.2.3":
+              return "SHA-512";
+          }
+          throw x509Error("unknown hash OID " + hashOID, data);
+        }
+        // Ed25519 -- see https://github.com/openssl/openssl/issues/15477
+        case "1.3.101.110":
+        case "1.3.101.112":
+          return "SHA-512";
+        // Ed448 -- still not in pg 17.2 (if supported, digest would be SHAKE256 x 64 bytes)
+        case "1.3.101.111":
+        case "1.3.101.113":
+          throw x509Error("Ed448 certificate channel binding is not currently supported by Postgres");
+      }
+      throw x509Error("unknown OID " + oid, data);
+    }
+    module.exports = { signatureAlgorithmHashFromCertificate };
+  }
+});
+
+// node_modules/pg/lib/crypto/sasl.js
+var require_sasl = __commonJS({
+  "node_modules/pg/lib/crypto/sasl.js"(exports, module) {
+    "use strict";
+    var crypto5 = require_utils7();
+    var { signatureAlgorithmHashFromCertificate } = require_cert_signatures();
+    function saslprep(password) {
+      const nonAsciiSpace = /[\u00A0\u1680\u2000-\u200B\u202F\u205F\u3000]/g;
+      const mappedToNothing = /[\u00AD\u034F\u1806\u180B\u180C\u180D\u200C\u200D\u2060\uFE00-\uFE0F\uFEFF]/g;
+      return password.replace(nonAsciiSpace, " ").replace(mappedToNothing, "").normalize("NFKC");
+    }
+    var DEFAULT_MAX_SCRAM_ITERATIONS = 1e5;
+    function startSession(mechanisms, stream, scramMaxIterations = DEFAULT_MAX_SCRAM_ITERATIONS) {
+      const candidates = ["SCRAM-SHA-256"];
+      if (stream) candidates.unshift("SCRAM-SHA-256-PLUS");
+      const mechanism = candidates.find((candidate) => mechanisms.includes(candidate));
+      if (!mechanism) {
+        throw new Error("SASL: Only mechanism(s) " + candidates.join(" and ") + " are supported");
+      }
+      if (mechanism === "SCRAM-SHA-256-PLUS" && typeof stream.getPeerCertificate !== "function") {
+        throw new Error("SASL: Mechanism SCRAM-SHA-256-PLUS requires a certificate");
+      }
+      const clientNonce = crypto5.randomBytes(18).toString("base64");
+      const gs2Header = mechanism === "SCRAM-SHA-256-PLUS" ? "p=tls-server-end-point" : stream ? "y" : "n";
+      return {
+        mechanism,
+        clientNonce,
+        response: gs2Header + ",,n=*,r=" + clientNonce,
+        message: "SASLInitialResponse",
+        scramMaxIterations
+      };
+    }
+    async function continueSession(session, password, serverData, stream) {
+      if (session.message !== "SASLInitialResponse") {
+        throw new Error("SASL: Last message was not SASLInitialResponse");
+      }
+      if (typeof password !== "string") {
+        throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: client password must be a string");
+      }
+      if (password === "") {
+        throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: client password must be a non-empty string");
+      }
+      if (typeof serverData !== "string") {
+        throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: serverData must be a string");
+      }
+      const sv = parseServerFirstMessage(serverData);
+      if (!sv.nonce.startsWith(session.clientNonce)) {
+        throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: server nonce does not start with client nonce");
+      } else if (sv.nonce.length === session.clientNonce.length) {
+        throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: server nonce is too short");
+      }
+      const scramMaxIterations = typeof session.scramMaxIterations === "number" ? session.scramMaxIterations : DEFAULT_MAX_SCRAM_ITERATIONS;
+      if (scramMaxIterations !== 0 && sv.iteration > scramMaxIterations) {
+        throw new Error(
+          "SASL: SCRAM-SERVER-FIRST-MESSAGE: iteration count " + sv.iteration + " exceeds scramMaxIterations of " + scramMaxIterations
+        );
+      }
+      const clientFirstMessageBare = "n=*,r=" + session.clientNonce;
+      const serverFirstMessage = "r=" + sv.nonce + ",s=" + sv.salt + ",i=" + sv.iteration;
+      let channelBinding = stream ? "eSws" : "biws";
+      if (session.mechanism === "SCRAM-SHA-256-PLUS") {
+        const peerCert = stream.getPeerCertificate().raw;
+        let hashName = signatureAlgorithmHashFromCertificate(peerCert);
+        if (hashName === "MD5" || hashName === "SHA-1") hashName = "SHA-256";
+        const certHash = await crypto5.hashByName(hashName, peerCert);
+        const bindingData = Buffer.concat([Buffer.from("p=tls-server-end-point,,"), Buffer.from(certHash)]);
+        channelBinding = bindingData.toString("base64");
+      }
+      const clientFinalMessageWithoutProof = "c=" + channelBinding + ",r=" + sv.nonce;
+      const authMessage = clientFirstMessageBare + "," + serverFirstMessage + "," + clientFinalMessageWithoutProof;
+      const saltBytes = Buffer.from(sv.salt, "base64");
+      const saltedPassword = await crypto5.deriveKey(saslprep(password), saltBytes, sv.iteration);
+      const clientKey = await crypto5.hmacSha256(saltedPassword, "Client Key");
+      const storedKey = await crypto5.sha256(clientKey);
+      const clientSignature = await crypto5.hmacSha256(storedKey, authMessage);
+      const clientProof = xorBuffers(Buffer.from(clientKey), Buffer.from(clientSignature)).toString("base64");
+      const serverKey = await crypto5.hmacSha256(saltedPassword, "Server Key");
+      const serverSignatureBytes = await crypto5.hmacSha256(serverKey, authMessage);
+      session.message = "SASLResponse";
+      session.serverSignature = Buffer.from(serverSignatureBytes).toString("base64");
+      session.response = clientFinalMessageWithoutProof + ",p=" + clientProof;
+    }
+    function finalizeSession(session, serverData) {
+      if (session.message !== "SASLResponse") {
+        throw new Error("SASL: Last message was not SASLResponse");
+      }
+      if (typeof serverData !== "string") {
+        throw new Error("SASL: SCRAM-SERVER-FINAL-MESSAGE: serverData must be a string");
+      }
+      const { serverSignature } = parseServerFinalMessage(serverData);
+      if (serverSignature !== session.serverSignature) {
+        throw new Error("SASL: SCRAM-SERVER-FINAL-MESSAGE: server signature does not match");
+      }
+    }
+    function isPrintableChars(text) {
+      if (typeof text !== "string") {
+        throw new TypeError("SASL: text must be a string");
+      }
+      return text.split("").map((_5, i5) => text.charCodeAt(i5)).every((c7) => c7 >= 33 && c7 <= 43 || c7 >= 45 && c7 <= 126);
+    }
+    function isBase64(text) {
+      return /^(?:[a-zA-Z0-9+/]{4})*(?:[a-zA-Z0-9+/]{2}==|[a-zA-Z0-9+/]{3}=)?$/.test(text);
+    }
+    function parseAttributePairs(text) {
+      if (typeof text !== "string") {
+        throw new TypeError("SASL: attribute pairs text must be a string");
+      }
+      return new Map(
+        text.split(",").map((attrValue) => {
+          if (!/^.=/.test(attrValue)) {
+            throw new Error("SASL: Invalid attribute pair entry");
+          }
+          const name = attrValue[0];
+          const value2 = attrValue.substring(2);
+          return [name, value2];
+        })
+      );
+    }
+    function parseServerFirstMessage(data) {
+      const attrPairs = parseAttributePairs(data);
+      const nonce = attrPairs.get("r");
+      if (!nonce) {
+        throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: nonce missing");
+      } else if (!isPrintableChars(nonce)) {
+        throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: nonce must only contain printable characters");
+      }
+      const salt = attrPairs.get("s");
+      if (!salt) {
+        throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: salt missing");
+      } else if (!isBase64(salt)) {
+        throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: salt must be base64");
+      }
+      const iterationText = attrPairs.get("i");
+      if (!iterationText) {
+        throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: iteration missing");
+      } else if (!/^[1-9][0-9]*$/.test(iterationText)) {
+        throw new Error("SASL: SCRAM-SERVER-FIRST-MESSAGE: invalid iteration count");
+      }
+      const iteration = parseInt(iterationText, 10);
+      return {
+        nonce,
+        salt,
+        iteration
+      };
+    }
+    function parseServerFinalMessage(serverData) {
+      const attrPairs = parseAttributePairs(serverData);
+      const error3 = attrPairs.get("e");
+      const serverSignature = attrPairs.get("v");
+      if (error3) {
+        throw new Error(`SASL: SCRAM-SERVER-FINAL-MESSAGE: server returned error: "${error3}"`);
+      }
+      if (!serverSignature) {
+        throw new Error("SASL: SCRAM-SERVER-FINAL-MESSAGE: server signature is missing");
+      } else if (!isBase64(serverSignature)) {
+        throw new Error("SASL: SCRAM-SERVER-FINAL-MESSAGE: server signature must be base64");
+      }
+      return {
+        serverSignature
+      };
+    }
+    function xorBuffers(a5, b5) {
+      if (!Buffer.isBuffer(a5)) {
+        throw new TypeError("first argument must be a Buffer");
+      }
+      if (!Buffer.isBuffer(b5)) {
+        throw new TypeError("second argument must be a Buffer");
+      }
+      if (a5.length !== b5.length) {
+        throw new Error("Buffer lengths must match");
+      }
+      if (a5.length === 0) {
+        throw new Error("Buffers cannot be empty");
+      }
+      return Buffer.from(a5.map((_5, i5) => a5[i5] ^ b5[i5]));
+    }
+    module.exports = {
+      startSession,
+      continueSession,
+      finalizeSession,
+      DEFAULT_MAX_SCRAM_ITERATIONS
+    };
+  }
+});
+
+// node_modules/pg/lib/type-overrides.js
+var require_type_overrides = __commonJS({
+  "node_modules/pg/lib/type-overrides.js"(exports, module) {
+    "use strict";
+    var types4 = require_pg_types();
+    function TypeOverrides2(userTypes) {
+      this._types = userTypes || types4;
+      this.text = {};
+      this.binary = {};
+    }
+    TypeOverrides2.prototype.getOverrides = function(format2) {
+      switch (format2) {
+        case "text":
+          return this.text;
+        case "binary":
+          return this.binary;
+        default:
+          return {};
+      }
+    };
+    TypeOverrides2.prototype.setTypeParser = function(oid, format2, parseFn) {
+      if (typeof format2 === "function") {
+        parseFn = format2;
+        format2 = "text";
+      }
+      this.getOverrides(format2)[oid] = parseFn;
+    };
+    TypeOverrides2.prototype.getTypeParser = function(oid, format2) {
+      format2 = format2 || "text";
+      return this.getOverrides(format2)[oid] || this._types.getTypeParser(oid, format2);
+    };
+    module.exports = TypeOverrides2;
+  }
+});
+
+// node_modules/pg-connection-string/index.js
+var require_pg_connection_string = __commonJS({
+  "node_modules/pg-connection-string/index.js"(exports, module) {
+    "use strict";
+    function parse7(str, options = {}) {
+      if (str.charAt(0) === "/") {
+        const config2 = str.split(" ");
+        return { host: config2[0], database: config2[1] };
+      }
+      const config = /* @__PURE__ */ Object.create(null);
+      let result;
+      let dummyHost = false;
+      if (/ |%[^a-f0-9]|%[a-f0-9][^a-f0-9]/i.test(str)) {
+        str = encodeURI(str).replace(/%25(\d\d)/g, "%$1");
+      }
+      try {
+        try {
+          result = new URL(str, "postgres://base");
+        } catch (e5) {
+          result = new URL(str.replace("@/", "@___DUMMY___/"), "postgres://base");
+          dummyHost = true;
+        }
+      } catch (err2) {
+        err2.input && (err2.input = "*****REDACTED*****");
+        throw err2;
+      }
+      for (const entry of result.searchParams.entries()) {
+        config[entry[0]] = entry[1];
+      }
+      config.user = config.user || decodeURIComponent(result.username);
+      config.password = config.password || decodeURIComponent(result.password);
+      if (result.protocol == "socket:") {
+        config.host = decodeURI(result.pathname);
+        config.database = result.searchParams.get("db");
+        config.client_encoding = result.searchParams.get("encoding");
+        return config;
+      }
+      const hostname = (dummyHost ? "" : result.hostname).replace(/^\[(.+)\]$/, "$1");
+      if (!config.host) {
+        config.host = decodeURIComponent(hostname);
+      } else if (hostname && /^%2f/i.test(hostname)) {
+        result.pathname = hostname + result.pathname;
+      }
+      if (!config.port) {
+        config.port = result.port;
+      }
+      const pathname = result.pathname.slice(1) || null;
+      config.database = pathname ? decodeURI(pathname) : null;
+      if (config.ssl === "true" || config.ssl === "1") {
+        config.ssl = true;
+      }
+      if (config.ssl === "0") {
+        config.ssl = false;
+      }
+      if (config.sslcert || config.sslkey || config.sslrootcert || config.sslmode) {
+        config.ssl = {};
+      }
+      if (config.sslnegotiation === "direct" && config.ssl === void 0) {
+        config.ssl = true;
+      }
+      const fs5 = config.sslcert || config.sslkey || config.sslrootcert ? __require("fs") : null;
+      if (config.sslcert) {
+        config.ssl.cert = fs5.readFileSync(config.sslcert).toString();
+      }
+      if (config.sslkey) {
+        config.ssl.key = fs5.readFileSync(config.sslkey).toString();
+      }
+      if (config.sslrootcert) {
+        config.ssl.ca = fs5.readFileSync(config.sslrootcert).toString();
+      }
+      if (options.useLibpqCompat && config.uselibpqcompat) {
+        throw new Error("Both useLibpqCompat and uselibpqcompat are set. Please use only one of them.");
+      }
+      if (config.uselibpqcompat === "true" || options.useLibpqCompat) {
+        switch (config.sslmode) {
+          case "disable": {
+            config.ssl = false;
+            break;
+          }
+          case "prefer": {
+            config.ssl.rejectUnauthorized = false;
+            break;
+          }
+          case "require": {
+            if (config.sslrootcert) {
+              config.ssl.checkServerIdentity = function() {
+              };
+            } else {
+              config.ssl.rejectUnauthorized = false;
+            }
+            break;
+          }
+          case "verify-ca": {
+            if (!config.ssl.ca) {
+              throw new Error(
+                "SECURITY WARNING: Using sslmode=verify-ca requires specifying a CA with sslrootcert. If a public CA is used, verify-ca allows connections to a server that somebody else may have registered with the CA, making you vulnerable to Man-in-the-Middle attacks. Either specify a custom CA certificate with sslrootcert parameter or use sslmode=verify-full for proper security."
+              );
+            }
+            config.ssl.checkServerIdentity = function() {
+            };
+            break;
+          }
+          case "verify-full": {
+            break;
+          }
+        }
+      } else {
+        switch (config.sslmode) {
+          case "disable": {
+            config.ssl = false;
+            break;
+          }
+          case "prefer":
+          case "require":
+          case "verify-ca":
+          case "verify-full": {
+            if (config.sslmode !== "verify-full") {
+              deprecatedSslModeWarning(config.sslmode);
+            }
+            break;
+          }
+          case "no-verify": {
+            config.ssl.rejectUnauthorized = false;
+            break;
+          }
+        }
+      }
+      return config;
+    }
+    function toConnectionOptions(sslConfig) {
+      const connectionOptions = Object.entries(sslConfig).reduce((c7, [key, value2]) => {
+        if (value2 !== void 0 && value2 !== null) {
+          c7[key] = value2;
+        }
+        return c7;
+      }, /* @__PURE__ */ Object.create(null));
+      return connectionOptions;
+    }
+    function toClientConfig(config) {
+      const poolConfig = Object.entries(config).reduce((c7, [key, value2]) => {
+        if (key === "ssl") {
+          const sslConfig = value2;
+          if (typeof sslConfig === "boolean") {
+            c7[key] = sslConfig;
+          }
+          if (typeof sslConfig === "object") {
+            c7[key] = toConnectionOptions(sslConfig);
+          }
+        } else if (value2 !== void 0 && value2 !== null) {
+          if (key === "port") {
+            if (value2 !== "") {
+              const v2 = parseInt(value2, 10);
+              if (isNaN(v2)) {
+                throw new Error(`Invalid ${key}: ${value2}`);
+              }
+              c7[key] = v2;
+            }
+          } else {
+            c7[key] = value2;
+          }
+        }
+        return c7;
+      }, /* @__PURE__ */ Object.create(null));
+      return poolConfig;
+    }
+    function parseIntoClientConfig(str) {
+      return toClientConfig(parse7(str));
+    }
+    function deprecatedSslModeWarning(sslmode) {
+      if (!deprecatedSslModeWarning.warned && typeof process !== "undefined" && process.emitWarning) {
+        deprecatedSslModeWarning.warned = true;
+        process.emitWarning(`SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=${sslmode}'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.`);
+      }
+    }
+    module.exports = parse7;
+    parse7.parse = parse7;
+    parse7.toClientConfig = toClientConfig;
+    parse7.parseIntoClientConfig = parseIntoClientConfig;
+  }
+});
+
+// node_modules/pg/lib/connection-parameters.js
+var require_connection_parameters = __commonJS({
+  "node_modules/pg/lib/connection-parameters.js"(exports, module) {
+    "use strict";
+    var dns = __require("dns");
+    var defaults2 = require_defaults();
+    var parse7 = require_pg_connection_string().parse;
+    var val = function(key, config, envVar) {
+      if (config[key]) {
+        return config[key];
+      }
+      if (envVar === void 0) {
+        envVar = process.env["PG" + key.toUpperCase()];
+      } else if (envVar === false) {
+      } else {
+        envVar = process.env[envVar];
+      }
+      return envVar || defaults2[key];
+    };
+    var readSSLConfigFromEnvironment = function() {
+      switch (process.env.PGSSLMODE) {
+        case "disable":
+          return false;
+        case "prefer":
+        case "require":
+        case "verify-ca":
+        case "verify-full":
+          return true;
+        case "no-verify":
+          return { rejectUnauthorized: false };
+      }
+      return defaults2.ssl;
+    };
+    var quoteParamValue = function(value2) {
+      return "'" + ("" + value2).replace(/\\/g, "\\\\").replace(/'/g, "\\'") + "'";
+    };
+    var add = function(params, config, paramName) {
+      const value2 = config[paramName];
+      if (value2 !== void 0 && value2 !== null) {
+        params.push(paramName + "=" + quoteParamValue(value2));
+      }
+    };
+    var ConnectionParameters = class {
+      constructor(config) {
+        config = typeof config === "string" ? parse7(config) : config || {};
+        if (config.connectionString) {
+          config = Object.assign({}, config, parse7(config.connectionString));
+        }
+        this.user = val("user", config);
+        this.database = val("database", config);
+        if (this.database === void 0) {
+          this.database = this.user;
+        }
+        this.port = parseInt(val("port", config), 10);
+        this.host = val("host", config);
+        Object.defineProperty(this, "password", {
+          configurable: true,
+          enumerable: false,
+          writable: true,
+          value: val("password", config)
+        });
+        this.binary = val("binary", config);
+        this.options = val("options", config);
+        this.ssl = typeof config.ssl === "undefined" ? readSSLConfigFromEnvironment() : config.ssl;
+        if (typeof this.ssl === "string") {
+          if (this.ssl === "true") {
+            this.ssl = true;
+          }
+        }
+        if (this.ssl === "no-verify") {
+          this.ssl = { rejectUnauthorized: false };
+        }
+        if (this.ssl && this.ssl.key) {
+          Object.defineProperty(this.ssl, "key", {
+            enumerable: false
+          });
+        }
+        this.sslnegotiation = val("sslnegotiation", config, "PGSSLNEGOTIATION");
+        if (this.sslnegotiation !== void 0 && this.sslnegotiation !== "postgres" && this.sslnegotiation !== "direct") {
+          throw new Error(
+            `Invalid sslnegotiation value: "${this.sslnegotiation}". Valid values are "postgres" and "direct".`
+          );
+        }
+        if (this.sslnegotiation === "direct" && !this.ssl) {
+          throw new Error("sslnegotiation=direct requires SSL to be enabled");
+        }
+        this.client_encoding = val("client_encoding", config);
+        this.replication = val("replication", config);
+        this.isDomainSocket = !(this.host || "").indexOf("/");
+        this.application_name = val("application_name", config, "PGAPPNAME");
+        this.fallback_application_name = val("fallback_application_name", config, false);
+        this.statement_timeout = val("statement_timeout", config, false);
+        this.lock_timeout = val("lock_timeout", config, false);
+        this.idle_in_transaction_session_timeout = val("idle_in_transaction_session_timeout", config, false);
+        this.query_timeout = val("query_timeout", config, false);
+        if (config.connectionTimeoutMillis === void 0) {
+          this.connect_timeout = process.env.PGCONNECT_TIMEOUT || 0;
+        } else {
+          this.connect_timeout = Math.floor(config.connectionTimeoutMillis / 1e3);
+        }
+        if (config.keepAlive === false) {
+          this.keepalives = 0;
+        } else if (config.keepAlive === true) {
+          this.keepalives = 1;
+        }
+        if (typeof config.keepAliveInitialDelayMillis === "number") {
+          this.keepalives_idle = Math.floor(config.keepAliveInitialDelayMillis / 1e3);
+        }
+      }
+      getLibpqConnectionString(cb) {
+        const params = [];
+        add(params, this, "user");
+        add(params, this, "password");
+        add(params, this, "port");
+        add(params, this, "application_name");
+        add(params, this, "fallback_application_name");
+        add(params, this, "connect_timeout");
+        add(params, this, "options");
+        const ssl = typeof this.ssl === "object" ? this.ssl : this.ssl ? { sslmode: this.ssl } : {};
+        add(params, ssl, "sslmode");
+        add(params, ssl, "sslca");
+        add(params, ssl, "sslkey");
+        add(params, ssl, "sslcert");
+        add(params, ssl, "sslrootcert");
+        add(params, this, "sslnegotiation");
+        if (this.database) {
+          params.push("dbname=" + quoteParamValue(this.database));
+        }
+        if (this.replication) {
+          params.push("replication=" + quoteParamValue(this.replication));
+        }
+        if (this.host) {
+          params.push("host=" + quoteParamValue(this.host));
+        }
+        if (this.isDomainSocket) {
+          return cb(null, params.join(" "));
+        }
+        if (this.client_encoding) {
+          params.push("client_encoding=" + quoteParamValue(this.client_encoding));
+        }
+        dns.lookup(this.host, function(err2, address) {
+          if (err2) return cb(err2, null);
+          params.push("hostaddr=" + quoteParamValue(address));
+          return cb(null, params.join(" "));
+        });
+      }
+    };
+    module.exports = ConnectionParameters;
+  }
+});
+
+// node_modules/pg/lib/result.js
+var require_result2 = __commonJS({
+  "node_modules/pg/lib/result.js"(exports, module) {
+    "use strict";
+    var types4 = require_pg_types();
+    var matchRegexp = /^([A-Za-z]+)(?: (\d+))?(?: (\d+))?/;
+    var Result3 = class {
+      constructor(rowMode, types5) {
+        this.command = null;
+        this.rowCount = null;
+        this.oid = null;
+        this.rows = [];
+        this.fields = [];
+        this._parsers = void 0;
+        this._types = types5;
+        this.RowCtor = null;
+        this.rowAsArray = rowMode === "array";
+        if (this.rowAsArray) {
+          this.parseRow = this._parseRowAsArray;
+        }
+        this._prebuiltEmptyResultObject = null;
+      }
+      // adds a command complete message
+      addCommandComplete(msg) {
+        let match2;
+        if (msg.text) {
+          match2 = matchRegexp.exec(msg.text);
+        } else {
+          match2 = matchRegexp.exec(msg.command);
+        }
+        if (match2) {
+          this.command = match2[1];
+          if (match2[3]) {
+            this.oid = parseInt(match2[2], 10);
+            this.rowCount = parseInt(match2[3], 10);
+          } else if (match2[2]) {
+            this.rowCount = parseInt(match2[2], 10);
+          }
+        }
+      }
+      _parseRowAsArray(rowData) {
+        const row = new Array(rowData.length);
+        for (let i5 = 0, len = rowData.length; i5 < len; i5++) {
+          const rawValue = rowData[i5];
+          if (rawValue !== null) {
+            row[i5] = this._parsers[i5](rawValue);
+          } else {
+            row[i5] = null;
+          }
+        }
+        return row;
+      }
+      parseRow(rowData) {
+        const row = { ...this._prebuiltEmptyResultObject };
+        for (let i5 = 0, len = rowData.length; i5 < len; i5++) {
+          const rawValue = rowData[i5];
+          const field = this.fields[i5].name;
+          if (rawValue !== null) {
+            const v2 = this.fields[i5].format === "binary" ? Buffer.from(rawValue) : rawValue;
+            row[field] = this._parsers[i5](v2);
+          } else {
+            row[field] = null;
+          }
+        }
+        return row;
+      }
+      addRow(row) {
+        this.rows.push(row);
+      }
+      addFields(fieldDescriptions) {
+        this.fields = fieldDescriptions;
+        if (this.fields.length) {
+          this._parsers = new Array(fieldDescriptions.length);
+        }
+        const row = /* @__PURE__ */ Object.create(null);
+        for (let i5 = 0; i5 < fieldDescriptions.length; i5++) {
+          const desc = fieldDescriptions[i5];
+          row[desc.name] = null;
+          if (this._types) {
+            this._parsers[i5] = this._types.getTypeParser(desc.dataTypeID, desc.format || "text");
+          } else {
+            this._parsers[i5] = types4.getTypeParser(desc.dataTypeID, desc.format || "text");
+          }
+        }
+        this._prebuiltEmptyResultObject = { ...row };
+      }
+    };
+    module.exports = Result3;
+  }
+});
+
+// node_modules/pg/lib/query.js
+var require_query2 = __commonJS({
+  "node_modules/pg/lib/query.js"(exports, module) {
+    "use strict";
+    var { EventEmitter: EventEmitter2 } = __require("events");
+    var Result3 = require_result2();
+    var utils = require_utils6();
+    var Query2 = class extends EventEmitter2 {
+      constructor(config, values, callback2) {
+        super();
+        config = utils.normalizeQueryConfig(config, values, callback2);
+        this.text = config.text;
+        this.values = config.values;
+        this.rows = config.rows;
+        this.types = config.types;
+        this.name = config.name;
+        this.queryMode = config.queryMode;
+        this.binary = config.binary;
+        this.portal = config.portal || "";
+        this.callback = config.callback;
+        this._rowMode = config.rowMode;
+        if (process.domain && config.callback) {
+          this.callback = process.domain.bind(config.callback);
+        }
+        this._result = new Result3(this._rowMode, this.types);
+        this._results = this._result;
+        this._canceledDueToError = false;
+      }
+      requiresPreparation() {
+        if (this.queryMode === "extended") {
+          return true;
+        }
+        if (this.name) {
+          return true;
+        }
+        if (this.rows) {
+          return true;
+        }
+        if (!this.text) {
+          return false;
+        }
+        if (!this.values) {
+          return false;
+        }
+        return this.values.length > 0;
+      }
+      _checkForMultirow() {
+        if (this._result.command) {
+          if (!Array.isArray(this._results)) {
+            this._results = [this._result];
+          }
+          this._result = new Result3(this._rowMode, this._result._types);
+          this._results.push(this._result);
+        }
+      }
+      // associates row metadata from the supplied
+      // message with this query object
+      // metadata used when parsing row results
+      handleRowDescription(msg) {
+        this._checkForMultirow();
+        this._result.addFields(msg.fields);
+        this._accumulateRows = this.callback || !this.listeners("row").length;
+      }
+      handleDataRow(msg) {
+        let row;
+        if (this._canceledDueToError) {
+          return;
+        }
+        try {
+          row = this._result.parseRow(msg.fields);
+        } catch (err2) {
+          this._canceledDueToError = err2;
+          return;
+        }
+        this.emit("row", row, this._result);
+        if (this._accumulateRows) {
+          this._result.addRow(row);
+        }
+      }
+      handleCommandComplete(msg, connection) {
+        this._checkForMultirow();
+        this._result.addCommandComplete(msg);
+        if (this.rows) {
+          connection.sync();
+        }
+      }
+      // if a named prepared statement is created with empty query text
+      // the backend will send an emptyQuery message but *not* a command complete message
+      // since we pipeline sync immediately after execute we don't need to do anything here
+      // unless we have rows specified, in which case we did not pipeline the initial sync call
+      handleEmptyQuery(connection) {
+        if (this.rows) {
+          connection.sync();
+        }
+      }
+      handleError(err2, connection) {
+        if (this._canceledDueToError) {
+          err2 = this._canceledDueToError;
+          this._canceledDueToError = false;
+        }
+        if (this.callback) {
+          return this.callback(err2);
+        }
+        this.emit("error", err2);
+      }
+      handleReadyForQuery(con) {
+        if (this._canceledDueToError) {
+          return this.handleError(this._canceledDueToError, con);
+        }
+        if (this.callback) {
+          try {
+            this.callback(null, this._results);
+          } catch (err2) {
+            process.nextTick(() => {
+              throw err2;
+            });
+          }
+        }
+        this.emit("end", this._results);
+      }
+      submit(connection) {
+        if (typeof this.text !== "string" && typeof this.name !== "string") {
+          return new Error("A query must have either text or a name. Supplying neither is unsupported.");
+        }
+        const previous = connection.parsedStatements[this.name] || connection.submittedNamedStatements[this.name];
+        if (this.text && previous && this.text !== previous) {
+          return new Error(`Prepared statements must be unique - '${this.name}' was used for a different statement`);
+        }
+        if (this.values && !Array.isArray(this.values)) {
+          return new Error("Query values must be an array");
+        }
+        if (this.requiresPreparation()) {
+          connection.stream.cork && connection.stream.cork();
+          try {
+            this.prepare(connection);
+          } finally {
+            connection.stream.uncork && connection.stream.uncork();
+          }
+        } else {
+          connection.query(this.text);
+        }
+        return null;
+      }
+      hasBeenParsed(connection) {
+        return this.name && (connection.parsedStatements[this.name] !== void 0 || connection.submittedNamedStatements[this.name] !== void 0);
+      }
+      handlePortalSuspended(connection) {
+        this._getRows(connection, this.rows);
+      }
+      _getRows(connection, rows) {
+        connection.execute({
+          portal: this.portal,
+          rows
+        });
+        if (!rows) {
+          connection.sync();
+        } else {
+          connection.flush();
+        }
+      }
+      // http://developer.postgresql.org/pgdocs/postgres/protocol-flow.html#PROTOCOL-FLOW-EXT-QUERY
+      prepare(connection) {
+        if (!this.hasBeenParsed(connection)) {
+          connection.parse({
+            text: this.text,
+            name: this.name,
+            types: this.types
+          });
+          if (this.name) {
+            connection.submittedNamedStatements[this.name] = this.text;
+          }
+        }
+        try {
+          connection.bind({
+            portal: this.portal,
+            statement: this.name,
+            values: this.values,
+            binary: this.binary,
+            valueMapper: utils.prepareValue
+          });
+        } catch (err2) {
+          connection.close({ type: "S", name: this.name });
+          connection.sync();
+          this.handleError(err2, connection);
+          return;
+        }
+        connection.describe({
+          type: "P",
+          name: this.portal || ""
+        });
+        this._getRows(connection, this.rows);
+      }
+      handleCopyInResponse(connection) {
+        connection.sendCopyFail("No source stream defined");
+      }
+      handleCopyData(msg, connection) {
+      }
+    };
+    module.exports = Query2;
+  }
+});
+
+// node_modules/pg-protocol/dist/messages.js
+var require_messages = __commonJS({
+  "node_modules/pg-protocol/dist/messages.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.NoticeMessage = exports.DataRowMessage = exports.CommandCompleteMessage = exports.ReadyForQueryMessage = exports.NotificationResponseMessage = exports.BackendKeyDataMessage = exports.AuthenticationMD5Password = exports.ParameterStatusMessage = exports.ParameterDescriptionMessage = exports.RowDescriptionMessage = exports.Field = exports.CopyResponse = exports.CopyDataMessage = exports.DatabaseError = exports.copyDone = exports.emptyQuery = exports.replicationStart = exports.portalSuspended = exports.noData = exports.closeComplete = exports.bindComplete = exports.parseComplete = void 0;
+    exports.parseComplete = {
+      name: "parseComplete",
+      length: 5
+    };
+    exports.bindComplete = {
+      name: "bindComplete",
+      length: 5
+    };
+    exports.closeComplete = {
+      name: "closeComplete",
+      length: 5
+    };
+    exports.noData = {
+      name: "noData",
+      length: 5
+    };
+    exports.portalSuspended = {
+      name: "portalSuspended",
+      length: 5
+    };
+    exports.replicationStart = {
+      name: "replicationStart",
+      length: 4
+    };
+    exports.emptyQuery = {
+      name: "emptyQuery",
+      length: 4
+    };
+    exports.copyDone = {
+      name: "copyDone",
+      length: 4
+    };
+    var DatabaseError2 = class extends Error {
+      constructor(message, length, name) {
+        super(message);
+        this.length = length;
+        this.name = name;
+      }
+    };
+    exports.DatabaseError = DatabaseError2;
+    var CopyDataMessage = class {
+      constructor(length, chunk) {
+        this.length = length;
+        this.chunk = chunk;
+        this.name = "copyData";
+      }
+    };
+    exports.CopyDataMessage = CopyDataMessage;
+    var CopyResponse = class {
+      constructor(length, name, binary, columnCount) {
+        this.length = length;
+        this.name = name;
+        this.binary = binary;
+        this.columnTypes = new Array(columnCount);
+      }
+    };
+    exports.CopyResponse = CopyResponse;
+    var Field = class {
+      constructor(name, tableID, columnID, dataTypeID, dataTypeSize, dataTypeModifier, format2) {
+        this.name = name;
+        this.tableID = tableID;
+        this.columnID = columnID;
+        this.dataTypeID = dataTypeID;
+        this.dataTypeSize = dataTypeSize;
+        this.dataTypeModifier = dataTypeModifier;
+        this.format = format2;
+      }
+    };
+    exports.Field = Field;
+    var RowDescriptionMessage = class {
+      constructor(length, fieldCount) {
+        this.length = length;
+        this.fieldCount = fieldCount;
+        this.name = "rowDescription";
+        this.fields = new Array(this.fieldCount);
+      }
+    };
+    exports.RowDescriptionMessage = RowDescriptionMessage;
+    var ParameterDescriptionMessage = class {
+      constructor(length, parameterCount) {
+        this.length = length;
+        this.parameterCount = parameterCount;
+        this.name = "parameterDescription";
+        this.dataTypeIDs = new Array(this.parameterCount);
+      }
+    };
+    exports.ParameterDescriptionMessage = ParameterDescriptionMessage;
+    var ParameterStatusMessage = class {
+      constructor(length, parameterName, parameterValue) {
+        this.length = length;
+        this.parameterName = parameterName;
+        this.parameterValue = parameterValue;
+        this.name = "parameterStatus";
+      }
+    };
+    exports.ParameterStatusMessage = ParameterStatusMessage;
+    var AuthenticationMD5Password = class {
+      constructor(length, salt) {
+        this.length = length;
+        this.salt = salt;
+        this.name = "authenticationMD5Password";
+      }
+    };
+    exports.AuthenticationMD5Password = AuthenticationMD5Password;
+    var BackendKeyDataMessage = class {
+      constructor(length, processID, secretKey) {
+        this.length = length;
+        this.processID = processID;
+        this.secretKey = secretKey;
+        this.name = "backendKeyData";
+      }
+    };
+    exports.BackendKeyDataMessage = BackendKeyDataMessage;
+    var NotificationResponseMessage = class {
+      constructor(length, processId, channel, payload) {
+        this.length = length;
+        this.processId = processId;
+        this.channel = channel;
+        this.payload = payload;
+        this.name = "notification";
+      }
+    };
+    exports.NotificationResponseMessage = NotificationResponseMessage;
+    var ReadyForQueryMessage = class {
+      constructor(length, status) {
+        this.length = length;
+        this.status = status;
+        this.name = "readyForQuery";
+      }
+    };
+    exports.ReadyForQueryMessage = ReadyForQueryMessage;
+    var CommandCompleteMessage = class {
+      constructor(length, text) {
+        this.length = length;
+        this.text = text;
+        this.name = "commandComplete";
+      }
+    };
+    exports.CommandCompleteMessage = CommandCompleteMessage;
+    var DataRowMessage = class {
+      constructor(length, fields) {
+        this.length = length;
+        this.fields = fields;
+        this.name = "dataRow";
+        this.fieldCount = fields.length;
+      }
+    };
+    exports.DataRowMessage = DataRowMessage;
+    var NoticeMessage = class {
+      constructor(length, message) {
+        this.length = length;
+        this.message = message;
+        this.name = "notice";
+      }
+    };
+    exports.NoticeMessage = NoticeMessage;
+  }
+});
+
+// node_modules/pg-protocol/dist/buffer-writer.js
+var require_buffer_writer = __commonJS({
+  "node_modules/pg-protocol/dist/buffer-writer.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.Writer = void 0;
+    var Writer = class {
+      constructor(size = 256) {
+        this.size = size;
+        this.offset = 5;
+        this.headerPosition = 0;
+        this.buffer = Buffer.allocUnsafe(size);
+      }
+      ensure(size) {
+        const remaining = this.buffer.length - this.offset;
+        if (remaining < size) {
+          const oldBuffer = this.buffer;
+          const newSize = oldBuffer.length + (oldBuffer.length >> 1) + size;
+          this.buffer = Buffer.allocUnsafe(newSize);
+          oldBuffer.copy(this.buffer, 0, 0, this.offset);
+        }
+      }
+      addInt32(num) {
+        this.ensure(4);
+        this.buffer[this.offset++] = num >>> 24 & 255;
+        this.buffer[this.offset++] = num >>> 16 & 255;
+        this.buffer[this.offset++] = num >>> 8 & 255;
+        this.buffer[this.offset++] = num >>> 0 & 255;
+        return this;
+      }
+      addInt16(num) {
+        this.ensure(2);
+        this.buffer[this.offset++] = num >>> 8 & 255;
+        this.buffer[this.offset++] = num >>> 0 & 255;
+        return this;
+      }
+      addCString(string2) {
+        if (!string2) {
+          this.ensure(1);
+        } else {
+          const len = Buffer.byteLength(string2);
+          this.ensure(len + 1);
+          this.buffer.write(string2, this.offset, "utf-8");
+          this.offset += len;
+        }
+        this.buffer[this.offset++] = 0;
+        return this;
+      }
+      addString(string2 = "") {
+        const len = Buffer.byteLength(string2);
+        this.ensure(len);
+        this.buffer.write(string2, this.offset);
+        this.offset += len;
+        return this;
+      }
+      // Write an Int32 byte-length prefix immediately followed by the string's UTF-8
+      // bytes. Postgres' Bind wire format prefixes every parameter with its length,
+      // and doing it in one method computes Buffer.byteLength ONCE — the previous
+      // `addInt32(Buffer.byteLength(s)).addString(s)` pairing scanned the string
+      // three times (byteLength for the prefix, byteLength again inside addString,
+      // then the encode), which is costly for large text parameters.
+      addInt32PrefixedString(string2) {
+        const len = Buffer.byteLength(string2);
+        this.ensure(4 + len);
+        const buffer = this.buffer;
+        let offset2 = this.offset;
+        buffer[offset2++] = len >>> 24 & 255;
+        buffer[offset2++] = len >>> 16 & 255;
+        buffer[offset2++] = len >>> 8 & 255;
+        buffer[offset2++] = len >>> 0 & 255;
+        buffer.write(string2, offset2, "utf-8");
+        this.offset = offset2 + len;
+        return this;
+      }
+      add(otherBuffer) {
+        this.ensure(otherBuffer.length);
+        otherBuffer.copy(this.buffer, this.offset);
+        this.offset += otherBuffer.length;
+        return this;
+      }
+      /**
+       * Appends an uninitialized block of {@link size} bytes to the buffer and returns its offset.
+       */
+      reserveUnsafe(size) {
+        const offset2 = this.offset;
+        this.ensure(size);
+        this.offset += size;
+        return offset2;
+      }
+      join(code2) {
+        if (code2) {
+          this.buffer[this.headerPosition] = code2;
+          const length = this.offset - (this.headerPosition + 1);
+          this.buffer.writeInt32BE(length, this.headerPosition + 1);
+        }
+        return this.buffer.slice(code2 ? 0 : 5, this.offset);
+      }
+      flush(code2) {
+        const result = this.join(code2);
+        this.offset = 5;
+        this.headerPosition = 0;
+        this.buffer = Buffer.allocUnsafe(this.size);
+        return result;
+      }
+      clear() {
+        this.offset = 5;
+        this.headerPosition = 0;
+      }
+    };
+    exports.Writer = Writer;
+  }
+});
+
+// node_modules/pg-protocol/dist/serializer.js
+var require_serializer = __commonJS({
+  "node_modules/pg-protocol/dist/serializer.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.serialize = void 0;
+    var buffer_writer_1 = require_buffer_writer();
+    var writer = new buffer_writer_1.Writer();
+    var startup = (opts) => {
+      writer.addInt16(3).addInt16(0);
+      for (const key of Object.keys(opts)) {
+        writer.addCString(key).addCString(opts[key]);
+      }
+      writer.addCString("client_encoding").addCString("UTF8");
+      const bodyBuffer = writer.addCString("").flush();
+      const length = bodyBuffer.length + 4;
+      return new buffer_writer_1.Writer().addInt32(length).add(bodyBuffer).flush();
+    };
+    var requestSsl = () => {
+      const response = Buffer.allocUnsafe(8);
+      response.writeInt32BE(8, 0);
+      response.writeInt32BE(80877103, 4);
+      return response;
+    };
+    var password = (password2) => {
+      return writer.addCString(password2).flush(
+        112
+        /* code.startup */
+      );
+    };
+    var sendSASLInitialResponseMessage = function(mechanism, initialResponse) {
+      writer.addCString(mechanism).addInt32PrefixedString(initialResponse);
+      return writer.flush(
+        112
+        /* code.startup */
+      );
+    };
+    var sendSCRAMClientFinalMessage = function(additionalData) {
+      return writer.addString(additionalData).flush(
+        112
+        /* code.startup */
+      );
+    };
+    var query2 = (text) => {
+      return writer.addCString(text).flush(
+        81
+        /* code.query */
+      );
+    };
+    var emptyArray = [];
+    var parse7 = (query3) => {
+      const name = query3.name || "";
+      if (name.length > 63) {
+        console.error("Warning! Postgres only supports 63 characters for query names.");
+        console.error("You supplied %s (%s)", name, name.length);
+        console.error("This can cause conflicts and silent errors executing queries");
+      }
+      const types4 = query3.types || emptyArray;
+      const len = types4.length;
+      const buffer = writer.addCString(name).addCString(query3.text).addInt16(len);
+      for (let i5 = 0; i5 < len; i5++) {
+        buffer.addInt32(types4[i5]);
+      }
+      return writer.flush(
+        80
+        /* code.parse */
+      );
+    };
+    var writeValues = function(values, valueMapper, formatsOffset) {
+      const len = values.length;
+      for (let i5 = 0; i5 < len; i5++) {
+        const mappedVal = valueMapper ? valueMapper(values[i5], i5) : values[i5];
+        let formatByte = 0;
+        if (mappedVal == null) {
+          writer.addInt32(-1);
+        } else if (mappedVal instanceof Buffer) {
+          formatByte = 1;
+          writer.addInt32(mappedVal.length);
+          writer.add(mappedVal);
+        } else {
+          writer.addInt32PrefixedString(mappedVal);
+        }
+        const buf = writer.buffer;
+        buf[formatsOffset++] = 0;
+        buf[formatsOffset++] = formatByte;
+      }
+    };
+    var bind = (config = {}) => {
+      const portal = config.portal || "";
+      const statement = config.statement || "";
+      const binary = config.binary || false;
+      const values = config.values || emptyArray;
+      const len = values.length;
+      writer.addCString(portal).addCString(statement);
+      writer.addInt16(len);
+      const formatsOffset = writer.reserveUnsafe(len * 2);
+      writer.addInt16(len);
+      try {
+        writeValues(values, config.valueMapper, formatsOffset);
+      } catch (err2) {
+        writer.clear();
+        throw err2;
+      }
+      writer.addInt16(1);
+      writer.addInt16(
+        binary ? 1 : 0
+        /* ParamType.STRING */
+      );
+      return writer.flush(
+        66
+        /* code.bind */
+      );
+    };
+    var emptyExecute = Buffer.from([69, 0, 0, 0, 9, 0, 0, 0, 0, 0]);
+    var execute = (config) => {
+      if (!config || !config.portal && !config.rows) {
+        return emptyExecute;
+      }
+      const portal = config.portal || "";
+      const rows = config.rows || 0;
+      const portalLength = Buffer.byteLength(portal);
+      const len = 4 + portalLength + 1 + 4;
+      const buff = Buffer.allocUnsafe(1 + len);
+      buff[0] = 69;
+      buff.writeInt32BE(len, 1);
+      buff.write(portal, 5, "utf-8");
+      buff[portalLength + 5] = 0;
+      buff.writeUInt32BE(rows, buff.length - 4);
+      return buff;
+    };
+    var cancel = (processID, secretKey) => {
+      const buffer = Buffer.allocUnsafe(16);
+      buffer.writeInt32BE(16, 0);
+      buffer.writeInt16BE(1234, 4);
+      buffer.writeInt16BE(5678, 6);
+      buffer.writeInt32BE(processID, 8);
+      buffer.writeInt32BE(secretKey, 12);
+      return buffer;
+    };
+    var cstringMessage = (code2, string2) => {
+      const stringLen = Buffer.byteLength(string2);
+      const len = 4 + stringLen + 1;
+      const buffer = Buffer.allocUnsafe(1 + len);
+      buffer[0] = code2;
+      buffer.writeInt32BE(len, 1);
+      buffer.write(string2, 5, "utf-8");
+      buffer[len] = 0;
+      return buffer;
+    };
+    var emptyDescribePortal = writer.addCString("P").flush(
+      68
+      /* code.describe */
+    );
+    var emptyDescribeStatement = writer.addCString("S").flush(
+      68
+      /* code.describe */
+    );
+    var describe = (msg) => {
+      return msg.name ? cstringMessage(68, `${msg.type}${msg.name || ""}`) : msg.type === "P" ? emptyDescribePortal : emptyDescribeStatement;
+    };
+    var close = (msg) => {
+      const text = `${msg.type}${msg.name || ""}`;
+      return cstringMessage(67, text);
+    };
+    var copyData = (chunk) => {
+      return writer.add(chunk).flush(
+        100
+        /* code.copyFromChunk */
+      );
+    };
+    var copyFail = (message) => {
+      return cstringMessage(102, message);
+    };
+    var codeOnlyBuffer = (code2) => Buffer.from([code2, 0, 0, 0, 4]);
+    var flushBuffer = codeOnlyBuffer(
+      72
+      /* code.flush */
+    );
+    var syncBuffer = codeOnlyBuffer(
+      83
+      /* code.sync */
+    );
+    var endBuffer = codeOnlyBuffer(
+      88
+      /* code.end */
+    );
+    var copyDoneBuffer = codeOnlyBuffer(
+      99
+      /* code.copyDone */
+    );
+    var serialize2 = {
+      startup,
+      password,
+      requestSsl,
+      sendSASLInitialResponseMessage,
+      sendSCRAMClientFinalMessage,
+      query: query2,
+      parse: parse7,
+      bind,
+      execute,
+      describe,
+      close,
+      flush: () => flushBuffer,
+      sync: () => syncBuffer,
+      end: () => endBuffer,
+      copyData,
+      copyDone: () => copyDoneBuffer,
+      copyFail,
+      cancel
+    };
+    exports.serialize = serialize2;
+  }
+});
+
+// node_modules/pg-protocol/dist/buffer-reader.js
+var require_buffer_reader = __commonJS({
+  "node_modules/pg-protocol/dist/buffer-reader.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.BufferReader = void 0;
+    var BufferReader = class {
+      constructor(offset2 = 0) {
+        this.offset = offset2;
+        this.buffer = Buffer.allocUnsafe(0);
+        this.encoding = "utf-8";
+      }
+      setBuffer(offset2, buffer) {
+        this.offset = offset2;
+        this.buffer = buffer;
+      }
+      int16() {
+        const result = this.buffer.readInt16BE(this.offset);
+        this.offset += 2;
+        return result;
+      }
+      byte() {
+        const result = this.buffer[this.offset];
+        this.offset++;
+        return result;
+      }
+      int32() {
+        const result = this.buffer.readInt32BE(this.offset);
+        this.offset += 4;
+        return result;
+      }
+      uint32() {
+        const result = this.buffer.readUInt32BE(this.offset);
+        this.offset += 4;
+        return result;
+      }
+      string(length) {
+        const result = this.buffer.toString(this.encoding, this.offset, this.offset + length);
+        this.offset += length;
+        return result;
+      }
+      cstring() {
+        const start = this.offset;
+        let end = start;
+        while (this.buffer[end++]) {
+        }
+        this.offset = end;
+        return this.buffer.toString(this.encoding, start, end - 1);
+      }
+      bytes(length) {
+        const result = this.buffer.slice(this.offset, this.offset + length);
+        this.offset += length;
+        return result;
+      }
+    };
+    exports.BufferReader = BufferReader;
+  }
+});
+
+// node_modules/pg-protocol/dist/parser.js
+var require_parser3 = __commonJS({
+  "node_modules/pg-protocol/dist/parser.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.Parser = void 0;
+    var messages_1 = require_messages();
+    var buffer_reader_1 = require_buffer_reader();
+    var CODE_LENGTH = 1;
+    var LEN_LENGTH = 4;
+    var HEADER_LENGTH = CODE_LENGTH + LEN_LENGTH;
+    var LATEINIT_LENGTH = -1;
+    var emptyBuffer = Buffer.allocUnsafe(0);
+    var Parser2 = class {
+      constructor(opts) {
+        this.buffer = emptyBuffer;
+        this.bufferLength = 0;
+        this.bufferOffset = 0;
+        this.reader = new buffer_reader_1.BufferReader();
+        if ((opts === null || opts === void 0 ? void 0 : opts.mode) === "binary") {
+          throw new Error("Binary mode not supported yet");
+        }
+        this.mode = (opts === null || opts === void 0 ? void 0 : opts.mode) || "text";
+      }
+      parse(buffer, callback2) {
+        this.mergeBuffer(buffer);
+        const bufferFullLength = this.bufferOffset + this.bufferLength;
+        let offset2 = this.bufferOffset;
+        while (offset2 + HEADER_LENGTH <= bufferFullLength) {
+          const code2 = this.buffer[offset2];
+          const length = this.buffer.readUInt32BE(offset2 + CODE_LENGTH);
+          const fullMessageLength = CODE_LENGTH + length;
+          if (fullMessageLength + offset2 <= bufferFullLength) {
+            const message = this.handlePacket(offset2 + HEADER_LENGTH, code2, length, this.buffer);
+            callback2(message);
+            offset2 += fullMessageLength;
+          } else {
+            break;
+          }
+        }
+        if (offset2 === bufferFullLength) {
+          this.buffer = emptyBuffer;
+          this.bufferLength = 0;
+          this.bufferOffset = 0;
+        } else {
+          this.bufferLength = bufferFullLength - offset2;
+          this.bufferOffset = offset2;
+        }
+      }
+      mergeBuffer(buffer) {
+        if (this.bufferLength > 0) {
+          const newLength = this.bufferLength + buffer.byteLength;
+          const newFullLength = newLength + this.bufferOffset;
+          if (newFullLength > this.buffer.byteLength) {
+            let newBuffer;
+            if (newLength <= this.buffer.byteLength && this.bufferOffset >= this.bufferLength) {
+              newBuffer = this.buffer;
+            } else {
+              let newBufferLength = this.buffer.byteLength * 2;
+              while (newLength >= newBufferLength) {
+                newBufferLength *= 2;
+              }
+              newBuffer = Buffer.allocUnsafe(newBufferLength);
+            }
+            this.buffer.copy(newBuffer, 0, this.bufferOffset, this.bufferOffset + this.bufferLength);
+            this.buffer = newBuffer;
+            this.bufferOffset = 0;
+          }
+          buffer.copy(this.buffer, this.bufferOffset + this.bufferLength);
+          this.bufferLength = newLength;
+        } else {
+          this.buffer = buffer;
+          this.bufferOffset = 0;
+          this.bufferLength = buffer.byteLength;
+        }
+      }
+      handlePacket(offset2, code2, length, bytes) {
+        const { reader } = this;
+        reader.setBuffer(offset2, bytes);
+        let message;
+        switch (code2) {
+          case 50:
+            message = messages_1.bindComplete;
+            break;
+          case 49:
+            message = messages_1.parseComplete;
+            break;
+          case 51:
+            message = messages_1.closeComplete;
+            break;
+          case 110:
+            message = messages_1.noData;
+            break;
+          case 115:
+            message = messages_1.portalSuspended;
+            break;
+          case 99:
+            message = messages_1.copyDone;
+            break;
+          case 87:
+            message = messages_1.replicationStart;
+            break;
+          case 73:
+            message = messages_1.emptyQuery;
+            break;
+          case 68:
+            message = parseDataRowMessage(reader);
+            break;
+          case 67:
+            message = parseCommandCompleteMessage(reader);
+            break;
+          case 90:
+            message = parseReadyForQueryMessage(reader);
+            break;
+          case 65:
+            message = parseNotificationMessage(reader);
+            break;
+          case 82:
+            message = parseAuthenticationResponse(reader, length);
+            break;
+          case 83:
+            message = parseParameterStatusMessage(reader);
+            break;
+          case 75:
+            message = parseBackendKeyData(reader);
+            break;
+          case 69:
+            message = parseErrorMessage(reader, "error");
+            break;
+          case 78:
+            message = parseErrorMessage(reader, "notice");
+            break;
+          case 84:
+            message = parseRowDescriptionMessage(reader);
+            break;
+          case 116:
+            message = parseParameterDescriptionMessage(reader);
+            break;
+          case 71:
+            message = parseCopyInMessage(reader);
+            break;
+          case 72:
+            message = parseCopyOutMessage(reader);
+            break;
+          case 100:
+            message = parseCopyData(reader, length);
+            break;
+          default:
+            return new messages_1.DatabaseError("received invalid response: " + code2.toString(16), length, "error");
+        }
+        reader.setBuffer(0, emptyBuffer);
+        message.length = length;
+        return message;
+      }
+    };
+    exports.Parser = Parser2;
+    var parseReadyForQueryMessage = (reader) => {
+      const status = reader.string(1);
+      return new messages_1.ReadyForQueryMessage(LATEINIT_LENGTH, status);
+    };
+    var parseCommandCompleteMessage = (reader) => {
+      const text = reader.cstring();
+      return new messages_1.CommandCompleteMessage(LATEINIT_LENGTH, text);
+    };
+    var parseCopyData = (reader, length) => {
+      const chunk = reader.bytes(length - 4);
+      return new messages_1.CopyDataMessage(LATEINIT_LENGTH, chunk);
+    };
+    var parseCopyInMessage = (reader) => parseCopyMessage(reader, "copyInResponse");
+    var parseCopyOutMessage = (reader) => parseCopyMessage(reader, "copyOutResponse");
+    var parseCopyMessage = (reader, messageName) => {
+      const isBinary = reader.byte() !== 0;
+      const columnCount = reader.int16();
+      const message = new messages_1.CopyResponse(LATEINIT_LENGTH, messageName, isBinary, columnCount);
+      for (let i5 = 0; i5 < columnCount; i5++) {
+        message.columnTypes[i5] = reader.int16();
+      }
+      return message;
+    };
+    var parseNotificationMessage = (reader) => {
+      const processId = reader.int32();
+      const channel = reader.cstring();
+      const payload = reader.cstring();
+      return new messages_1.NotificationResponseMessage(LATEINIT_LENGTH, processId, channel, payload);
+    };
+    var parseRowDescriptionMessage = (reader) => {
+      const fieldCount = reader.int16();
+      const message = new messages_1.RowDescriptionMessage(LATEINIT_LENGTH, fieldCount);
+      for (let i5 = 0; i5 < fieldCount; i5++) {
+        message.fields[i5] = parseField(reader);
+      }
+      return message;
+    };
+    var parseField = (reader) => {
+      const name = reader.cstring();
+      const tableID = reader.uint32();
+      const columnID = reader.int16();
+      const dataTypeID = reader.uint32();
+      const dataTypeSize = reader.int16();
+      const dataTypeModifier = reader.int32();
+      const mode = reader.int16() === 0 ? "text" : "binary";
+      return new messages_1.Field(name, tableID, columnID, dataTypeID, dataTypeSize, dataTypeModifier, mode);
+    };
+    var parseParameterDescriptionMessage = (reader) => {
+      const parameterCount = reader.int16();
+      const message = new messages_1.ParameterDescriptionMessage(LATEINIT_LENGTH, parameterCount);
+      for (let i5 = 0; i5 < parameterCount; i5++) {
+        message.dataTypeIDs[i5] = reader.uint32();
+      }
+      return message;
+    };
+    var parseDataRowMessage = (reader) => {
+      const fieldCount = reader.int16();
+      const fields = new Array(fieldCount);
+      for (let i5 = 0; i5 < fieldCount; i5++) {
+        const len = reader.int32();
+        fields[i5] = len === -1 ? null : reader.string(len);
+      }
+      return new messages_1.DataRowMessage(LATEINIT_LENGTH, fields);
+    };
+    var parseParameterStatusMessage = (reader) => {
+      const name = reader.cstring();
+      const value2 = reader.cstring();
+      return new messages_1.ParameterStatusMessage(LATEINIT_LENGTH, name, value2);
+    };
+    var parseBackendKeyData = (reader) => {
+      const processID = reader.int32();
+      const secretKey = reader.int32();
+      return new messages_1.BackendKeyDataMessage(LATEINIT_LENGTH, processID, secretKey);
+    };
+    var parseAuthenticationResponse = (reader, length) => {
+      const code2 = reader.int32();
+      const message = {
+        name: "authenticationOk",
+        length
+      };
+      switch (code2) {
+        case 0:
+          break;
+        case 3:
+          if (message.length === 8) {
+            message.name = "authenticationCleartextPassword";
+          }
+          break;
+        case 5:
+          if (message.length === 12) {
+            message.name = "authenticationMD5Password";
+            const salt = reader.bytes(4);
+            return new messages_1.AuthenticationMD5Password(LATEINIT_LENGTH, salt);
+          }
+          break;
+        case 10:
+          {
+            message.name = "authenticationSASL";
+            message.mechanisms = [];
+            let mechanism;
+            do {
+              mechanism = reader.cstring();
+              if (mechanism) {
+                message.mechanisms.push(mechanism);
+              }
+            } while (mechanism);
+          }
+          break;
+        case 11:
+          message.name = "authenticationSASLContinue";
+          message.data = reader.string(length - 8);
+          break;
+        case 12:
+          message.name = "authenticationSASLFinal";
+          message.data = reader.string(length - 8);
+          break;
+        default:
+          throw new Error("Unknown authenticationOk message type " + code2);
+      }
+      return message;
+    };
+    var parseErrorMessage = (reader, name) => {
+      const fields = {};
+      let fieldType = reader.string(1);
+      while (fieldType !== "\0") {
+        fields[fieldType] = reader.cstring();
+        fieldType = reader.string(1);
+      }
+      const messageValue = fields.M;
+      const message = name === "notice" ? new messages_1.NoticeMessage(LATEINIT_LENGTH, messageValue) : new messages_1.DatabaseError(messageValue, LATEINIT_LENGTH, name);
+      message.severity = fields.S;
+      message.code = fields.C;
+      message.detail = fields.D;
+      message.hint = fields.H;
+      message.position = fields.P;
+      message.internalPosition = fields.p;
+      message.internalQuery = fields.q;
+      message.where = fields.W;
+      message.schema = fields.s;
+      message.table = fields.t;
+      message.column = fields.c;
+      message.dataType = fields.d;
+      message.constraint = fields.n;
+      message.file = fields.F;
+      message.line = fields.L;
+      message.routine = fields.R;
+      return message;
+    };
+  }
+});
+
+// node_modules/pg-protocol/dist/index.js
+var require_dist4 = __commonJS({
+  "node_modules/pg-protocol/dist/index.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.DatabaseError = exports.serialize = void 0;
+    exports.parse = parse7;
+    var messages_1 = require_messages();
+    Object.defineProperty(exports, "DatabaseError", { enumerable: true, get: function() {
+      return messages_1.DatabaseError;
+    } });
+    var serializer_1 = require_serializer();
+    Object.defineProperty(exports, "serialize", { enumerable: true, get: function() {
+      return serializer_1.serialize;
+    } });
+    var parser_1 = require_parser3();
+    function parse7(stream, callback2) {
+      const parser = new parser_1.Parser();
+      stream.on("data", (buffer) => parser.parse(buffer, callback2));
+      return new Promise((resolve5) => stream.on("end", () => resolve5()));
+    }
+  }
+});
+
+// node_modules/pg-cloudflare/dist/empty.js
+var require_empty = __commonJS({
+  "node_modules/pg-cloudflare/dist/empty.js"(exports) {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = {};
+  }
+});
+
+// node_modules/pg/lib/stream.js
+var require_stream3 = __commonJS({
+  "node_modules/pg/lib/stream.js"(exports, module) {
+    var { getStream, getSecureStream } = getStreamFuncs();
+    module.exports = {
+      /**
+       * Get a socket stream compatible with the current runtime environment.
+       * @returns {Duplex}
+       */
+      getStream,
+      /**
+       * Get a TLS secured socket, compatible with the current environment,
+       * using the socket and other settings given in `options`.
+       * @returns {Duplex}
+       */
+      getSecureStream
+    };
+    function getNodejsStreamFuncs() {
+      function getStream2(ssl) {
+        const net2 = __require("net");
+        return new net2.Socket();
+      }
+      function getSecureStream2(options) {
+        const tls = __require("tls");
+        return tls.connect(options);
+      }
+      return {
+        getStream: getStream2,
+        getSecureStream: getSecureStream2
+      };
+    }
+    function getCloudflareStreamFuncs() {
+      function getStream2(ssl) {
+        const { CloudflareSocket } = require_empty();
+        return new CloudflareSocket(ssl);
+      }
+      function getSecureStream2(options) {
+        options.socket.startTls(options);
+        return options.socket;
+      }
+      return {
+        getStream: getStream2,
+        getSecureStream: getSecureStream2
+      };
+    }
+    function isCloudflareRuntime() {
+      if (typeof navigator === "object" && navigator !== null && typeof navigator.userAgent === "string") {
+        return navigator.userAgent === "Cloudflare-Workers";
+      }
+      if (typeof Response === "function") {
+        const resp = new Response(null, { cf: { thing: true } });
+        if (typeof resp.cf === "object" && resp.cf !== null && resp.cf.thing) {
+          return true;
+        }
+      }
+      return false;
+    }
+    function getStreamFuncs() {
+      if (isCloudflareRuntime()) {
+        return getCloudflareStreamFuncs();
+      }
+      return getNodejsStreamFuncs();
+    }
+  }
+});
+
+// node_modules/pg/lib/connection.js
+var require_connection = __commonJS({
+  "node_modules/pg/lib/connection.js"(exports, module) {
+    "use strict";
+    var EventEmitter2 = __require("events").EventEmitter;
+    var { parse: parse7, serialize: serialize2 } = require_dist4();
+    var stream = require_stream3();
+    var { getStream } = stream;
+    var flushBuffer = serialize2.flush();
+    var syncBuffer = serialize2.sync();
+    var endBuffer = serialize2.end();
+    var Connection2 = class extends EventEmitter2 {
+      constructor(config) {
+        super();
+        config = config || {};
+        this.stream = config.stream || getStream(config.ssl);
+        if (typeof this.stream === "function") {
+          this.stream = this.stream(config);
+        }
+        this._keepAlive = config.keepAlive;
+        this._keepAliveInitialDelayMillis = config.keepAliveInitialDelayMillis;
+        this.parsedStatements = {};
+        this.submittedNamedStatements = {};
+        this.ssl = config.ssl || false;
+        this.sslNegotiation = config.sslNegotiation || "postgres";
+        this._ending = false;
+        this._emitMessage = false;
+        const self2 = this;
+        this.on("newListener", function(eventName) {
+          if (eventName === "message") {
+            self2._emitMessage = true;
+          }
+        });
+      }
+      connect(port, host) {
+        const self2 = this;
+        this._connecting = true;
+        this.stream.setNoDelay(true);
+        this.stream.connect(port, host);
+        this.stream.once("connect", function() {
+          if (self2._keepAlive) {
+            self2.stream.setKeepAlive(true, self2._keepAliveInitialDelayMillis);
+          }
+          self2.emit("connect");
+        });
+        const reportStreamError = function(error3) {
+          if (self2._ending && (error3.code === "ECONNRESET" || error3.code === "EPIPE")) {
+            return;
+          }
+          self2.emit("error", error3);
+        };
+        this.stream.on("error", reportStreamError);
+        this.stream.on("close", function() {
+          self2.emit("end");
+        });
+        if (!this.ssl) {
+          return this.attachListeners(this.stream);
+        }
+        if (this.sslNegotiation === "direct") {
+          return this.stream.once("connect", function() {
+            self2.upgradeToSSL(host, reportStreamError);
+          });
+        }
+        this.stream.once("data", function(buffer) {
+          const responseCode = buffer.toString("utf8");
+          switch (responseCode) {
+            case "S":
+              break;
+            case "N":
+              self2.stream.end();
+              return self2.emit("error", new Error("The server does not support SSL connections"));
+            default:
+              self2.stream.end();
+              return self2.emit("error", new Error("There was an error establishing an SSL connection"));
+          }
+          self2.upgradeToSSL(host, reportStreamError);
+        });
+      }
+      upgradeToSSL(host, reportStreamError) {
+        const self2 = this;
+        const options = {
+          socket: self2.stream,
+          // tls.connect checks the server identity against `servername`, falling
+          // back to `host` and then to 'localhost'. `servername` must stay unset
+          // for IP addresses (see below), so `host` is needed to keep certificate
+          // validation working when connecting to an IP address.
+          host
+        };
+        if (self2.ssl !== true) {
+          Object.assign(options, self2.ssl);
+          if ("key" in self2.ssl) {
+            options.key = self2.ssl.key;
+          }
+        }
+        if (self2.sslNegotiation === "direct") {
+          options.ALPNProtocols = ["postgresql"];
+        }
+        const net2 = __require("net");
+        if (net2.isIP && net2.isIP(host) === 0) {
+          options.servername = host;
+        }
+        try {
+          self2.stream = stream.getSecureStream(options);
+        } catch (err2) {
+          return self2.emit("error", err2);
+        }
+        self2.attachListeners(self2.stream);
+        self2.stream.on("error", reportStreamError);
+        self2.emit("sslconnect");
+      }
+      attachListeners(stream2) {
+        parse7(stream2, (msg) => {
+          const eventName = msg.name === "error" ? "errorMessage" : msg.name;
+          if (this._emitMessage) {
+            this.emit("message", msg);
+          }
+          this.emit(eventName, msg);
+        });
+      }
+      requestSsl() {
+        this.stream.write(serialize2.requestSsl());
+      }
+      startup(config) {
+        this.stream.write(serialize2.startup(config));
+      }
+      cancel(processID, secretKey) {
+        this._send(serialize2.cancel(processID, secretKey));
+      }
+      password(password) {
+        this._send(serialize2.password(password));
+      }
+      sendSASLInitialResponseMessage(mechanism, initialResponse) {
+        this._send(serialize2.sendSASLInitialResponseMessage(mechanism, initialResponse));
+      }
+      sendSCRAMClientFinalMessage(additionalData) {
+        this._send(serialize2.sendSCRAMClientFinalMessage(additionalData));
+      }
+      _send(buffer) {
+        if (!this.stream.writable) {
+          return false;
+        }
+        return this.stream.write(buffer);
+      }
+      query(text) {
+        this._send(serialize2.query(text));
+      }
+      // send parse message
+      parse(query2) {
+        this._send(serialize2.parse(query2));
+      }
+      // send bind message
+      bind(config) {
+        this._send(serialize2.bind(config));
+      }
+      // send execute message
+      execute(config) {
+        this._send(serialize2.execute(config));
+      }
+      flush() {
+        if (this.stream.writable) {
+          this.stream.write(flushBuffer);
+        }
+      }
+      sync() {
+        this._send(syncBuffer);
+      }
+      ref() {
+        this.stream.ref();
+      }
+      unref() {
+        this.stream.unref();
+      }
+      end() {
+        this._ending = true;
+        if (!this._connecting || !this.stream.writable) {
+          this.stream.end();
+          return;
+        }
+        return this.stream.write(endBuffer, () => {
+          this.stream.end();
+        });
+      }
+      close(msg) {
+        this._send(serialize2.close(msg));
+      }
+      describe(msg) {
+        this._send(serialize2.describe(msg));
+      }
+      sendCopyFromChunk(chunk) {
+        this._send(serialize2.copyData(chunk));
+      }
+      endCopyFrom() {
+        this._send(serialize2.copyDone());
+      }
+      sendCopyFail(msg) {
+        this._send(serialize2.copyFail(msg));
+      }
+    };
+    module.exports = Connection2;
+  }
+});
+
+// node_modules/split2/index.js
+var require_split2 = __commonJS({
+  "node_modules/split2/index.js"(exports, module) {
+    "use strict";
+    var { Transform } = __require("stream");
+    var { StringDecoder: StringDecoder2 } = __require("string_decoder");
+    var kLast = /* @__PURE__ */ Symbol("last");
+    var kDecoder = /* @__PURE__ */ Symbol("decoder");
+    function transform3(chunk, enc, cb) {
+      let list2;
+      if (this.overflow) {
+        const buf = this[kDecoder].write(chunk);
+        list2 = buf.split(this.matcher);
+        if (list2.length === 1) return cb();
+        list2.shift();
+        this.overflow = false;
+      } else {
+        this[kLast] += this[kDecoder].write(chunk);
+        list2 = this[kLast].split(this.matcher);
+      }
+      this[kLast] = list2.pop();
+      for (let i5 = 0; i5 < list2.length; i5++) {
+        try {
+          push(this, this.mapper(list2[i5]));
+        } catch (error3) {
+          return cb(error3);
+        }
+      }
+      this.overflow = this[kLast].length > this.maxLength;
+      if (this.overflow && !this.skipOverflow) {
+        cb(new Error("maximum buffer reached"));
+        return;
+      }
+      cb();
+    }
+    function flush(cb) {
+      this[kLast] += this[kDecoder].end();
+      if (this[kLast]) {
+        try {
+          push(this, this.mapper(this[kLast]));
+        } catch (error3) {
+          return cb(error3);
+        }
+      }
+      cb();
+    }
+    function push(self2, val) {
+      if (val !== void 0) {
+        self2.push(val);
+      }
+    }
+    function noop5(incoming) {
+      return incoming;
+    }
+    function split(matcher, mapper, options) {
+      matcher = matcher || /\r?\n/;
+      mapper = mapper || noop5;
+      options = options || {};
+      switch (arguments.length) {
+        case 1:
+          if (typeof matcher === "function") {
+            mapper = matcher;
+            matcher = /\r?\n/;
+          } else if (typeof matcher === "object" && !(matcher instanceof RegExp) && !matcher[Symbol.split]) {
+            options = matcher;
+            matcher = /\r?\n/;
+          }
+          break;
+        case 2:
+          if (typeof matcher === "function") {
+            options = mapper;
+            mapper = matcher;
+            matcher = /\r?\n/;
+          } else if (typeof mapper === "object") {
+            options = mapper;
+            mapper = noop5;
+          }
+      }
+      options = Object.assign({}, options);
+      options.autoDestroy = true;
+      options.transform = transform3;
+      options.flush = flush;
+      options.readableObjectMode = true;
+      const stream = new Transform(options);
+      stream[kLast] = "";
+      stream[kDecoder] = new StringDecoder2("utf8");
+      stream.matcher = matcher;
+      stream.mapper = mapper;
+      stream.maxLength = options.maxLength;
+      stream.skipOverflow = options.skipOverflow || false;
+      stream.overflow = false;
+      stream._destroy = function(err2, cb) {
+        this._writableState.errorEmitted = false;
+        cb(err2);
+      };
+      return stream;
+    }
+    module.exports = split;
+  }
+});
+
+// node_modules/pgpass/lib/helper.js
+var require_helper = __commonJS({
+  "node_modules/pgpass/lib/helper.js"(exports, module) {
+    "use strict";
+    var path6 = __require("path");
+    var Stream4 = __require("stream").Stream;
+    var split = require_split2();
+    var util = __require("util");
+    var defaultPort = 5432;
+    var isWin2 = process.platform === "win32";
+    var warnStream = process.stderr;
+    var S_IRWXG = 56;
+    var S_IRWXO = 7;
+    var S_IFMT = 61440;
+    var S_IFREG = 32768;
+    function isRegFile(mode) {
+      return (mode & S_IFMT) == S_IFREG;
+    }
+    var fieldNames = ["host", "port", "database", "user", "password"];
+    var nrOfFields = fieldNames.length;
+    var passKey = fieldNames[nrOfFields - 1];
+    function warn() {
+      var isWritable = warnStream instanceof Stream4 && true === warnStream.writable;
+      if (isWritable) {
+        var args2 = Array.prototype.slice.call(arguments).concat("\n");
+        warnStream.write(util.format.apply(util, args2));
+      }
+    }
+    Object.defineProperty(module.exports, "isWin", {
+      get: function() {
+        return isWin2;
+      },
+      set: function(val) {
+        isWin2 = val;
+      }
+    });
+    module.exports.warnTo = function(stream) {
+      var old = warnStream;
+      warnStream = stream;
+      return old;
+    };
+    module.exports.getFileName = function(rawEnv) {
+      var env3 = rawEnv || process.env;
+      var file = env3.PGPASSFILE || (isWin2 ? path6.join(env3.APPDATA || "./", "postgresql", "pgpass.conf") : path6.join(env3.HOME || "./", ".pgpass"));
+      return file;
+    };
+    module.exports.usePgPass = function(stats, fname) {
+      if (Object.prototype.hasOwnProperty.call(process.env, "PGPASSWORD")) {
+        return false;
+      }
+      if (isWin2) {
+        return true;
+      }
+      fname = fname || "<unkn>";
+      if (!isRegFile(stats.mode)) {
+        warn('WARNING: password file "%s" is not a plain file', fname);
+        return false;
+      }
+      if (stats.mode & (S_IRWXG | S_IRWXO)) {
+        warn('WARNING: password file "%s" has group or world access; permissions should be u=rw (0600) or less', fname);
+        return false;
+      }
+      return true;
+    };
+    var matcher = module.exports.match = function(connInfo, entry) {
+      return fieldNames.slice(0, -1).reduce(function(prev, field, idx) {
+        if (idx == 1) {
+          if (Number(connInfo[field] || defaultPort) === Number(entry[field])) {
+            return prev && true;
+          }
+        }
+        return prev && (entry[field] === "*" || entry[field] === connInfo[field]);
+      }, true);
+    };
+    module.exports.getPassword = function(connInfo, stream, cb) {
+      var pass;
+      var lineStream = stream.pipe(split());
+      function onLine(line) {
+        var entry = parseLine(line);
+        if (entry && isValidEntry(entry) && matcher(connInfo, entry)) {
+          pass = entry[passKey];
+          lineStream.end();
+        }
+      }
+      var onEnd = function() {
+        stream.destroy();
+        cb(pass);
+      };
+      var onErr = function(err2) {
+        stream.destroy();
+        warn("WARNING: error on reading file: %s", err2);
+        cb(void 0);
+      };
+      stream.on("error", onErr);
+      lineStream.on("data", onLine).on("end", onEnd).on("error", onErr);
+    };
+    var parseLine = module.exports.parseLine = function(line) {
+      if (line.length < 11 || line.match(/^\s+#/)) {
+        return null;
+      }
+      var curChar = "";
+      var prevChar = "";
+      var fieldIdx = 0;
+      var startIdx = 0;
+      var endIdx = 0;
+      var obj = {};
+      var isLastField = false;
+      var addToObj = function(idx, i0, i1) {
+        var field = line.substring(i0, i1);
+        if (!Object.hasOwnProperty.call(process.env, "PGPASS_NO_DEESCAPE")) {
+          field = field.replace(/\\([:\\])/g, "$1");
+        }
+        obj[fieldNames[idx]] = field;
+      };
+      for (var i5 = 0; i5 < line.length - 1; i5 += 1) {
+        curChar = line.charAt(i5 + 1);
+        prevChar = line.charAt(i5);
+        isLastField = fieldIdx == nrOfFields - 1;
+        if (isLastField) {
+          addToObj(fieldIdx, startIdx);
+          break;
+        }
+        if (i5 >= 0 && curChar == ":" && prevChar !== "\\") {
+          addToObj(fieldIdx, startIdx, i5 + 1);
+          startIdx = i5 + 2;
+          fieldIdx += 1;
+        }
+      }
+      obj = Object.keys(obj).length === nrOfFields ? obj : null;
+      return obj;
+    };
+    var isValidEntry = module.exports.isValidEntry = function(entry) {
+      var rules = {
+        // host
+        0: function(x4) {
+          return x4.length > 0;
+        },
+        // port
+        1: function(x4) {
+          if (x4 === "*") {
+            return true;
+          }
+          x4 = Number(x4);
+          return isFinite(x4) && x4 > 0 && x4 < 9007199254740992 && Math.floor(x4) === x4;
+        },
+        // database
+        2: function(x4) {
+          return x4.length > 0;
+        },
+        // username
+        3: function(x4) {
+          return x4.length > 0;
+        },
+        // password
+        4: function(x4) {
+          return x4.length > 0;
+        }
+      };
+      for (var idx = 0; idx < fieldNames.length; idx += 1) {
+        var rule2 = rules[idx];
+        var value2 = entry[fieldNames[idx]] || "";
+        var res = rule2(value2);
+        if (!res) {
+          return false;
+        }
+      }
+      return true;
+    };
+  }
+});
+
+// node_modules/pgpass/lib/index.js
+var require_lib4 = __commonJS({
+  "node_modules/pgpass/lib/index.js"(exports, module) {
+    "use strict";
+    var path6 = __require("path");
+    var fs5 = __require("fs");
+    var helper = require_helper();
+    module.exports = function(connInfo, cb) {
+      var file = helper.getFileName();
+      fs5.stat(file, function(err2, stat4) {
+        if (err2 || !helper.usePgPass(stat4, file)) {
+          return cb(void 0);
+        }
+        var st3 = fs5.createReadStream(file);
+        helper.getPassword(connInfo, st3, cb);
+      });
+    };
+    module.exports.warnTo = helper.warnTo;
+  }
+});
+
+// node_modules/pg/lib/client.js
+var require_client = __commonJS({
+  "node_modules/pg/lib/client.js"(exports, module) {
+    var EventEmitter2 = __require("events").EventEmitter;
+    var utils = require_utils6();
+    var nodeUtils = __require("util");
+    var sasl = require_sasl();
+    var TypeOverrides2 = require_type_overrides();
+    var ConnectionParameters = require_connection_parameters();
+    var Query2 = require_query2();
+    var defaults2 = require_defaults();
+    var Connection2 = require_connection();
+    var crypto5 = require_utils7();
+    var activeQueryDeprecationNotice = nodeUtils.deprecate(
+      () => {
+      },
+      "Client.activeQuery is deprecated and will be removed in pg@9.0"
+    );
+    var queryQueueDeprecationNotice = nodeUtils.deprecate(
+      () => {
+      },
+      "Client.queryQueue is deprecated and will be removed in pg@9.0."
+    );
+    var pgPassDeprecationNotice = nodeUtils.deprecate(
+      () => {
+      },
+      "pgpass support is deprecated and will be removed in pg@9.0. You can provide an async function as the password property to the Client/Pool constructor that returns a password instead. Within this function you can call the pgpass module in your own code."
+    );
+    var byoPromiseDeprecationNotice = nodeUtils.deprecate(
+      () => {
+      },
+      "Passing a custom Promise implementation to the Client/Pool constructor is deprecated and will be removed in pg@9.0."
+    );
+    var queryQueueLengthDeprecationNotice = nodeUtils.deprecate(
+      () => {
+      },
+      "Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead."
+    );
+    function coerceNumberOrDefault(value2, defaultValue) {
+      if (typeof value2 === "number") {
+        return Number.isFinite(value2) ? value2 : defaultValue;
+      }
+      if (typeof value2 === "string" && value2.trim() !== "") {
+        const n6 = Number(value2);
+        return Number.isFinite(n6) ? n6 : defaultValue;
+      }
+      return defaultValue;
+    }
+    var Client2 = class extends EventEmitter2 {
+      constructor(config) {
+        super();
+        this.connectionParameters = new ConnectionParameters(config);
+        this.user = this.connectionParameters.user;
+        this.database = this.connectionParameters.database;
+        this.port = this.connectionParameters.port;
+        this.host = this.connectionParameters.host;
+        Object.defineProperty(this, "password", {
+          configurable: true,
+          enumerable: false,
+          writable: true,
+          value: this.connectionParameters.password
+        });
+        this.replication = this.connectionParameters.replication;
+        const c7 = config || {};
+        if (c7.Promise) {
+          byoPromiseDeprecationNotice();
+        }
+        this._Promise = c7.Promise || global.Promise;
+        this._types = new TypeOverrides2(c7.types);
+        this._ending = false;
+        this._ended = false;
+        this._connecting = false;
+        this._connected = false;
+        this._connectionError = false;
+        this._queryable = true;
+        this._activeQuery = null;
+        this._txStatus = null;
+        this.enableChannelBinding = Boolean(c7.enableChannelBinding);
+        this.scramMaxIterations = coerceNumberOrDefault(c7.scramMaxIterations, sasl.DEFAULT_MAX_SCRAM_ITERATIONS);
+        this.connection = c7.connection || new Connection2({
+          stream: c7.stream,
+          ssl: this.connectionParameters.ssl,
+          sslNegotiation: this.connectionParameters.sslnegotiation,
+          keepAlive: c7.keepAlive || false,
+          keepAliveInitialDelayMillis: c7.keepAliveInitialDelayMillis || 0,
+          encoding: this.connectionParameters.client_encoding || "utf8"
+        });
+        this._queryQueue = [];
+        this._sentQueryQueue = [];
+        this.pipeline = Boolean(c7.pipeline);
+        this.binary = c7.binary || defaults2.binary;
+        this.processID = null;
+        this.secretKey = null;
+        this.ssl = this.connectionParameters.ssl || false;
+        this.sslNegotiation = this.connectionParameters.sslnegotiation || "postgres";
+        if (this.ssl && this.ssl.key) {
+          Object.defineProperty(this.ssl, "key", {
+            enumerable: false
+          });
+        }
+        this._connectionTimeoutMillis = c7.connectionTimeoutMillis || 0;
+      }
+      get activeQuery() {
+        activeQueryDeprecationNotice();
+        return this._activeQuery;
+      }
+      set activeQuery(val) {
+        activeQueryDeprecationNotice();
+        this._activeQuery = val;
+      }
+      _getActiveQuery() {
+        return this._activeQuery;
+      }
+      _errorAllQueries(err2) {
+        const enqueueError = (query2) => {
+          process.nextTick(() => {
+            query2.handleError(err2, this.connection);
+          });
+        };
+        const activeQuery = this._getActiveQuery();
+        if (activeQuery) {
+          enqueueError(activeQuery);
+          this._activeQuery = null;
+        }
+        this._sentQueryQueue.forEach(enqueueError);
+        this._sentQueryQueue.length = 0;
+        this._queryQueue.forEach(enqueueError);
+        this._queryQueue.length = 0;
+      }
+      _connect(callback2) {
+        const self2 = this;
+        const con = this.connection;
+        this._connectionCallback = callback2;
+        if (this._connecting || this._connected) {
+          const err2 = new Error("Client has already been connected. You cannot reuse a client.");
+          process.nextTick(() => {
+            callback2(err2);
+          });
+          return;
+        }
+        this._connecting = true;
+        if (this._connectionTimeoutMillis > 0) {
+          this.connectionTimeoutHandle = setTimeout(() => {
+            con._ending = true;
+            con.stream.destroy(new Error("timeout expired"));
+          }, this._connectionTimeoutMillis);
+          if (this.connectionTimeoutHandle.unref) {
+            this.connectionTimeoutHandle.unref();
+          }
+        }
+        if (this.host && this.host.indexOf("/") === 0) {
+          con.connect(this.host + "/.s.PGSQL." + this.port);
+        } else {
+          con.connect(this.port, this.host);
+        }
+        con.on("connect", function() {
+          if (self2.ssl) {
+            if (self2.sslNegotiation !== "direct") {
+              con.requestSsl();
+            }
+          } else {
+            con.startup(self2.getStartupConf());
+          }
+        });
+        con.on("sslconnect", function() {
+          con.startup(self2.getStartupConf());
+        });
+        this._attachListeners(con);
+        con.once("end", () => {
+          const error3 = this._ending ? new Error("Connection terminated") : new Error("Connection terminated unexpectedly");
+          clearTimeout(this.connectionTimeoutHandle);
+          this._errorAllQueries(error3);
+          this._ended = true;
+          if (!this._ending) {
+            if (this._connecting && !this._connectionError) {
+              if (this._connectionCallback) {
+                this._connectionCallback(error3);
+              } else {
+                this._handleErrorEvent(error3);
+              }
+            } else if (!this._connectionError) {
+              this._handleErrorEvent(error3);
+            }
+          }
+          process.nextTick(() => {
+            this.emit("end");
+          });
+        });
+      }
+      connect(callback2) {
+        if (callback2) {
+          this._connect(callback2);
+          return;
+        }
+        return new this._Promise((resolve5, reject) => {
+          this._connect((error3) => {
+            if (error3) {
+              reject(error3);
+            } else {
+              resolve5(this);
+            }
+          });
+        });
+      }
+      _attachListeners(con) {
+        con.on("authenticationCleartextPassword", this._handleAuthCleartextPassword.bind(this));
+        con.on("authenticationMD5Password", this._handleAuthMD5Password.bind(this));
+        con.on("authenticationSASL", this._handleAuthSASL.bind(this));
+        con.on("authenticationSASLContinue", this._handleAuthSASLContinue.bind(this));
+        con.on("authenticationSASLFinal", this._handleAuthSASLFinal.bind(this));
+        con.on("backendKeyData", this._handleBackendKeyData.bind(this));
+        con.on("error", this._handleErrorEvent.bind(this));
+        con.on("errorMessage", this._handleErrorMessage.bind(this));
+        con.on("readyForQuery", this._handleReadyForQuery.bind(this));
+        con.on("notice", this._handleNotice.bind(this));
+        con.on("rowDescription", this._handleRowDescription.bind(this));
+        con.on("dataRow", this._handleDataRow.bind(this));
+        con.on("portalSuspended", this._handlePortalSuspended.bind(this));
+        con.on("emptyQuery", this._handleEmptyQuery.bind(this));
+        con.on("commandComplete", this._handleCommandComplete.bind(this));
+        con.on("parseComplete", this._handleParseComplete.bind(this));
+        con.on("copyInResponse", this._handleCopyInResponse.bind(this));
+        con.on("copyData", this._handleCopyData.bind(this));
+        con.on("notification", this._handleNotification.bind(this));
+      }
+      _getPassword(cb) {
+        const con = this.connection;
+        if (typeof this.password === "function") {
+          this._Promise.resolve().then(() => this.password(this.connectionParameters)).then((pass) => {
+            if (pass !== void 0) {
+              if (typeof pass !== "string") {
+                con.emit("error", new TypeError("Password must be a string"));
+                return;
+              }
+              this.connectionParameters.password = this.password = pass;
+            } else {
+              this.connectionParameters.password = this.password = null;
+            }
+            cb();
+          }).catch((err2) => {
+            con.emit("error", err2);
+          });
+        } else if (this.password !== null) {
+          cb();
+        } else {
+          try {
+            const pgPass = require_lib4();
+            pgPass(this.connectionParameters, (pass) => {
+              if (void 0 !== pass) {
+                pgPassDeprecationNotice();
+                this.connectionParameters.password = this.password = pass;
+              }
+              cb();
+            });
+          } catch (e5) {
+            this.emit("error", e5);
+          }
+        }
+      }
+      _handleAuthCleartextPassword(msg) {
+        this._getPassword(() => {
+          this.connection.password(this.password);
+        });
+      }
+      _handleAuthMD5Password(msg) {
+        this._getPassword(async () => {
+          try {
+            const hashedPassword = await crypto5.postgresMd5PasswordHash(this.user, this.password, msg.salt);
+            this.connection.password(hashedPassword);
+          } catch (e5) {
+            this.emit("error", e5);
+          }
+        });
+      }
+      _handleAuthSASL(msg) {
+        this._getPassword(() => {
+          try {
+            this.saslSession = sasl.startSession(
+              msg.mechanisms,
+              this.enableChannelBinding && this.connection.stream,
+              this.scramMaxIterations
+            );
+            this.connection.sendSASLInitialResponseMessage(this.saslSession.mechanism, this.saslSession.response);
+          } catch (err2) {
+            this.connection.emit("error", err2);
+          }
+        });
+      }
+      async _handleAuthSASLContinue(msg) {
+        try {
+          await sasl.continueSession(
+            this.saslSession,
+            this.password,
+            msg.data,
+            this.enableChannelBinding && this.connection.stream
+          );
+          this.connection.sendSCRAMClientFinalMessage(this.saslSession.response);
+        } catch (err2) {
+          this.connection.emit("error", err2);
+        }
+      }
+      _handleAuthSASLFinal(msg) {
+        try {
+          sasl.finalizeSession(this.saslSession, msg.data);
+          this.saslSession = null;
+        } catch (err2) {
+          this.connection.emit("error", err2);
+        }
+      }
+      _handleBackendKeyData(msg) {
+        this.processID = msg.processID;
+        this.secretKey = msg.secretKey;
+      }
+      _handleReadyForQuery(msg) {
+        if (this._connecting) {
+          this._connecting = false;
+          this._connected = true;
+          clearTimeout(this.connectionTimeoutHandle);
+          if (this._connectionCallback) {
+            this._connectionCallback(null, this);
+            this._connectionCallback = null;
+          }
+          this.emit("connect");
+        }
+        const activeQuery = this._getActiveQuery();
+        this._activeQuery = null;
+        this._txStatus = msg?.status ?? null;
+        this.readyForQuery = true;
+        if (activeQuery) {
+          activeQuery.handleReadyForQuery(this.connection);
+        }
+        this._pulseQueryQueue();
+      }
+      // if we receive an error event or error message
+      // during the connection process we handle it here
+      _handleErrorWhileConnecting(err2) {
+        if (this._connectionError) {
+          return;
+        }
+        this._connectionError = true;
+        clearTimeout(this.connectionTimeoutHandle);
+        if (this._connectionCallback) {
+          return this._connectionCallback(err2);
+        }
+        this.emit("error", err2);
+      }
+      // if we're connected and we receive an error event from the connection
+      // this means the socket is dead - do a hard abort of all queries and emit
+      // the socket error on the client as well
+      _handleErrorEvent(err2) {
+        if (this._connecting) {
+          return this._handleErrorWhileConnecting(err2);
+        }
+        this._queryable = false;
+        this._errorAllQueries(err2);
+        this.emit("error", err2);
+      }
+      // handle error messages from the postgres backend
+      _handleErrorMessage(msg) {
+        if (this._connecting) {
+          return this._handleErrorWhileConnecting(msg);
+        }
+        const activeQuery = this._getActiveQuery();
+        if (!activeQuery) {
+          this._handleErrorEvent(msg);
+          return;
+        }
+        this._activeQuery = null;
+        if (activeQuery.name) {
+          delete this.connection.submittedNamedStatements[activeQuery.name];
+        }
+        activeQuery.handleError(msg, this.connection);
+      }
+      _handleRowDescription(msg) {
+        const activeQuery = this._getActiveQuery();
+        if (activeQuery == null) {
+          const error3 = new Error("Received unexpected rowDescription message from backend.");
+          this._handleErrorEvent(error3);
+          return;
+        }
+        activeQuery.handleRowDescription(msg);
+      }
+      _handleDataRow(msg) {
+        const activeQuery = this._getActiveQuery();
+        if (activeQuery == null) {
+          const error3 = new Error("Received unexpected dataRow message from backend.");
+          this._handleErrorEvent(error3);
+          return;
+        }
+        activeQuery.handleDataRow(msg);
+      }
+      _handlePortalSuspended(msg) {
+        const activeQuery = this._getActiveQuery();
+        if (activeQuery == null) {
+          const error3 = new Error("Received unexpected portalSuspended message from backend.");
+          this._handleErrorEvent(error3);
+          return;
+        }
+        activeQuery.handlePortalSuspended(this.connection);
+      }
+      _handleEmptyQuery(msg) {
+        const activeQuery = this._getActiveQuery();
+        if (activeQuery == null) {
+          const error3 = new Error("Received unexpected emptyQuery message from backend.");
+          this._handleErrorEvent(error3);
+          return;
+        }
+        activeQuery.handleEmptyQuery(this.connection);
+      }
+      _handleCommandComplete(msg) {
+        const activeQuery = this._getActiveQuery();
+        if (activeQuery == null) {
+          const error3 = new Error("Received unexpected commandComplete message from backend.");
+          this._handleErrorEvent(error3);
+          return;
+        }
+        activeQuery.handleCommandComplete(msg, this.connection);
+      }
+      _handleParseComplete() {
+        const activeQuery = this._getActiveQuery();
+        if (activeQuery == null) {
+          const error3 = new Error("Received unexpected parseComplete message from backend.");
+          this._handleErrorEvent(error3);
+          return;
+        }
+        if (activeQuery.name) {
+          this.connection.parsedStatements[activeQuery.name] = activeQuery.text;
+          delete this.connection.submittedNamedStatements[activeQuery.name];
+        }
+      }
+      _handleCopyInResponse(msg) {
+        const activeQuery = this._getActiveQuery();
+        if (activeQuery == null) {
+          const error3 = new Error("Received unexpected copyInResponse message from backend.");
+          this._handleErrorEvent(error3);
+          return;
+        }
+        activeQuery.handleCopyInResponse(this.connection);
+      }
+      _handleCopyData(msg) {
+        const activeQuery = this._getActiveQuery();
+        if (activeQuery == null) {
+          const error3 = new Error("Received unexpected copyData message from backend.");
+          this._handleErrorEvent(error3);
+          return;
+        }
+        activeQuery.handleCopyData(msg, this.connection);
+      }
+      _handleNotification(msg) {
+        this.emit("notification", msg);
+      }
+      _handleNotice(msg) {
+        this.emit("notice", msg);
+      }
+      getStartupConf() {
+        const params = this.connectionParameters;
+        const data = {
+          user: params.user,
+          database: params.database
+        };
+        const appName = params.application_name || params.fallback_application_name;
+        if (appName) {
+          data.application_name = appName;
+        }
+        if (params.replication) {
+          data.replication = "" + params.replication;
+        }
+        if (params.statement_timeout) {
+          data.statement_timeout = String(parseInt(params.statement_timeout, 10));
+        }
+        if (params.lock_timeout) {
+          data.lock_timeout = String(parseInt(params.lock_timeout, 10));
+        }
+        if (params.idle_in_transaction_session_timeout) {
+          data.idle_in_transaction_session_timeout = String(parseInt(params.idle_in_transaction_session_timeout, 10));
+        }
+        if (params.options) {
+          data.options = params.options;
+        }
+        return data;
+      }
+      cancel(client, query2) {
+        if (client.activeQuery === query2) {
+          const con = this.connection;
+          if (this.host && this.host.indexOf("/") === 0) {
+            con.connect(this.host + "/.s.PGSQL." + this.port);
+          } else {
+            con.connect(this.port, this.host);
+          }
+          con.on("connect", function() {
+            con.cancel(client.processID, client.secretKey);
+          });
+        } else if (client._queryQueue.indexOf(query2) !== -1) {
+          client._queryQueue.splice(client._queryQueue.indexOf(query2), 1);
+        } else if (client._sentQueryQueue.indexOf(query2) !== -1) {
+          query2.callback = () => {
+          };
+        }
+      }
+      setTypeParser(oid, format2, parseFn) {
+        return this._types.setTypeParser(oid, format2, parseFn);
+      }
+      getTypeParser(oid, format2) {
+        return this._types.getTypeParser(oid, format2);
+      }
+      // escapeIdentifier and escapeLiteral moved to utility functions & exported
+      // on PG
+      // re-exported here for backwards compatibility
+      escapeIdentifier(str) {
+        return utils.escapeIdentifier(str);
+      }
+      escapeLiteral(str) {
+        return utils.escapeLiteral(str);
+      }
+      _pulseQueryQueue() {
+        if (this.pipeline) {
+          this._pulsePipelinedQueryQueue();
+          return;
+        }
+        if (this.readyForQuery === true) {
+          this._activeQuery = this._queryQueue.shift();
+          const activeQuery = this._getActiveQuery();
+          if (activeQuery) {
+            this.readyForQuery = false;
+            this.hasExecuted = true;
+            const queryError = activeQuery.submit(this.connection);
+            if (queryError) {
+              process.nextTick(() => {
+                activeQuery.handleError(queryError, this.connection);
+                this.readyForQuery = true;
+                this._pulseQueryQueue();
+              });
+            }
+          } else if (this.hasExecuted) {
+            this._activeQuery = null;
+            this.emit("drain");
+          }
+        }
+      }
+      _pulsePipelinedQueryQueue() {
+        if (!this._connected || !this._queryable) {
+          return;
+        }
+        while (this._queryQueue.length > 0) {
+          const query2 = this._queryQueue.shift();
+          this.hasExecuted = true;
+          const queryError = query2.submit(this.connection);
+          if (queryError) {
+            process.nextTick(() => {
+              query2.handleError(queryError, this.connection);
+            });
+            continue;
+          }
+          this._sentQueryQueue.push(query2);
+        }
+        if (this.readyForQuery && !this._activeQuery && this._sentQueryQueue.length > 0) {
+          this._activeQuery = this._sentQueryQueue.shift();
+          this.readyForQuery = false;
+        }
+        if (!this._activeQuery && this._sentQueryQueue.length === 0 && this._queryQueue.length === 0 && this.hasExecuted) {
+          this.emit("drain");
+        }
+      }
+      query(config, values, callback2) {
+        let query2;
+        let result;
+        if (config == null) {
+          throw new TypeError("Client was passed a null or undefined query");
+        }
+        if (typeof config.submit === "function") {
+          result = query2 = config;
+          if (!query2.callback) {
+            if (typeof values === "function") {
+              query2.callback = values;
+            } else if (callback2) {
+              query2.callback = callback2;
+            }
+          }
+        } else {
+          query2 = new Query2(config, values, callback2);
+          if (!query2.callback) {
+            result = new this._Promise((resolve5, reject) => {
+              query2.callback = (err2, res) => err2 ? reject(err2) : resolve5(res);
+            }).catch((err2) => {
+              Error.captureStackTrace(err2);
+              throw err2;
+            });
+          } else if (typeof query2.callback !== "function") {
+            throw new TypeError("callback is not a function");
+          }
+        }
+        const readTimeout = config.query_timeout || this.connectionParameters.query_timeout;
+        if (readTimeout) {
+          const queryCallback = query2.callback || (() => {
+          });
+          const readTimeoutTimer = setTimeout(() => {
+            const error3 = new Error("Query read timeout");
+            process.nextTick(() => {
+              query2.handleError(error3, this.connection);
+            });
+            queryCallback(error3);
+            query2.callback = () => {
+            };
+            const index2 = this._queryQueue.indexOf(query2);
+            if (index2 > -1) {
+              this._queryQueue.splice(index2, 1);
+            } else if (this.pipeline) {
+              this.connection.stream.destroy();
+              return;
+            }
+            this._pulseQueryQueue();
+          }, readTimeout);
+          query2.callback = (err2, res) => {
+            clearTimeout(readTimeoutTimer);
+            queryCallback(err2, res);
+          };
+        }
+        if (this.binary && !query2.binary) {
+          query2.binary = true;
+        }
+        if (query2._result && !query2._result._types) {
+          query2._result._types = this._types;
+        }
+        if (this.pipeline) {
+          const portalQuery = typeof config.submit === "function" && !(query2 instanceof Query2) ? "Custom query classes such as pg-cursor and pg-query-stream are" : query2.rows ? "The `rows` option is" : null;
+          if (portalQuery) {
+            process.nextTick(() => {
+              query2.handleError(new Error(`${portalQuery} not supported in pipeline mode`), this.connection);
+            });
+            return result;
+          }
+        }
+        if (!this._queryable) {
+          process.nextTick(() => {
+            query2.handleError(new Error("Client has encountered a connection error and is not queryable"), this.connection);
+          });
+          return result;
+        }
+        if (this._ending) {
+          process.nextTick(() => {
+            query2.handleError(new Error("Client was closed and is not queryable"), this.connection);
+          });
+          return result;
+        }
+        if (this._queryQueue.length > 0 && !this.pipeline) {
+          queryQueueLengthDeprecationNotice();
+        }
+        this._queryQueue.push(query2);
+        this._pulseQueryQueue();
+        return result;
+      }
+      ref() {
+        this.connection.ref();
+      }
+      unref() {
+        this.connection.unref();
+      }
+      getTransactionStatus() {
+        return this._txStatus;
+      }
+      end(cb) {
+        this._ending = true;
+        if (!this.connection._connecting || this._ended) {
+          if (cb) {
+            cb();
+            return;
+          } else {
+            return this._Promise.resolve();
+          }
+        }
+        if (!this._queryable) {
+          this.connection.stream.destroy();
+        } else if (this.pipeline && (this._getActiveQuery() || this._sentQueryQueue.length > 0 || this._queryQueue.length > 0)) {
+          this.once("drain", () => this.connection.end());
+        } else if (this._getActiveQuery()) {
+          this.connection.stream.destroy();
+        } else {
+          this.connection.end();
+        }
+        if (cb) {
+          this.connection.once("end", cb);
+        } else {
+          return new this._Promise((resolve5) => {
+            this.connection.once("end", resolve5);
+          });
+        }
+      }
+      get queryQueue() {
+        queryQueueDeprecationNotice();
+        return this._queryQueue;
+      }
+    };
+    Client2.Query = Query2;
+    module.exports = Client2;
+  }
+});
+
+// node_modules/pg-pool/index.js
+var require_pg_pool = __commonJS({
+  "node_modules/pg-pool/index.js"(exports, module) {
+    "use strict";
+    var EventEmitter2 = __require("events").EventEmitter;
+    var NOOP = function() {
+    };
+    var removeWhere = (list2, predicate) => {
+      const i5 = list2.findIndex(predicate);
+      return i5 === -1 ? void 0 : list2.splice(i5, 1)[0];
+    };
+    var IdleItem = class {
+      constructor(client, idleListener, timeoutId) {
+        this.client = client;
+        this.idleListener = idleListener;
+        this.timeoutId = timeoutId;
+      }
+    };
+    var PendingItem = class {
+      constructor(callback2) {
+        this.callback = callback2;
+      }
+    };
+    function throwOnDoubleRelease() {
+      throw new Error("Release called on client which has already been released to the pool.");
+    }
+    function promisify3(Promise2, callback2) {
+      if (callback2) {
+        return { callback: callback2, result: void 0 };
+      }
+      let rej;
+      let res;
+      const cb = function(err2, client) {
+        err2 ? rej(err2) : res(client);
+      };
+      const result = new Promise2(function(resolve5, reject) {
+        res = resolve5;
+        rej = reject;
+      }).catch((err2) => {
+        Error.captureStackTrace(err2);
+        throw err2;
+      });
+      return { callback: cb, result };
+    }
+    function makeIdleListener(pool, client) {
+      return function idleListener(err2) {
+        err2.client = client;
+        client.removeListener("error", idleListener);
+        client.on("error", () => {
+          pool.log("additional client error after disconnection due to error", err2);
+        });
+        pool._remove(client);
+        pool.emit("error", err2, client);
+      };
+    }
+    var Pool2 = class extends EventEmitter2 {
+      constructor(options, Client2) {
+        super();
+        this.options = Object.assign({}, options);
+        if (options != null && "password" in options) {
+          Object.defineProperty(this.options, "password", {
+            configurable: true,
+            enumerable: false,
+            writable: true,
+            value: options.password
+          });
+        }
+        if (options != null && options.ssl && options.ssl.key) {
+          Object.defineProperty(this.options.ssl, "key", {
+            enumerable: false
+          });
+        }
+        this.options.max = this.options.max || this.options.poolSize || 10;
+        this.options.min = this.options.min || 0;
+        this.options.maxUses = this.options.maxUses || Infinity;
+        this.options.allowExitOnIdle = this.options.allowExitOnIdle || false;
+        this.options.maxLifetimeSeconds = this.options.maxLifetimeSeconds || 0;
+        this.log = this.options.log || function() {
+        };
+        this.Client = this.options.Client || Client2 || require_lib5().Client;
+        this.Promise = this.options.Promise || global.Promise;
+        if (typeof this.options.idleTimeoutMillis === "undefined") {
+          this.options.idleTimeoutMillis = 1e4;
+        }
+        this._clients = [];
+        this._idle = [];
+        this._expired = /* @__PURE__ */ new WeakSet();
+        this._pendingQueue = [];
+        this._endCallback = void 0;
+        this.ending = false;
+        this.ended = false;
+      }
+      _promiseTry(f9) {
+        const Promise2 = this.Promise;
+        if (typeof Promise2.try === "function") {
+          return Promise2.try(f9);
+        }
+        return new Promise2((resolve5) => resolve5(f9()));
+      }
+      _isFull() {
+        return this._clients.length >= this.options.max;
+      }
+      _isAboveMin() {
+        return this._clients.length > this.options.min;
+      }
+      _pulseQueue() {
+        this.log("pulse queue");
+        if (this.ended) {
+          this.log("pulse queue ended");
+          return;
+        }
+        if (this.ending) {
+          this.log("pulse queue on ending");
+          if (this._idle.length) {
+            this._idle.slice().map((item) => {
+              this._remove(item.client);
+            });
+          }
+          if (!this._clients.length) {
+            this.ended = true;
+            this._endCallback();
+          }
+          return;
+        }
+        if (!this._pendingQueue.length) {
+          this.log("no queued requests");
+          return;
+        }
+        if (!this._idle.length && this._isFull()) {
+          return;
+        }
+        const pendingItem = this._pendingQueue.shift();
+        if (this._idle.length) {
+          const idleItem = this._idle.pop();
+          clearTimeout(idleItem.timeoutId);
+          const client = idleItem.client;
+          client.ref && client.ref();
+          const idleListener = idleItem.idleListener;
+          return this._acquireClient(client, pendingItem, idleListener, false);
+        }
+        if (!this._isFull()) {
+          return this.newClient(pendingItem);
+        }
+        throw new Error("unexpected condition");
+      }
+      _remove(client, callback2) {
+        const removed = removeWhere(this._idle, (item) => item.client === client);
+        if (removed !== void 0) {
+          clearTimeout(removed.timeoutId);
+        }
+        this._clients = this._clients.filter((c7) => c7 !== client);
+        const context = this;
+        client.end(() => {
+          context.emit("remove", client);
+          if (typeof callback2 === "function") {
+            callback2();
+          }
+        });
+      }
+      connect(cb) {
+        if (this.ending) {
+          const err2 = new Error("Cannot use a pool after calling end on the pool");
+          return cb ? cb(err2) : this.Promise.reject(err2);
+        }
+        const response = promisify3(this.Promise, cb);
+        const result = response.result;
+        if (this._isFull() || this._idle.length) {
+          if (this._idle.length) {
+            process.nextTick(() => this._pulseQueue());
+          }
+          if (!this.options.connectionTimeoutMillis) {
+            this._pendingQueue.push(new PendingItem(response.callback));
+            return result;
+          }
+          const queueCallback = (err2, res, done) => {
+            clearTimeout(tid);
+            response.callback(err2, res, done);
+          };
+          const pendingItem = new PendingItem(queueCallback);
+          const tid = setTimeout(() => {
+            removeWhere(this._pendingQueue, (i5) => i5.callback === queueCallback);
+            pendingItem.timedOut = true;
+            response.callback(new Error("timeout exceeded when trying to connect"));
+          }, this.options.connectionTimeoutMillis);
+          if (tid.unref) {
+            tid.unref();
+          }
+          this._pendingQueue.push(pendingItem);
+          return result;
+        }
+        this.newClient(new PendingItem(response.callback));
+        return result;
+      }
+      newClient(pendingItem) {
+        const client = new this.Client(this.options);
+        this._clients.push(client);
+        const idleListener = makeIdleListener(this, client);
+        this.log("checking client timeout");
+        let tid;
+        let timeoutHit = false;
+        if (this.options.connectionTimeoutMillis) {
+          tid = setTimeout(() => {
+            if (client.connection) {
+              this.log("ending client due to timeout");
+              timeoutHit = true;
+              client.connection.stream.destroy();
+            } else if (!client.isConnected()) {
+              this.log("ending client due to timeout");
+              timeoutHit = true;
+              client.end();
+            }
+          }, this.options.connectionTimeoutMillis);
+        }
+        this.log("connecting new client");
+        client.connect((err2) => {
+          if (tid) {
+            clearTimeout(tid);
+          }
+          client.on("error", idleListener);
+          if (err2) {
+            this.log("client failed to connect", err2);
+            this._clients = this._clients.filter((c7) => c7 !== client);
+            if (timeoutHit) {
+              err2 = new Error("Connection terminated due to connection timeout", { cause: err2 });
+            }
+            this._pulseQueue();
+            if (!pendingItem.timedOut) {
+              pendingItem.callback(err2, void 0, NOOP);
+            }
+          } else {
+            this.log("new client connected");
+            if (this.options.onConnect) {
+              this._promiseTry(() => this.options.onConnect(client)).then(
+                () => {
+                  this._afterConnect(client, pendingItem, idleListener);
+                },
+                (hookErr) => {
+                  this._clients = this._clients.filter((c7) => c7 !== client);
+                  client.end(() => {
+                    this._pulseQueue();
+                    if (!pendingItem.timedOut) {
+                      pendingItem.callback(hookErr, void 0, NOOP);
+                    }
+                  });
+                }
+              );
+              return;
+            }
+            return this._afterConnect(client, pendingItem, idleListener);
+          }
+        });
+      }
+      _afterConnect(client, pendingItem, idleListener) {
+        if (this.options.maxLifetimeSeconds !== 0) {
+          const maxLifetimeTimeout = setTimeout(() => {
+            this.log("ending client due to expired lifetime");
+            this._expired.add(client);
+            const idleIndex = this._idle.findIndex((idleItem) => idleItem.client === client);
+            if (idleIndex !== -1) {
+              this._acquireClient(
+                client,
+                new PendingItem((err2, client2, clientRelease) => clientRelease()),
+                idleListener,
+                false
+              );
+            }
+          }, this.options.maxLifetimeSeconds * 1e3);
+          maxLifetimeTimeout.unref();
+          client.once("end", () => clearTimeout(maxLifetimeTimeout));
+        }
+        return this._acquireClient(client, pendingItem, idleListener, true);
+      }
+      // acquire a client for a pending work item
+      _acquireClient(client, pendingItem, idleListener, isNew) {
+        if (isNew) {
+          this.emit("connect", client);
+        }
+        this.emit("acquire", client);
+        client.release = this._releaseOnce(client, idleListener);
+        client.removeListener("error", idleListener);
+        if (!pendingItem.timedOut) {
+          if (isNew && this.options.verify) {
+            this.options.verify(client, (err2) => {
+              if (err2) {
+                client.release(err2);
+                return pendingItem.callback(err2, void 0, NOOP);
+              }
+              pendingItem.callback(void 0, client, client.release);
+            });
+          } else {
+            pendingItem.callback(void 0, client, client.release);
+          }
+        } else {
+          if (isNew && this.options.verify) {
+            this.options.verify(client, client.release);
+          } else {
+            client.release();
+          }
+        }
+      }
+      // returns a function that wraps _release and throws if called more than once
+      _releaseOnce(client, idleListener) {
+        let released = false;
+        return (err2) => {
+          if (released) {
+            throwOnDoubleRelease();
+          }
+          released = true;
+          this._release(client, idleListener, err2);
+        };
+      }
+      // release a client back to the poll, include an error
+      // to remove it from the pool
+      _release(client, idleListener, err2) {
+        client.on("error", idleListener);
+        client._poolUseCount = (client._poolUseCount || 0) + 1;
+        this.emit("release", err2, client);
+        if (err2 || this.ending || !client._queryable || client._ending || client._poolUseCount >= this.options.maxUses) {
+          if (client._poolUseCount >= this.options.maxUses) {
+            this.log("remove expended client");
+          }
+          return this._remove(client, this._pulseQueue.bind(this));
+        }
+        const isExpired = this._expired.has(client);
+        if (isExpired) {
+          this.log("remove expired client");
+          this._expired.delete(client);
+          return this._remove(client, this._pulseQueue.bind(this));
+        }
+        let tid;
+        if (this.options.idleTimeoutMillis && this._isAboveMin()) {
+          tid = setTimeout(() => {
+            if (this._isAboveMin()) {
+              this.log("remove idle client");
+              this._remove(client, this._pulseQueue.bind(this));
+            }
+          }, this.options.idleTimeoutMillis);
+          if (this.options.allowExitOnIdle) {
+            tid.unref();
+          }
+        }
+        if (this.options.allowExitOnIdle) {
+          client.unref();
+        }
+        this._idle.push(new IdleItem(client, idleListener, tid));
+        this._pulseQueue();
+      }
+      query(text, values, cb) {
+        if (typeof text === "function") {
+          const response2 = promisify3(this.Promise, text);
+          setImmediate(function() {
+            return response2.callback(new Error("Passing a function as the first parameter to pool.query is not supported"));
+          });
+          return response2.result;
+        }
+        if (typeof values === "function") {
+          cb = values;
+          values = void 0;
+        }
+        const response = promisify3(this.Promise, cb);
+        cb = response.callback;
+        this.connect((err2, client) => {
+          if (err2) {
+            return cb(err2);
+          }
+          let clientReleased = false;
+          const onError2 = (err3) => {
+            if (clientReleased) {
+              return;
+            }
+            clientReleased = true;
+            client.release(err3);
+            cb(err3);
+          };
+          client.once("error", onError2);
+          this.log("dispatching query");
+          try {
+            client.query(text, values, (err3, res) => {
+              this.log("query dispatched");
+              client.removeListener("error", onError2);
+              if (clientReleased) {
+                return;
+              }
+              clientReleased = true;
+              client.release(err3);
+              if (err3) {
+                return cb(err3);
+              }
+              return cb(void 0, res);
+            });
+          } catch (err3) {
+            client.release(err3);
+            return cb(err3);
+          }
+        });
+        return response.result;
+      }
+      end(cb) {
+        this.log("ending");
+        if (this.ending) {
+          const err2 = new Error("Called end on pool more than once");
+          return cb ? cb(err2) : this.Promise.reject(err2);
+        }
+        this.ending = true;
+        const promised = promisify3(this.Promise, cb);
+        this._endCallback = promised.callback;
+        this._pulseQueue();
+        return promised.result;
+      }
+      get waitingCount() {
+        return this._pendingQueue.length;
+      }
+      get idleCount() {
+        return this._idle.length;
+      }
+      get expiredCount() {
+        return this._clients.reduce((acc, client) => acc + (this._expired.has(client) ? 1 : 0), 0);
+      }
+      get totalCount() {
+        return this._clients.length;
+      }
+    };
+    module.exports = Pool2;
+  }
+});
+
+// node_modules/pg/lib/native/query.js
+var require_query3 = __commonJS({
+  "node_modules/pg/lib/native/query.js"(exports, module) {
+    "use strict";
+    var EventEmitter2 = __require("events").EventEmitter;
+    var util = __require("util");
+    var utils = require_utils6();
+    var NativeQuery = module.exports = function(config, values, callback2) {
+      EventEmitter2.call(this);
+      config = utils.normalizeQueryConfig(config, values, callback2);
+      this.text = config.text;
+      this.values = config.values;
+      this.name = config.name;
+      this.queryMode = config.queryMode;
+      this.callback = config.callback;
+      this.state = "new";
+      this._arrayMode = config.rowMode === "array";
+      this._emitRowEvents = false;
+      this.on(
+        "newListener",
+        function(event) {
+          if (event === "row") this._emitRowEvents = true;
+        }.bind(this)
+      );
+    };
+    util.inherits(NativeQuery, EventEmitter2);
+    var errorFieldMap = {
+      sqlState: "code",
+      statementPosition: "position",
+      messagePrimary: "message",
+      messageDetail: "detail",
+      messageHint: "hint",
+      context: "where",
+      schemaName: "schema",
+      tableName: "table",
+      columnName: "column",
+      dataTypeName: "dataType",
+      constraintName: "constraint",
+      sourceFile: "file",
+      sourceLine: "line",
+      sourceFunction: "routine"
+    };
+    NativeQuery.prototype.handleError = function(err2) {
+      const fields = this.native && this.native.pq.resultErrorFields();
+      if (fields) {
+        for (const key in fields) {
+          const normalizedFieldName = errorFieldMap[key] || key;
+          err2[normalizedFieldName] = fields[key];
+        }
+      }
+      if (this.callback) {
+        this.callback(err2);
+      } else {
+        this.emit("error", err2);
+      }
+      this.state = "error";
+    };
+    NativeQuery.prototype.then = function(onSuccess, onFailure) {
+      return this._getPromise().then(onSuccess, onFailure);
+    };
+    NativeQuery.prototype.catch = function(callback2) {
+      return this._getPromise().catch(callback2);
+    };
+    NativeQuery.prototype._getPromise = function() {
+      if (this._promise) return this._promise;
+      this._promise = new Promise(
+        function(resolve5, reject) {
+          this._once("end", resolve5);
+          this._once("error", reject);
+        }.bind(this)
+      );
+      return this._promise;
+    };
+    NativeQuery.prototype.submit = function(client) {
+      this.state = "running";
+      const self2 = this;
+      this.native = client.native;
+      client.native.arrayMode = this._arrayMode;
+      let after = function(err2, rows, results) {
+        client.native.arrayMode = false;
+        setImmediate(function() {
+          self2.emit("_done");
+        });
+        if (err2) {
+          return self2.handleError(err2);
+        }
+        if (self2._emitRowEvents) {
+          if (results.length > 1) {
+            rows.forEach((rowOfRows, i5) => {
+              rowOfRows.forEach((row) => {
+                self2.emit("row", row, results[i5]);
+              });
+            });
+          } else {
+            rows.forEach(function(row) {
+              self2.emit("row", row, results);
+            });
+          }
+        }
+        self2.state = "end";
+        self2.emit("end", results);
+        if (self2.callback) {
+          self2.callback(null, results);
+        }
+      };
+      if (process.domain) {
+        after = process.domain.bind(after);
+      }
+      if (this.name) {
+        if (this.name.length > 63) {
+          console.error("Warning! Postgres only supports 63 characters for query names.");
+          console.error("You supplied %s (%s)", this.name, this.name.length);
+          console.error("This can cause conflicts and silent errors executing queries");
+        }
+        const values = (this.values || []).map(utils.prepareValue);
+        if (client.namedQueries[this.name] !== void 0) {
+          if (this.text && client.namedQueries[this.name] !== this.text) {
+            const err2 = new Error(`Prepared statements must be unique - '${this.name}' was used for a different statement`);
+            return after(err2);
+          }
+          return client.native.execute(this.name, values, after);
+        }
+        return client.native.prepare(this.name, this.text, values.length, function(err2) {
+          if (err2) return after(err2);
+          client.namedQueries[self2.name] = self2.text;
+          return self2.native.execute(self2.name, values, after);
+        });
+      } else if (this.values) {
+        if (!Array.isArray(this.values)) {
+          const err2 = new Error("Query values must be an array");
+          return after(err2);
+        }
+        const vals = this.values.map(utils.prepareValue);
+        client.native.query(this.text, vals, after);
+      } else if (this.queryMode === "extended") {
+        client.native.query(this.text, [], after);
+      } else {
+        client.native.query(this.text, after);
+      }
+    };
+  }
+});
+
+// node_modules/pg/lib/native/client.js
+var require_client2 = __commonJS({
+  "node_modules/pg/lib/native/client.js"(exports, module) {
+    var nodeUtils = __require("util");
+    var Native;
+    try {
+      Native = __require("pg-native");
+    } catch (e5) {
+      throw e5;
+    }
+    var TypeOverrides2 = require_type_overrides();
+    var EventEmitter2 = __require("events").EventEmitter;
+    var util = __require("util");
+    var ConnectionParameters = require_connection_parameters();
+    var NativeQuery = require_query3();
+    var queryQueueLengthDeprecationNotice = nodeUtils.deprecate(
+      () => {
+      },
+      "Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead."
+    );
+    var Client2 = module.exports = function(config) {
+      EventEmitter2.call(this);
+      config = config || {};
+      this._Promise = config.Promise || global.Promise;
+      this._types = new TypeOverrides2(config.types);
+      this.native = new Native({
+        types: this._types
+      });
+      this._queryQueue = [];
+      this._ending = false;
+      this._connecting = false;
+      this._connected = false;
+      this._queryable = true;
+      this.pipeline = Boolean(config.pipeline);
+      this._pipelineInFlight = false;
+      const cp = this.connectionParameters = new ConnectionParameters(config);
+      if (config.nativeConnectionString) cp.nativeConnectionString = config.nativeConnectionString;
+      this.user = cp.user;
+      Object.defineProperty(this, "password", {
+        configurable: true,
+        enumerable: false,
+        writable: true,
+        value: cp.password
+      });
+      this.database = cp.database;
+      this.host = cp.host;
+      this.port = cp.port;
+      this.namedQueries = {};
+    };
+    Client2.Query = NativeQuery;
+    util.inherits(Client2, EventEmitter2);
+    Client2.prototype._errorAllQueries = function(err2) {
+      const enqueueError = (query2) => {
+        process.nextTick(() => {
+          query2.native = this.native;
+          query2.handleError(err2);
+        });
+      };
+      if (this._hasActiveQuery()) {
+        enqueueError(this._activeQuery);
+        this._activeQuery = null;
+      }
+      this._queryQueue.forEach(enqueueError);
+      this._queryQueue.length = 0;
+    };
+    Client2.prototype._connect = function(cb) {
+      const self2 = this;
+      if (this._connecting) {
+        process.nextTick(() => cb(new Error("Client has already been connected. You cannot reuse a client.")));
+        return;
+      }
+      this._connecting = true;
+      this.connectionParameters.getLibpqConnectionString(function(err2, conString) {
+        if (self2.connectionParameters.nativeConnectionString) conString = self2.connectionParameters.nativeConnectionString;
+        if (err2) return cb(err2);
+        self2.native.connect(conString, function(err3) {
+          if (err3) {
+            self2.native.end();
+            return cb(err3);
+          }
+          self2._connected = true;
+          self2.native.on("error", function(err4) {
+            self2._queryable = false;
+            self2._errorAllQueries(err4);
+            self2.emit("error", err4);
+          });
+          self2.native.on("notification", function(msg) {
+            self2.emit("notification", {
+              channel: msg.relname,
+              payload: msg.extra
+            });
+          });
+          self2.emit("connect");
+          self2._pulseQueryQueue(true);
+          cb(null, this);
+        });
+      });
+    };
+    Client2.prototype.connect = function(callback2) {
+      if (callback2) {
+        this._connect(callback2);
+        return;
+      }
+      return new this._Promise((resolve5, reject) => {
+        this._connect((error3) => {
+          if (error3) {
+            reject(error3);
+          } else {
+            resolve5(this);
+          }
+        });
+      });
+    };
+    Client2.prototype.query = function(config, values, callback2) {
+      let query2;
+      let result;
+      let readTimeout;
+      let readTimeoutTimer;
+      let queryCallback;
+      if (config === null || config === void 0) {
+        throw new TypeError("Client was passed a null or undefined query");
+      } else if (typeof config.submit === "function") {
+        readTimeout = config.query_timeout || this.connectionParameters.query_timeout;
+        result = query2 = config;
+        if (typeof values === "function") {
+          config.callback = values;
+        }
+      } else {
+        readTimeout = config.query_timeout || this.connectionParameters.query_timeout;
+        query2 = new NativeQuery(config, values, callback2);
+        if (!query2.callback) {
+          let resolveOut, rejectOut;
+          result = new this._Promise((resolve5, reject) => {
+            resolveOut = resolve5;
+            rejectOut = reject;
+          }).catch((err2) => {
+            Error.captureStackTrace(err2);
+            throw err2;
+          });
+          query2.callback = (err2, res) => err2 ? rejectOut(err2) : resolveOut(res);
+        }
+      }
+      if (readTimeout) {
+        queryCallback = query2.callback || (() => {
+        });
+        readTimeoutTimer = setTimeout(() => {
+          const error3 = new Error("Query read timeout");
+          process.nextTick(() => {
+            query2.handleError(error3, this.connection);
+          });
+          queryCallback(error3);
+          query2.callback = () => {
+          };
+          const index2 = this._queryQueue.indexOf(query2);
+          if (index2 > -1) {
+            this._queryQueue.splice(index2, 1);
+          }
+          this._pulseQueryQueue();
+        }, readTimeout);
+        query2.callback = (err2, res) => {
+          clearTimeout(readTimeoutTimer);
+          queryCallback(err2, res);
+        };
+      }
+      if (!this._queryable) {
+        query2.native = this.native;
+        process.nextTick(() => {
+          query2.handleError(new Error("Client has encountered a connection error and is not queryable"));
+        });
+        return result;
+      }
+      if (this._ending) {
+        query2.native = this.native;
+        process.nextTick(() => {
+          query2.handleError(new Error("Client was closed and is not queryable"));
+        });
+        return result;
+      }
+      if (this._queryQueue.length > 0 && !this.pipeline) {
+        queryQueueLengthDeprecationNotice();
+      }
+      this._queryQueue.push(query2);
+      this._pulseQueryQueue();
+      return result;
+    };
+    Client2.prototype.end = function(cb) {
+      const self2 = this;
+      this._ending = true;
+      if (this._connecting && !this._connected) {
+        this.once("connect", () => {
+          this.end(() => {
+          });
+        });
+      }
+      let result;
+      if (!cb) {
+        result = new this._Promise(function(resolve5, reject) {
+          cb = (err2) => err2 ? reject(err2) : resolve5();
+        });
+      }
+      const doEnd = function() {
+        self2.native.end(function() {
+          self2._connected = false;
+          self2._errorAllQueries(new Error("Connection terminated"));
+          process.nextTick(() => {
+            self2.emit("end");
+            if (cb) cb();
+          });
+        });
+      };
+      if (this.pipeline && (this._pipelineInFlight || this._queryQueue.length > 0)) {
+        this.once("drain", doEnd);
+      } else {
+        doEnd();
+      }
+      return result;
+    };
+    Client2.prototype._hasActiveQuery = function() {
+      return this._activeQuery && this._activeQuery.state !== "error" && this._activeQuery.state !== "end";
+    };
+    Client2.prototype._pulseQueryQueue = function(initialConnection) {
+      if (!this._connected) {
+        return;
+      }
+      if (this.pipeline && !initialConnection) {
+        return this._pulsePipelinedQueryQueue();
+      }
+      if (this._hasActiveQuery()) {
+        return;
+      }
+      const query2 = this._queryQueue.shift();
+      if (!query2) {
+        if (!initialConnection) {
+          this.emit("drain");
+        }
+        return;
+      }
+      this._activeQuery = query2;
+      query2.submit(this);
+      const self2 = this;
+      query2.once("_done", function() {
+        self2._pulseQueryQueue();
+      });
+    };
+    Client2.prototype._pulsePipelinedQueryQueue = function() {
+      if (!this._connected || this._pipelineInFlight) {
+        return;
+      }
+      if (this._queryQueue.length === 0) {
+        if (this.hasExecuted) {
+          this.emit("drain");
+        }
+        return;
+      }
+      this._pipelineInFlight = true;
+      const self2 = this;
+      const queries2 = [];
+      const nativeQueries = [];
+      const utils = require_utils6();
+      while (this._queryQueue.length > 0) {
+        const query2 = this._queryQueue.shift();
+        this.hasExecuted = true;
+        nativeQueries.push(query2);
+        const values = query2.values ? query2.values.map(utils.prepareValue) : null;
+        const pipelineEntry = { text: query2.text, name: query2.name, arrayMode: query2._arrayMode };
+        if (values) {
+          pipelineEntry.values = values;
+        }
+        if (query2.name && this.namedQueries[query2.name]) {
+          pipelineEntry._alreadyPrepared = true;
+        }
+        queries2.push(pipelineEntry);
+      }
+      this.native.pipeline(queries2, function(err2, results) {
+        self2._pipelineInFlight = false;
+        if (err2) {
+          self2._connected = false;
+          self2._queryable = false;
+          for (let i5 = 0; i5 < nativeQueries.length; i5++) {
+            const q3 = nativeQueries[i5];
+            q3.native = self2.native;
+            q3.handleError(err2);
+          }
+          self2._errorAllQueries(err2);
+          self2.emit("error", err2);
+          self2.emit("end");
+          return;
+        }
+        for (let i5 = 0; i5 < nativeQueries.length; i5++) {
+          const q3 = nativeQueries[i5];
+          const r9 = results[i5];
+          q3.native = self2.native;
+          if (r9.err) {
+            q3.handleError(r9.err);
+          } else {
+            if (q3.name) {
+              self2.namedQueries[q3.name] = q3.text;
+            }
+            q3.state = "end";
+            q3.emit("end", r9.result);
+            if (q3.callback) {
+              q3.callback(null, r9.result);
+            }
+          }
+          setImmediate(function() {
+            q3.emit("_done");
+          });
+        }
+        self2._pulsePipelinedQueryQueue();
+      });
+    };
+    Client2.prototype.cancel = function(query2) {
+      if (this._activeQuery === query2) {
+        this.native.cancel(function() {
+        });
+      } else if (this._queryQueue.indexOf(query2) !== -1) {
+        this._queryQueue.splice(this._queryQueue.indexOf(query2), 1);
+      }
+    };
+    Client2.prototype.ref = function() {
+    };
+    Client2.prototype.unref = function() {
+    };
+    Client2.prototype.setTypeParser = function(oid, format2, parseFn) {
+      return this._types.setTypeParser(oid, format2, parseFn);
+    };
+    Client2.prototype.getTypeParser = function(oid, format2) {
+      return this._types.getTypeParser(oid, format2);
+    };
+    Client2.prototype.isConnected = function() {
+      return this._connected;
+    };
+    Client2.prototype.getTransactionStatus = function() {
+      return this.native.getTransactionStatus();
+    };
+  }
+});
+
+// node_modules/pg/lib/native/index.js
+var require_native = __commonJS({
+  "node_modules/pg/lib/native/index.js"(exports, module) {
+    "use strict";
+    module.exports = require_client2();
+  }
+});
+
+// node_modules/pg/lib/index.js
+var require_lib5 = __commonJS({
+  "node_modules/pg/lib/index.js"(exports, module) {
+    "use strict";
+    var Client2 = require_client();
+    var defaults2 = require_defaults();
+    var Connection2 = require_connection();
+    var Result3 = require_result2();
+    var utils = require_utils6();
+    var Pool2 = require_pg_pool();
+    var TypeOverrides2 = require_type_overrides();
+    var { DatabaseError: DatabaseError2 } = require_dist4();
+    var { escapeIdentifier: escapeIdentifier2, escapeLiteral: escapeLiteral2 } = require_utils6();
+    var poolFactory = (Client3) => {
+      return class BoundPool extends Pool2 {
+        constructor(options) {
+          super(options, Client3);
+        }
+      };
+    };
+    var PG = function(clientConstructor2) {
+      this.defaults = defaults2;
+      this.Client = clientConstructor2;
+      this.Query = this.Client.Query;
+      this.Pool = poolFactory(this.Client);
+      this._pools = [];
+      this.Connection = Connection2;
+      this.types = require_pg_types();
+      this.DatabaseError = DatabaseError2;
+      this.TypeOverrides = TypeOverrides2;
+      this.escapeIdentifier = escapeIdentifier2;
+      this.escapeLiteral = escapeLiteral2;
+      this.Result = Result3;
+      this.utils = utils;
+    };
+    var clientConstructor = Client2;
+    var forceNative = false;
+    try {
+      forceNative = !!process.env.NODE_PG_FORCE_NATIVE;
+    } catch {
+    }
+    if (forceNative) {
+      clientConstructor = require_native();
+    }
+    module.exports = new PG(clientConstructor);
+    Object.defineProperty(module.exports, "native", {
+      configurable: true,
+      enumerable: false,
+      get() {
+        let native = null;
+        try {
+          native = new PG(require_native());
+        } catch (err2) {
+          if (err2.code !== "MODULE_NOT_FOUND") {
+            throw err2;
+          }
+        }
+        Object.defineProperty(module.exports, "native", {
+          value: native
+        });
+        return native;
+      }
+    });
+  }
+});
+
 // node_modules/dotenv/config.js
 (function() {
   require_main().config(
@@ -135324,7 +140635,7 @@ var require_websocket_server2 = __commonJS({
 })();
 
 // server.ts
-var import_express = __toESM(require_express2(), 1);
+var import_express2 = __toESM(require_express2(), 1);
 
 // node_modules/vite/dist/node/index.js
 init_node2();
@@ -135333,8 +140644,100 @@ init_node2();
 import path5 from "path";
 import { fileURLToPath as fileURLToPath3 } from "url";
 
-// server/engine.ts
+// server/app.ts
+var import_express = __toESM(require_express2(), 1);
+
+// server/auth.ts
 import crypto3 from "crypto";
+var IN_MEMORY_SESSION_SECRET = crypto3.randomBytes(32);
+function getSessionSecret() {
+  const envSecret = process.env.SESSION_SECRET;
+  if (envSecret && envSecret.length > 0) {
+    return crypto3.createHash("sha256").update(envSecret).digest();
+  }
+  return IN_MEMORY_SESSION_SECRET;
+}
+function hashPassword(password) {
+  const salt = crypto3.randomBytes(16).toString("hex");
+  const derived = crypto3.scryptSync(password, salt, 64).toString("hex");
+  return `${salt}:${derived}`;
+}
+function verifyPassword(password, storedHash) {
+  const parts = storedHash.split(":");
+  if (parts.length !== 2) return false;
+  const [salt, originalHex] = parts;
+  if (!salt || !originalHex) return false;
+  const originalBuf = Buffer.from(originalHex, "hex");
+  const candidateBuf = crypto3.scryptSync(password, salt, 64);
+  if (originalBuf.length !== candidateBuf.length) return false;
+  return crypto3.timingSafeEqual(originalBuf, candidateBuf);
+}
+function verifyEnvPasscode(candidate, expected) {
+  const a5 = crypto3.createHash("sha256").update(candidate).digest();
+  const b5 = crypto3.createHash("sha256").update(expected).digest();
+  return crypto3.timingSafeEqual(a5, b5);
+}
+function signSessionToken(params) {
+  const payload = {
+    sub: params.sub,
+    role: params.role,
+    exp: Date.now() + (params.ttlMs ?? 12 * 60 * 60 * 1e3)
+  };
+  const encodedPayload = Buffer.from(JSON.stringify(payload)).toString("base64url");
+  const sig = crypto3.createHmac("sha256", getSessionSecret()).update(encodedPayload).digest("base64url");
+  return `${encodedPayload}.${sig}`;
+}
+function verifySessionToken(token) {
+  const parts = token.split(".");
+  if (parts.length !== 2) return null;
+  const [encodedPayload, sig] = parts;
+  if (!encodedPayload || !sig) return null;
+  const expectedSig = crypto3.createHmac("sha256", getSessionSecret()).update(encodedPayload).digest("base64url");
+  const sigBuf = Buffer.from(sig);
+  const expectedBuf = Buffer.from(expectedSig);
+  if (sigBuf.length !== expectedBuf.length || !crypto3.timingSafeEqual(sigBuf, expectedBuf)) {
+    return null;
+  }
+  try {
+    const parsed = JSON.parse(Buffer.from(encodedPayload, "base64url").toString("utf-8"));
+    if (!parsed.sub || !parsed.role || typeof parsed.exp !== "number") return null;
+    if (Date.now() > parsed.exp) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+function extractBearerUser(req) {
+  const header = req.headers.authorization;
+  if (!header || !header.startsWith("Bearer ")) return null;
+  const token = header.slice("Bearer ".length).trim();
+  if (!token) return null;
+  return verifySessionToken(token);
+}
+function requireRole(allowedRoles) {
+  return (req, res, next) => {
+    const user = extractBearerUser(req);
+    if (!user) {
+      res.status(401).json({
+        error: "Authentication required. Please sign in to obtain a session token.",
+        code: "AUTH_REQUIRED"
+      });
+      return;
+    }
+    if (!allowedRoles.includes(user.role)) {
+      res.status(403).json({
+        error: `Forbidden: role "${user.role}" lacks permission for this action (requires: ${allowedRoles.join(", ")}).`,
+        code: "INSUFFICIENT_ROLE"
+      });
+      return;
+    }
+    req.user = user;
+    next();
+  };
+}
+
+// server/engine.ts
+import crypto4 from "crypto";
 
 // node_modules/@google/genai/dist/node/index.mjs
 var import_p_retry = __toESM(require_p_retry(), 1);
@@ -135723,9 +141126,9 @@ function websocketURL(parentClient, apiVersion, authToken) {
   }
   return url.toString();
 }
-async function buildInteractionHeaders(parentClient, url, extraHeaders, defaults) {
+async function buildInteractionHeaders(parentClient, url, extraHeaders, defaults2) {
   var _a2, _b, _c;
-  const headers = Object.assign(Object.assign({}, defaults), (_a2 = parentClient.getDefaultHeaders) === null || _a2 === void 0 ? void 0 : _a2.call(parentClient));
+  const headers = Object.assign(Object.assign({}, defaults2), (_a2 = parentClient.getDefaultHeaders) === null || _a2 === void 0 ? void 0 : _a2.call(parentClient));
   const apiKey = (_b = parentClient.getApiKey) === null || _b === void 0 ? void 0 : _b.call(parentClient);
   if (apiKey) {
     setHeader(headers, "x-goog-api-key", apiKey);
@@ -162973,7 +168376,7 @@ function getApiKeyFromEnv() {
 
 // server/engine.ts
 function createAuditSignature(payload) {
-  return `sha256:${crypto3.createHash("sha256").update(payload).digest("hex").slice(0, 24)}`;
+  return `sha256:${crypto4.createHash("sha256").update(payload).digest("hex").slice(0, 24)}`;
 }
 function evaluateToolPermission(agentRole, toolName, toolPermissions) {
   if (!toolName) {
@@ -163089,6 +168492,20 @@ ${params.actualOutput}`,
 // server/store.ts
 import fs4 from "fs";
 import path4 from "path";
+
+// node_modules/pg/esm/index.mjs
+var import_lib4 = __toESM(require_lib5(), 1);
+var Client = import_lib4.default.Client;
+var Pool = import_lib4.default.Pool;
+var Connection = import_lib4.default.Connection;
+var types3 = import_lib4.default.types;
+var Query = import_lib4.default.Query;
+var DatabaseError = import_lib4.default.DatabaseError;
+var escapeIdentifier = import_lib4.default.escapeIdentifier;
+var escapeLiteral = import_lib4.default.escapeLiteral;
+var Result2 = import_lib4.default.Result;
+var TypeOverrides = import_lib4.default.TypeOverrides;
+var defaults = import_lib4.default.defaults;
 
 // src/data/mockData.ts
 var initialAgents = [
@@ -163521,8 +168938,12 @@ var initialTraces = [
 ];
 
 // server/store.ts
-var DATA_DIR = path4.resolve(process.cwd(), ".nova-data");
-var STATE_FILE = path4.join(DATA_DIR, "state.json");
+function getStateFilePath() {
+  if (process.env.NOVA_STATE_FILE) {
+    return path4.resolve(process.env.NOVA_STATE_FILE);
+  }
+  return path4.resolve(process.cwd(), ".nova-data", "state.json");
+}
 function cloneDefaults() {
   return {
     agents: structuredClone(initialAgents),
@@ -163538,24 +168959,72 @@ function cloneDefaults() {
   };
 }
 var cachedState = null;
+var pgPool = null;
+var storageMode = "local_json";
+function getStorageMode() {
+  return storageMode;
+}
+async function initStore() {
+  const databaseUrl = process.env.DATABASE_URL?.trim();
+  if (!databaseUrl) {
+    storageMode = "local_json";
+    loadState();
+    return;
+  }
+  try {
+    pgPool = new Pool({ connectionString: databaseUrl });
+    await pgPool.query(
+      `CREATE TABLE IF NOT EXISTS nova_platform_state (
+        id TEXT PRIMARY KEY,
+        state JSONB NOT NULL,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )`
+    );
+    const result = await pgPool.query(
+      "SELECT state FROM nova_platform_state WHERE id = $1",
+      ["default"]
+    );
+    if (result.rows.length > 0 && result.rows[0]?.state) {
+      const defaults2 = cloneDefaults();
+      cachedState = { ...defaults2, ...result.rows[0].state };
+    } else {
+      cachedState = cloneDefaults();
+      await pgPool.query(
+        `INSERT INTO nova_platform_state (id, state)
+         VALUES ($1, $2::jsonb)
+         ON CONFLICT (id) DO UPDATE SET state = EXCLUDED.state, updated_at = NOW()`,
+        ["default", JSON.stringify(cachedState)]
+      );
+    }
+    storageMode = "postgresql";
+    console.log("NOVA AgentOps persistence initialized on PostgreSQL.");
+  } catch (err2) {
+    console.warn("PostgreSQL unavailable, falling back to local JSON store:", err2);
+    pgPool = null;
+    storageMode = "local_json";
+    loadState();
+  }
+}
 function loadState() {
   if (cachedState) return cachedState;
+  const stateFile = getStateFilePath();
   try {
-    if (fs4.existsSync(STATE_FILE)) {
-      const raw = fs4.readFileSync(STATE_FILE, "utf-8");
+    if (fs4.existsSync(stateFile)) {
+      const raw = fs4.readFileSync(stateFile, "utf-8");
       const parsed = JSON.parse(raw);
-      const defaults = cloneDefaults();
+      const defaults2 = cloneDefaults();
       cachedState = {
-        agents: parsed.agents ?? defaults.agents,
-        workflows: parsed.workflows ?? defaults.workflows,
-        toolPermissions: parsed.toolPermissions ?? defaults.toolPermissions,
-        evaluationTests: parsed.evaluationTests ?? defaults.evaluationTests,
-        auditLogs: parsed.auditLogs ?? defaults.auditLogs,
-        pendingApprovals: parsed.pendingApprovals ?? defaults.pendingApprovals,
-        traces: parsed.traces ?? defaults.traces,
-        requestLatencies: parsed.requestLatencies ?? defaults.requestLatencies,
-        errorCount: parsed.errorCount ?? defaults.errorCount,
-        totalRequests: parsed.totalRequests ?? defaults.totalRequests
+        agents: parsed.agents ?? defaults2.agents,
+        workflows: parsed.workflows ?? defaults2.workflows,
+        toolPermissions: parsed.toolPermissions ?? defaults2.toolPermissions,
+        evaluationTests: parsed.evaluationTests ?? defaults2.evaluationTests,
+        auditLogs: parsed.auditLogs ?? defaults2.auditLogs,
+        pendingApprovals: parsed.pendingApprovals ?? defaults2.pendingApprovals,
+        traces: parsed.traces ?? defaults2.traces,
+        requestLatencies: parsed.requestLatencies ?? defaults2.requestLatencies,
+        errorCount: parsed.errorCount ?? defaults2.errorCount,
+        totalRequests: parsed.totalRequests ?? defaults2.totalRequests,
+        adminCredentialHash: parsed.adminCredentialHash
       };
       return cachedState;
     }
@@ -163568,14 +169037,29 @@ function loadState() {
 }
 function saveState(state) {
   cachedState = state;
+  if (pgPool && storageMode === "postgresql") {
+    void pgPool.query(
+      `INSERT INTO nova_platform_state (id, state, updated_at)
+         VALUES ($1, $2::jsonb, NOW())
+         ON CONFLICT (id) DO UPDATE SET state = EXCLUDED.state, updated_at = NOW()`,
+      ["default", JSON.stringify(state)]
+    ).catch((err2) => console.error("Failed to persist state to PostgreSQL:", err2));
+    return;
+  }
+  const stateFile = getStateFilePath();
   try {
-    if (!fs4.existsSync(DATA_DIR)) {
-      fs4.mkdirSync(DATA_DIR, { recursive: true });
+    const dir = path4.dirname(stateFile);
+    if (!fs4.existsSync(dir)) {
+      fs4.mkdirSync(dir, { recursive: true });
     }
-    fs4.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2), "utf-8");
+    fs4.writeFileSync(stateFile, JSON.stringify(state, null, 2), "utf-8");
   } catch (err2) {
     console.warn("Failed to persist state to disk:", err2);
   }
+}
+function toPublicState(state) {
+  const { adminCredentialHash: _omit, ...publicRest } = state;
+  return publicRest;
 }
 function appendAuditLog(state, params) {
   const timestamp = (/* @__PURE__ */ new Date()).toISOString().replace("T", " ").substring(0, 19);
@@ -163621,8 +169105,7 @@ function getTelemetryMetrics(state) {
   };
 }
 
-// server.ts
-var __dirname3 = path5.dirname(fileURLToPath3(import.meta.url));
+// server/app.ts
 async function executeWorkflowStepsFrom(state, workflow, startIndex, preApprovedStepId) {
   const traceId = `trace_${Date.now().toString(36)}`;
   const spans = [];
@@ -163632,7 +169115,6 @@ async function executeWorkflowStepsFrom(state, workflow, startIndex, preApproved
   for (let i5 = startIndex; i5 < workflow.steps.length; i5++) {
     const step = workflow.steps[i5];
     const agent = state.agents.find((a5) => a5.id === step.agentId) ?? state.agents[0];
-    const stepLogs = [];
     const permStart = Date.now();
     const perm = evaluateToolPermission(agent.role, step.toolCalled, state.toolPermissions);
     spans.push({
@@ -163644,7 +169126,7 @@ async function executeWorkflowStepsFrom(state, workflow, startIndex, preApproved
       step.status = "failed";
       step.errorDetails = perm.reason;
       step.output = `Blocked by Zero-Trust Permission Engine: ${perm.reason}`;
-      step.logs = [...stepLogs, `[DENIED] ${perm.reason}`, `Signature: ${perm.signature}`];
+      step.logs = [`[DENIED] ${perm.reason}`, `Signature: ${perm.signature}`];
       workflow.status = "failed";
       workflow.lastRun = "Just now";
       workflow.duration = `${((Date.now() - startTime) / 1e3).toFixed(2)}s (Halted)`;
@@ -163806,24 +169288,132 @@ Provide a concise, actionable engineering output (max 150 words).`;
   );
   return { workflow };
 }
-async function startServer2() {
+function createApp() {
   const app = (0, import_express.default)();
   app.use(import_express.default.json({ limit: "1mb" }));
+  app.get("/api/v1/auth/status", (req, res) => {
+    const state = loadState();
+    const envPasscodeConfigured = Boolean(process.env.NOVA_ADMIN_PASSCODE?.trim());
+    const needsBootstrap = !envPasscodeConfigured && !state.adminCredentialHash;
+    const user = extractBearerUser(req);
+    res.json({
+      needsBootstrap,
+      envPasscodeConfigured,
+      authenticated: Boolean(user),
+      user: user ? { sub: user.sub, role: user.role } : null
+    });
+  });
+  app.post("/api/v1/auth/bootstrap", (req, res) => {
+    const state = loadState();
+    const envPasscodeConfigured = Boolean(process.env.NOVA_ADMIN_PASSCODE?.trim());
+    if (envPasscodeConfigured || state.adminCredentialHash) {
+      res.status(409).json({
+        error: "Admin credentials are already configured. Please sign in instead."
+      });
+      return;
+    }
+    const { password } = req.body;
+    if (!password || typeof password !== "string" || password.trim().length < 6) {
+      res.status(400).json({ error: "Password must be at least 6 characters." });
+      return;
+    }
+    state.adminCredentialHash = hashPassword(password.trim());
+    const token = signSessionToken({ sub: "admin@nova.ai", role: "admin" });
+    appendAuditLog(state, {
+      agentName: "Auth-Service",
+      action: "ADMIN_BOOTSTRAP_CLAIMED",
+      details: "First-run admin password claimed and stored using scrypt.",
+      severity: "info",
+      user: "admin@nova.ai"
+    });
+    saveState(state);
+    res.json({
+      token,
+      user: { sub: "admin@nova.ai", role: "admin" }
+    });
+  });
+  app.post("/api/v1/auth/login", (req, res) => {
+    const state = loadState();
+    const { password } = req.body;
+    if (!password || typeof password !== "string") {
+      res.status(400).json({ error: "Password is required." });
+      return;
+    }
+    const envPasscode = process.env.NOVA_ADMIN_PASSCODE?.trim();
+    let valid = false;
+    if (envPasscode) {
+      valid = verifyEnvPasscode(password, envPasscode);
+    } else if (state.adminCredentialHash) {
+      valid = verifyPassword(password, state.adminCredentialHash);
+    } else {
+      res.status(400).json({
+        error: "No admin password configured yet. Please complete first-run setup."
+      });
+      return;
+    }
+    if (!valid) {
+      appendAuditLog(state, {
+        agentName: "Auth-Service",
+        action: "AUTH_LOGIN_FAILED",
+        details: "Rejected invalid admin sign-in attempt.",
+        severity: "warn",
+        user: "anonymous"
+      });
+      saveState(state);
+      res.status(401).json({ error: "Invalid admin password." });
+      return;
+    }
+    const token = signSessionToken({ sub: "admin@nova.ai", role: "admin" });
+    appendAuditLog(state, {
+      agentName: "Auth-Service",
+      action: "AUTH_LOGIN_SUCCESS",
+      details: "Admin authenticated via Bearer session token.",
+      severity: "info",
+      user: "admin@nova.ai"
+    });
+    saveState(state);
+    res.json({
+      token,
+      user: { sub: "admin@nova.ai", role: "admin" }
+    });
+  });
+  app.post("/api/v1/auth/issue-role-token", requireRole(["admin"]), (req, res) => {
+    const { role } = req.body;
+    if (role !== "reviewer" && role !== "viewer") {
+      res.status(400).json({ error: 'Role must be "reviewer" or "viewer".' });
+      return;
+    }
+    const sub = role === "reviewer" ? "reviewer@nova.ai" : "viewer@nova.ai";
+    const token = signSessionToken({ sub, role });
+    const state = loadState();
+    appendAuditLog(state, {
+      agentName: "Auth-Service",
+      action: "SCOPED_ROLE_TOKEN_ISSUED",
+      details: `Issued ${role} Bearer token (${sub}) by ${req.user?.sub}.`,
+      severity: "info",
+      user: req.user?.sub
+    });
+    saveState(state);
+    res.json({ token, user: { sub, role } });
+  });
   app.get("/api/v1/state", (_req, res) => {
     const state = loadState();
     res.json({
-      ...state,
+      ...toPublicState(state),
       metrics: getTelemetryMetrics(state),
-      geminiConnected: Boolean(process.env.GEMINI_API_KEY)
+      geminiConnected: Boolean(process.env.GEMINI_API_KEY),
+      storageMode: getStorageMode()
     });
   });
   app.get("/api/v1/health", (_req, res) => {
     const state = loadState();
+    const mode = getStorageMode();
     res.json({
       status: "healthy",
       version: "1.0.0",
-      database: "Persistent JSON State Store (.nova-data/state.json) + PostgreSQL DDL Schema Ready",
-      auth: "Zero-Trust RBAC & Human Review Gate Active",
+      storageMode: mode,
+      database: mode === "postgresql" ? "PostgreSQL 16 connected (pg pool active)" : "Local JSON Store (.nova-data/state.json) \u2014 Set DATABASE_URL for PostgreSQL",
+      auth: "HMAC-SHA256 Bearer + Scrypt + RBAC (admin / reviewer / viewer)",
       geminiConnected: Boolean(process.env.GEMINI_API_KEY),
       activeAgents: state.agents.length,
       totalAuditEvents: state.auditLogs.length,
@@ -163836,15 +169426,15 @@ async function startServer2() {
       tables: [
         {
           name: "agents",
-          columns: ["id UUID PK", "name VARCHAR", "role VARCHAR", "system_prompt TEXT", "model VARCHAR", "temperature FLOAT"]
+          columns: ["id UUID PK", "name VARCHAR", "role VARCHAR", "system_prompt TEXT", "model VARCHAR", "max_tokens INTEGER"]
         },
         {
           name: "workflows",
-          columns: ["id UUID PK", "name VARCHAR", "status VARCHAR", "trigger_type VARCHAR", "created_at TIMESTAMP"]
+          columns: ["id UUID PK", "name VARCHAR", "status VARCHAR", "trigger_type VARCHAR", "created_at TIMESTAMPTZ"]
         },
         {
           name: "audit_logs",
-          columns: ["id UUID PK", "timestamp TIMESTAMP", "severity VARCHAR", "agent_name VARCHAR", "action VARCHAR", "details TEXT", "signature VARCHAR"]
+          columns: ["id UUID PK", "timestamp TIMESTAMPTZ", "severity VARCHAR", "agent_name VARCHAR", "action VARCHAR", "details TEXT", "signature VARCHAR"]
         },
         {
           name: "tool_permissions",
@@ -163853,9 +169443,9 @@ async function startServer2() {
       ]
     });
   });
-  app.put("/api/v1/agents/:id", (req, res) => {
+  app.put("/api/v1/agents/:id", requireRole(["admin"]), (req, res) => {
     const state = loadState();
-    const { id: id2 } = req.params;
+    const id2 = String(req.params.id);
     const index2 = state.agents.findIndex((a5) => a5.id === id2);
     if (index2 === -1) {
       res.status(404).json({ error: "Agent not found" });
@@ -163868,12 +169458,12 @@ async function startServer2() {
       action: "AGENT_UPDATED",
       details: `Updated system prompt, model (${updated.model}), or tool scopes.`,
       severity: "info",
-      user: "admin@nova.ai"
+      user: req.user?.sub
     });
     saveState(state);
     res.json({ agent: updated, auditLogs: state.auditLogs });
   });
-  app.post("/api/v1/agents/test", async (req, res) => {
+  app.post("/api/v1/agents/test", requireRole(["admin", "reviewer"]), async (req, res) => {
     const { agentId, prompt: prompt2 } = req.body;
     if (!prompt2 || typeof prompt2 !== "string" || !prompt2.trim()) {
       res.status(400).json({ error: "Prompt is required." });
@@ -163892,7 +169482,8 @@ async function startServer2() {
         agentName: agent.name,
         action: "AGENT_SANDBOX_TEST",
         details: `Executed sandbox prompt with ${result.modelUsed} (${result.tokensUsed} tokens, ${result.durationMs}ms).`,
-        severity: "info"
+        severity: "info",
+        user: req.user?.sub
       });
       recordTrace(
         state,
@@ -163924,13 +169515,14 @@ async function startServer2() {
         agentName: agent.name,
         action: "AGENT_SANDBOX_ERROR",
         details: message,
-        severity: "error"
+        severity: "error",
+        user: req.user?.sub
       });
       saveState(state);
       res.status(502).json({ error: message });
     }
   });
-  app.post("/api/v1/workflows/:id/execute", async (req, res) => {
+  app.post("/api/v1/workflows/:id/execute", requireRole(["admin"]), async (req, res) => {
     const state = loadState();
     const workflow = state.workflows.find((w4) => w4.id === req.params.id);
     if (!workflow) {
@@ -163948,7 +169540,8 @@ async function startServer2() {
       agentName: "Workflow-Orchestrator",
       action: "WORKFLOW_STARTED",
       details: `Started pipeline "${workflow.name}".`,
-      severity: "info"
+      severity: "info",
+      user: req.user?.sub
     });
     const { workflow: executed, error: error3 } = await executeWorkflowStepsFrom(state, workflow, 0);
     saveState(state);
@@ -163978,7 +169571,7 @@ async function startServer2() {
       auditSignature: check2.signature
     });
   });
-  app.patch("/api/v1/tools/:id", (req, res) => {
+  app.patch("/api/v1/tools/:id", requireRole(["admin"]), (req, res) => {
     const state = loadState();
     const tool = state.toolPermissions.find((t5) => t5.id === req.params.id);
     if (!tool) {
@@ -163996,12 +169589,12 @@ async function startServer2() {
       action: "TOOL_POLICY_UPDATED",
       details: `Updated policy for "${tool.toolName}" (humanApproval=${tool.requireHumanApproval}, roles=${tool.allowedRoles.join(", ") || "none"}).`,
       severity: "info",
-      user: "admin@nova.ai"
+      user: req.user?.sub
     });
     saveState(state);
     res.json({ tool, auditLogs: state.auditLogs });
   });
-  app.post("/api/v1/approvals/:id/action", async (req, res) => {
+  app.post("/api/v1/approvals/:id/action", requireRole(["admin", "reviewer"]), async (req, res) => {
     const state = loadState();
     const approval = state.pendingApprovals.find((p4) => p4.id === req.params.id);
     if (!approval) {
@@ -164022,7 +169615,7 @@ async function startServer2() {
           workflow.steps[stepIdx].output = "Execution aborted by human reviewer.";
           workflow.steps[stepIdx].logs = [
             ...workflow.steps[stepIdx].logs,
-            `[REJECTED] Aborted by human reviewer (${signature})`
+            `[REJECTED] Aborted by ${req.user?.sub} (${signature})`
           ];
         }
         workflow.status = "failed";
@@ -164032,7 +169625,7 @@ async function startServer2() {
           action: "HUMAN_APPROVAL_REJECTED",
           details: `Rejected tool "${approval.toolName}" in "${workflow.name}". Workflow halted.`,
           severity: "warn",
-          user: "admin@nova.ai"
+          user: req.user?.sub
         });
       } else {
         appendAuditLog(state, {
@@ -164040,7 +169633,7 @@ async function startServer2() {
           action: "HUMAN_APPROVAL_GRANTED",
           details: `Approved tool "${approval.toolName}" in "${workflow.name}". Resuming workflow (${signature}).`,
           severity: "info",
-          user: "admin@nova.ai"
+          user: req.user?.sub
         });
         if (stepIdx !== -1) {
           await executeWorkflowStepsFrom(state, workflow, stepIdx, approval.stepId);
@@ -164059,7 +169652,7 @@ async function startServer2() {
       metrics: getTelemetryMetrics(state)
     });
   });
-  app.post("/api/v1/evaluation/run", async (req, res) => {
+  app.post("/api/v1/evaluation/run", requireRole(["admin", "reviewer"]), async (req, res) => {
     const state = loadState();
     const { testId } = req.body;
     const test = state.evaluationTests.find((t5) => t5.id === testId);
@@ -164090,7 +169683,8 @@ async function startServer2() {
         agentName: agent.name,
         action: "EVAL_BENCHMARK_RUN",
         details: `Evaluated "${test.name}": score ${test.score}/100 (${test.status}) in ${test.latencyMs}ms.`,
-        severity: judgment.passed ? "info" : "warn"
+        severity: judgment.passed ? "info" : "warn",
+        user: req.user?.sub
       });
       recordTrace(
         state,
@@ -164120,7 +169714,8 @@ async function startServer2() {
         agentName: agent.name,
         action: "EVAL_BENCHMARK_ERROR",
         details: message,
-        severity: "error"
+        severity: "error",
+        user: req.user?.sub
       });
       saveState(state);
       res.status(502).json({ error: message });
@@ -164147,17 +169742,22 @@ async function startServer2() {
       status: process.env.GEMINI_API_KEY ? "READY_FOR_PRODUCTION" : "REQUIRES_GEMINI_API_KEY",
       integrationTestPassRate: passRate,
       securityVulnerabilities: criticalAlerts,
-      complianceStandard: "Zero-Trust RBAC & Audit Signed",
+      complianceStandard: `Zero-Trust RBAC + ${getStorageMode() === "postgresql" ? "PostgreSQL 16" : "Persistent Store"}`,
       timestamp: (/* @__PURE__ */ new Date()).toISOString()
     });
   });
-  app.post("/api/v1/release/verify", (_req, res) => {
+  app.post("/api/v1/release/verify", requireRole(["admin"]), (req, res) => {
     const state = loadState();
     const checks = [
       {
         name: "Server-Side Gemini API Secret Configured",
         passed: Boolean(process.env.GEMINI_API_KEY),
         detail: process.env.GEMINI_API_KEY ? "GEMINI_API_KEY active on server" : "Missing GEMINI_API_KEY env var"
+      },
+      {
+        name: "RBAC Session Authentication Enforced",
+        passed: Boolean(process.env.NOVA_ADMIN_PASSCODE?.trim() || state.adminCredentialHash),
+        detail: `Verified via ${req.user?.role} session (${req.user?.sub})`
       },
       {
         name: "Zero-Trust RBAC Policy Registry Active",
@@ -164172,7 +169772,7 @@ async function startServer2() {
       {
         name: "Cryptographic Audit Ledger Active",
         passed: state.auditLogs.length > 0,
-        detail: `${state.auditLogs.length} immutable audit records persisted`
+        detail: `${state.auditLogs.length} immutable audit records (${getStorageMode()})`
       }
     ];
     const allPassed = checks.every((c7) => c7.passed);
@@ -164181,7 +169781,8 @@ async function startServer2() {
       agentName: "Release-Verifier",
       action: "RELEASE_VERIFICATION",
       details: `Release v1.0.0 verification ${allPassed ? "PASSED" : "INCOMPLETE"} (${sig}).`,
-      severity: allPassed ? "info" : "warn"
+      severity: allPassed ? "info" : "warn",
+      user: req.user?.sub
     });
     saveState(state);
     res.json({
@@ -164193,6 +169794,14 @@ async function startServer2() {
       timestamp: (/* @__PURE__ */ new Date()).toISOString()
     });
   });
+  return app;
+}
+
+// server.ts
+var __dirname3 = path5.dirname(fileURLToPath3(import.meta.url));
+async function startServer2() {
+  await initStore();
+  const app = createApp();
   if (process.env.NODE_ENV !== "production") {
     const vite = await createServer({
       server: { middlewareMode: true },
@@ -164201,7 +169810,7 @@ async function startServer2() {
     app.use(vite.middlewares);
   } else {
     const distPath = path5.resolve(__dirname3, "dist");
-    app.use(import_express.default.static(distPath));
+    app.use(import_express2.default.static(distPath));
     app.get("*", (_req, res) => {
       res.sendFile(path5.resolve(distPath, "index.html"));
     });

@@ -10,14 +10,18 @@ import { runAgentSandbox } from '../services/geminiService';
 
 interface AgentStudioViewProps {
   agents: Agent[];
+  authToken: string | null;
   onUpdateAgent: (updatedAgent: Agent) => Promise<void>;
   onAuditLogsUpdated: (logs: AuditLog[]) => void;
+  onAuthRequired: (reason?: string) => void;
 }
 
 export const AgentStudioView: React.FC<AgentStudioViewProps> = ({
   agents,
+  authToken,
   onUpdateAgent,
   onAuditLogsUpdated,
+  onAuthRequired,
 }) => {
   const [selectedAgentId, setSelectedAgentId] = useState<string>(agents[0]?.id || '');
   const [testPrompt, setTestPrompt] = useState<string>(
@@ -50,9 +54,7 @@ export const AgentStudioView: React.FC<AgentStudioViewProps> = ({
     setTestError('');
     setTestMeta(null);
     try {
-      // Save latest prompt/model edits first so server uses current config
-      await onUpdateAgent(selectedAgent);
-      const result = await runAgentSandbox(selectedAgent.id, testPrompt);
+      const result = await runAgentSandbox(selectedAgent.id, testPrompt, authToken);
       setTestOutput(result.output);
       setTestMeta({
         modelUsed: result.modelUsed,
@@ -63,6 +65,9 @@ export const AgentStudioView: React.FC<AgentStudioViewProps> = ({
         onAuditLogsUpdated(result.auditLogs);
       }
     } catch (err: any) {
+      if (err.status === 401) {
+        onAuthRequired('Sign in as Admin or Reviewer to run live Gemini sandbox prompts.');
+      }
       setTestError(err.message || 'Failed to invoke Gemini API on server.');
     } finally {
       setIsTesting(false);

@@ -99,16 +99,20 @@ GEMINI_API_KEY=your_key_here docker compose up --build
 ├── .github/workflows/ci.yml   # GitHub Actions CI (lint, test, build)
 ├── docs/ARCHITECTURE.md       # PRD, ADR-001, and security criteria
 ├── server/
+│   ├── app.ts                 # Testable Express REST API & RBAC middleware
+│   ├── auth.ts                # Scrypt password hashing & HMAC-SHA256 Bearer auth
 │   ├── engine.ts              # RBAC Permission Engine, telemetry math & Gemini SDK
-│   └── store.ts               # Persistent state store & SHA-256 audit logging
-├── server.ts                  # Express REST API + Vite middleware entry point
+│   └── store.ts               # PostgreSQL (pg) + local JSON state persistence
+├── server.ts                  # Server entry point + Vite middleware
 ├── src/
-│   ├── components/            # 14 modular React + TypeScript UI views
+│   ├── components/            # 15 modular React + TypeScript UI views
 │   ├── data/mockData.ts       # Seed agents, workflows, tool policies & eval cases
 │   ├── db/schema.sql          # PostgreSQL 16 DDL migration schema
 │   ├── services/geminiService.ts
 │   └── types/agentops.ts
-├── tests/agentops.test.ts     # Automated unit tests (node:test)
+├── tests/
+│   ├── agentops.test.ts       # Unit tests (RBAC, SHA-256 signatures, P95 math)
+│   └── api.integration.test.ts # HTTP API integration tests (Auth, 401/403 RBAC, Gates)
 ├── Dockerfile
 └── docker-compose.yml
 ```
