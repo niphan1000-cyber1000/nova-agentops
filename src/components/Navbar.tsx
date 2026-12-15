@@ -24,7 +24,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, onExportClick, apiKey
             <div className="flex items-center space-x-2">
               <span className="font-bold text-lg tracking-tight text-white">NOVA AgentOps</span>
               <span className="text-[10px] uppercase tracking-widest bg-cyan-500/20 text-cyan-300 font-semibold px-2 py-0.5 rounded-full border border-cyan-500/30">
-                Enterprise v2.4
+                Release v1.0.0
               </span>
             </div>
             <p className="text-xs text-slate-400">Autonomous AI Agent Orchestration & Reliability Platform</p>
@@ -36,10 +36,10 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, onExportClick, apiKey
         {/* Cluster Health Badge */}
         <div className="hidden md:flex items-center space-x-2 bg-slate-800/80 border border-slate-700/60 px-3 py-1.5 rounded-lg text-xs">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-          <span className="text-slate-300 font-medium">Cluster: us-east-prod</span>
+          <span className="text-slate-300 font-medium">Server: Port 3000</span>
           <span className="text-slate-500">|</span>
           <span className="text-emerald-400 font-semibold flex items-center gap-1">
-            <CheckCircle2 className="w-3.5 h-3.5" /> 99.98% Uptime
+            <CheckCircle2 className="w-3.5 h-3.5" /> Live API Active
           </span>
         </div>
 
@@ -47,7 +47,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, onExportClick, apiKey
         <div className="hidden lg:flex items-center space-x-2 bg-slate-800/80 border border-slate-700/60 px-3 py-1.5 rounded-lg text-xs">
           <Sparkles className={`w-3.5 h-3.5 ${apiKeySet ? 'text-cyan-400' : 'text-amber-400'}`} />
           <span className="text-slate-300">
-            {apiKeySet ? 'Gemini 2.5 Active' : 'Simulated Sandbox Mode'}
+            {apiKeySet ? 'Gemini API Connected' : 'Set GEMINI_API_KEY in Secrets'}
           </span>
         </div>
 

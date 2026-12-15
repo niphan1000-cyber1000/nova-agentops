@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Sidebar } from './components/Sidebar';
 import { DashboardView } from './components/DashboardView';
@@ -28,7 +28,15 @@ import {
   initialPendingApprovals,
 } from './data/mockData';
 
-import { Agent, Workflow, ToolPermission, EvaluationTest, AuditLog, PendingApproval } from './types/agentops';
+import {
+  Agent,
+  AgentRole,
+  Workflow,
+  ToolPermission,
+  EvaluationTest,
+  AuditLog,
+  PendingApproval,
+} from './types/agentops';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>('dashboard');
@@ -38,115 +46,173 @@ export default function App() {
   const [evaluationTests, setEvaluationTests] = useState<EvaluationTest[]>(initialEvaluationTests);
   const [auditLogs, setAuditLogs] = useState<AuditLog[]>(initialAuditLogs);
   const [pendingApprovals, setPendingApprovals] = useState<PendingApproval[]>(initialPendingApprovals);
+  const [geminiConnected, setGeminiConnected] = useState<boolean>(false);
   const [isExportOpen, setIsExportOpen] = useState<boolean>(false);
 
-  const apiKeySet = true; // AI Studio runtime injects API keys or uses sandbox mode
-
-  const handleUpdateAgent = (updatedAgent: Agent) => {
-    setAgents(agents.map((a) => (a.id === updatedAgent.id ? updatedAgent : a)));
-    addAuditLog('system_agent', 'AGENT_UPDATED', `Updated configuration and prompts for agent ${updatedAgent.name}`, 'info');
-  };
-
-  const handleRunWorkflow = (workflowId: string) => {
-    setWorkflows(
-      workflows.map((wf) => {
-        if (wf.id === workflowId) {
-          return {
-            ...wf,
-            status: 'running',
-            steps: wf.steps.map((s, idx) => ({
-              ...s,
-              status: idx === 0 ? 'running' : 'pending',
-            })),
-          };
-        }
-        return wf;
+  useEffect(() => {
+    fetch('/api/v1/state')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.agents) setAgents(data.agents);
+        if (data.workflows) setWorkflows(data.workflows);
+        if (data.toolPermissions) setToolPermissions(data.toolPermissions);
+        if (data.evaluationTests) setEvaluationTests(data.evaluationTests);
+        if (data.auditLogs) setAuditLogs(data.auditLogs);
+        if (data.pendingApprovals) setPendingApprovals(data.pendingApprovals);
+        setGeminiConnected(Boolean(data.geminiConnected));
       })
-    );
-    addAuditLog('system_agent', 'WORKFLOW_STARTED', `Initiated multi-agent execution pipeline (${workflowId})`, 'info');
+      .catch((err) => console.error('Failed to load initial server state:', err));
+  }, []);
 
-    // Simulate completion after 2 seconds
-    setTimeout(() => {
-      setWorkflows((prev) =>
-        prev.map((wf) => {
-          if (wf.id === workflowId) {
-            return {
-              ...wf,
-              status: 'completed',
-              duration: '34s',
-              lastRun: 'Just now',
-              steps: wf.steps.map((s) => ({ ...s, status: 'success' })),
-            };
-          }
-          return wf;
-        })
-      );
-      addAuditLog('system_agent', 'WORKFLOW_COMPLETED', `Successfully completed workflow execution (${workflowId})`, 'info');
-    }, 2500);
-  };
-
-  const handleApproveStep = (workflowId: string, stepId: string) => {
-    setWorkflows(
-      workflows.map((wf) => {
-        if (wf.id === workflowId) {
-          return {
-            ...wf,
-            status: 'completed',
-            steps: wf.steps.map((s) => (s.id === stepId ? { ...s, status: 'success' } : s)),
-          };
-        }
-        return wf;
-      })
-    );
-    setPendingApprovals(pendingApprovals.map((p) => (p.workflowId === workflowId ? { ...p, status: 'approved' } : p)));
-    addAuditLog('admin@nova.ai', 'HUMAN_APPROVAL_GRANTED', `Human reviewer approved step gate (${stepId}) for workflow ${workflowId}`, 'info');
-  };
-
-  const handleApprovePending = (approvalId: string) => {
-    const approval = pendingApprovals.find((p) => p.id === approvalId);
-    if (approval) {
-      handleApproveStep(approval.workflowId, approval.stepId);
+  const handleUpdateAgent = async (updatedAgent: Agent) => {
+    setAgents((prev) => prev.map((a) => (a.id === updatedAgent.id ? updatedAgent : a)));
+    try {
+      const res = await fetch(`/api/v1/agents/${updatedAgent.id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updatedAgent),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.auditLogs) setAuditLogs(data.auditLogs);
+      }
+    } catch (err) {
+      console.error('Failed to persist agent update:', err);
     }
   };
 
-  const handleRejectPending = (approvalId: string) => {
-    setPendingApprovals(pendingApprovals.map((p) => (p.id === approvalId ? { ...p, status: 'rejected' } : p)));
-    addAuditLog('admin@nova.ai', 'HUMAN_APPROVAL_REJECTED', `Human reviewer rejected approval gate (${approvalId})`, 'warn');
-  };
-
-  const handleToggleToolApproval = (toolId: string) => {
-    setToolPermissions(
-      toolPermissions.map((t) => (t.id === toolId ? { ...t, requireHumanApproval: !t.requireHumanApproval } : t))
+  const handleRunWorkflow = async (workflowId: string): Promise<string | null> => {
+    setWorkflows((prev) =>
+      prev.map((wf) => (wf.id === workflowId ? { ...wf, status: 'running' } : wf))
     );
-    addAuditLog('admin@nova.ai', 'TOOL_POLICY_UPDATED', `Toggled human approval gate for tool (${toolId})`, 'info');
+
+    try {
+      const res = await fetch(`/api/v1/workflows/${workflowId}/execute`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      });
+      const data = await res.json();
+      if (data.workflow) {
+        setWorkflows((prev) => prev.map((wf) => (wf.id === workflowId ? data.workflow : wf)));
+      }
+      if (data.pendingApprovals) setPendingApprovals(data.pendingApprovals);
+      if (data.auditLogs) setAuditLogs(data.auditLogs);
+      return data.error || (!res.ok ? 'Workflow execution failed.' : null);
+    } catch (err: any) {
+      return err.message || 'Network error executing workflow.';
+    }
   };
 
-  const handleRunTestBenchmark = (testId: string) => {
-    setEvaluationTests(
-      evaluationTests.map((t) => (t.id === testId ? { ...t, status: 'passed', score: Math.floor(Math.random() * 5) + 95 } : t))
+  const handleApproveStep = async (workflowId: string, stepId: string) => {
+    const existing = pendingApprovals.find(
+      (p) => p.workflowId === workflowId && p.stepId === stepId && p.status === 'pending'
     );
-    addAuditLog('system_agent', 'EVAL_BENCHMARK_RUN', `Executed evaluation test benchmark (${testId})`, 'info');
+    if (existing) {
+      await handleApprovePending(existing.id);
+    }
   };
 
-  const addAuditLog = (agentName: string, action: string, details: string, severity: 'info' | 'warn' | 'error' | 'security_alert') => {
-    const newLog: AuditLog = {
-      id: `audit-${Date.now()}`,
-      timestamp: new Date().toISOString().replace('T', ' ').substring(0, 19),
-      severity,
-      agentName,
-      action,
-      details,
-      ipAddress: '10.142.0.12',
-      user: agentName === 'admin@nova.ai' ? 'admin@nova.ai' : 'system_agent',
-    };
-    setAuditLogs((prev) => [newLog, ...prev]);
+  const handleApprovePending = async (approvalId: string) => {
+    try {
+      const res = await fetch(`/api/v1/approvals/${approvalId}/action`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'APPROVED' }),
+      });
+      const data = await res.json();
+      if (data.workflows) setWorkflows(data.workflows);
+      if (data.pendingApprovals) setPendingApprovals(data.pendingApprovals);
+      if (data.auditLogs) setAuditLogs(data.auditLogs);
+    } catch (err) {
+      console.error('Approval error:', err);
+    }
+  };
+
+  const handleRejectPending = async (approvalId: string) => {
+    try {
+      const res = await fetch(`/api/v1/approvals/${approvalId}/action`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'REJECTED' }),
+      });
+      const data = await res.json();
+      if (data.workflows) setWorkflows(data.workflows);
+      if (data.pendingApprovals) setPendingApprovals(data.pendingApprovals);
+      if (data.auditLogs) setAuditLogs(data.auditLogs);
+    } catch (err) {
+      console.error('Rejection error:', err);
+    }
+  };
+
+  const handleToggleToolApproval = async (toolId: string) => {
+    const current = toolPermissions.find((t) => t.id === toolId);
+    if (!current) return;
+    const nextVal = !current.requireHumanApproval;
+    setToolPermissions((prev) =>
+      prev.map((t) => (t.id === toolId ? { ...t, requireHumanApproval: nextVal } : t))
+    );
+    try {
+      const res = await fetch(`/api/v1/tools/${toolId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ requireHumanApproval: nextVal }),
+      });
+      const data = await res.json();
+      if (data.auditLogs) setAuditLogs(data.auditLogs);
+    } catch (err) {
+      console.error('Failed to update tool policy:', err);
+    }
+  };
+
+  const handleToggleToolRole = async (toolId: string, role: AgentRole) => {
+    const current = toolPermissions.find((t) => t.id === toolId);
+    if (!current) return;
+    const nextRoles = current.allowedRoles.includes(role)
+      ? current.allowedRoles.filter((r) => r !== role)
+      : [...current.allowedRoles, role];
+    setToolPermissions((prev) =>
+      prev.map((t) => (t.id === toolId ? { ...t, allowedRoles: nextRoles } : t))
+    );
+    try {
+      const res = await fetch(`/api/v1/tools/${toolId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ allowedRoles: nextRoles }),
+      });
+      const data = await res.json();
+      if (data.auditLogs) setAuditLogs(data.auditLogs);
+    } catch (err) {
+      console.error('Failed to update tool roles:', err);
+    }
+  };
+
+  const handleRunTestBenchmark = async (testId: string): Promise<string | null> => {
+    try {
+      const res = await fetch('/api/v1/evaluation/run', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ testId }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        if (data.auditLogs) setAuditLogs(data.auditLogs);
+        return data.error || 'Evaluation failed.';
+      }
+      if (data.test) {
+        setEvaluationTests((prev) => prev.map((t) => (t.id === testId ? data.test : t)));
+      }
+      if (data.auditLogs) setAuditLogs(data.auditLogs);
+      return null;
+    } catch (err: any) {
+      return err.message || 'Network error running evaluation.';
+    }
   };
 
   const activePendingCount = pendingApprovals.filter((p) => p.status === 'pending').length;
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-cyan-500 selection:text-slate-950">
-      <Navbar activeTab={activeTab} onExportClick={() => setIsExportOpen(true)} apiKeySet={apiKeySet} />
+      <Navbar activeTab={activeTab} onExportClick={() => setIsExportOpen(true)} apiKeySet={geminiConnected} />
 
       <div className="flex flex-1 overflow-hidden">
         <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} pendingApprovalsCount={activePendingCount} />
@@ -164,7 +230,13 @@ export default function App() {
             )}
             {activeTab === 'architecture' && <ArchitectureView />}
             {activeTab === 'backend' && <BackendFoundationView />}
-            {activeTab === 'agents' && <AgentStudioView agents={agents} onUpdateAgent={handleUpdateAgent} />}
+            {activeTab === 'agents' && (
+              <AgentStudioView
+                agents={agents}
+                onUpdateAgent={handleUpdateAgent}
+                onAuditLogsUpdated={setAuditLogs}
+              />
+            )}
             {activeTab === 'workflows' && (
               <WorkflowEngineView
                 workflows={workflows}
@@ -174,7 +246,11 @@ export default function App() {
               />
             )}
             {activeTab === 'connectors' && (
-              <ConnectorHubView toolPermissions={toolPermissions} onToggleApproval={handleToggleToolApproval} />
+              <ConnectorHubView
+                toolPermissions={toolPermissions}
+                onToggleApproval={handleToggleToolApproval}
+                onToggleRole={handleToggleToolRole}
+              />
             )}
             {activeTab === 'reviews' && (
               <HumanReviewView

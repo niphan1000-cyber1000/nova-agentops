@@ -13,12 +13,14 @@ export type AgentRole =
 
 export type AgentStatus = 'active' | 'idle' | 'error' | 'paused';
 
+export type GeminiModelId = 'gemini-4-hydrogen' | 'gemini-3.5-flash-lite';
+
 export interface Agent {
   id: string;
   name: string;
   role: AgentRole;
   systemPrompt: string;
-  model: 'gemini-2.5-flash' | 'gemini-2.5-pro' | 'gemini-2.5-flash-lite';
+  model: GeminiModelId;
   temperature: number;
   maxTokens: number;
   assignedTools: string[];
@@ -79,6 +81,8 @@ export interface EvaluationTest {
   targetAgentId: string;
   prompt: string;
   expectedOutputSnippet: string;
+  lastOutput?: string;
+  reasoning?: string;
   status: 'passed' | 'failed' | 'running' | 'pending';
   score: number; // 0 - 100
   latencyMs: number;
@@ -94,6 +98,7 @@ export interface AuditLog {
   details: string;
   ipAddress: string;
   user: string;
+  signature?: string;
 }
 
 export interface PendingApproval {
@@ -107,4 +112,34 @@ export interface PendingApproval {
   reason: string;
   timestamp: string;
   status: 'pending' | 'approved' | 'rejected';
+  signature?: string;
+}
+
+export interface TelemetrySpan {
+  name: string;
+  durationMs: number;
+  tokens?: number;
+  status: string;
+}
+
+export interface TelemetryTrace {
+  traceId: string;
+  pipeline: string;
+  timestamp: string;
+  totalDurationMs: number;
+  totalTokens: number;
+  status: 'OK' | 'ERROR' | 'PAUSED';
+  spans: TelemetrySpan[];
+}
+
+export interface TelemetryMetrics {
+  p95LatencyMs: number;
+  avgLatencyMs: number;
+  tokenConsumptionTotal: number;
+  estimatedSpendUSD: number;
+  errorRatePercent: number;
+  activeTraces: number;
+  totalRequests: number;
+  geminiConnected: boolean;
+  timestamp: string;
 }
