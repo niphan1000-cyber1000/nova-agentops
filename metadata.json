@@ -1,0 +1,6 @@
+{
+  "name": "NOVA AgentOps",
+  "description": "Enterprise AI Agent Orchestration & Reliability Platform",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
