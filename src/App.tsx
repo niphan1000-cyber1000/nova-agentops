@@ -16,6 +16,7 @@ import { MonitoringView } from './components/MonitoringView';
 import { AuditLogView } from './components/AuditLogView';
 import { ArchitectureView } from './components/ArchitectureView';
 import { BackendFoundationView } from './components/BackendFoundationView';
+import { EnterpriseReleaseView } from './components/EnterpriseReleaseView';
 import { PortfolioExportModal } from './components/PortfolioExportModal';
 
 import {
@@ -187,6 +188,7 @@ export default function App() {
             )}
             {activeTab === 'monitoring' && <MonitoringView />}
             {activeTab === 'audit' && <AuditLogView auditLogs={auditLogs} />}
+            {activeTab === 'release' && <EnterpriseReleaseView />}
           </div>
         </main>
       </div>

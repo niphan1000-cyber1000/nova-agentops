@@ -15,7 +15,8 @@ import {
   FileText,
   Layers,
   Lock,
-  Server
+  Server,
+  Rocket
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -36,6 +37,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, pendi
     { id: 'evaluation', label: 'Evaluation Lab', icon: TestTube2 },
     { id: 'monitoring', label: 'Telemetry & Observability', icon: Activity },
     { id: 'audit', label: 'Audit Center & Logs', icon: FileText },
+    { id: 'release', label: 'Phase 6 Enterprise Release', icon: Rocket },
   ];
 
   return (

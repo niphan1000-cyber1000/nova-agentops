@@ -15,12 +15,24 @@ interface EvaluationLabViewProps {
 export const EvaluationLabView: React.FC<EvaluationLabViewProps> = ({ evaluationTests, onRunTest }) => {
   const [runningId, setRunningId] = useState<string | null>(null);
 
-  const handleRun = (id: string) => {
+  const handleRun = async (id: string) => {
     setRunningId(id);
-    setTimeout(() => {
-      onRunTest(id);
-      setRunningId(null);
-    }, 1500);
+    try {
+      const res = await fetch('/api/v1/evaluation/run', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ testId: id })
+      });
+      const data = await res.json();
+      console.log('Evaluation benchmark result:', data);
+    } catch (err) {
+      console.error('Evaluation error:', err);
+    } finally {
+      setTimeout(() => {
+        onRunTest(id);
+        setRunningId(null);
+      }, 1000);
+    }
   };
 
   const avgScore = (evaluationTests.reduce((acc, t) => acc + t.score, 0) / evaluationTests.length).toFixed(1);
