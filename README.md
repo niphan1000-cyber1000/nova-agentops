@@ -1,32 +1,114 @@
 # NOVA AgentOps
 
-**Enterprise AI Agent Orchestration, Security Governance & Evaluation Platform**
+![TypeScript](https://img.shields.io/badge/TypeScript-5.x%2F7.x-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Express](https://img.shields.io/badge/Express-4.21-000000?style=flat-square&logo=express&logoColor=white)
+![Gemini API](https://img.shields.io/badge/Gemini_API-@google%2Fgenai-4285F4?style=flat-square&logo=google&logoColor=white)
+![CI](https://img.shields.io/badge/CI-lint%20%7C%20test%20%7C%20build-22C55E?style=flat-square)
 
-NOVA AgentOps is a full-stack TypeScript + Express + React platform demonstrating production AI engineering patterns: server-side Gemini API execution, multi-agent workflow orchestration, Zero-Trust RBAC tool permissions, Human-in-the-Loop approval gates, automated LLM-as-a-judge evaluation benchmarks, and live telemetry tracing.
+**Enterprise AI Agent Orchestration, Governance & Reliability Platform**
 
-## Core Capabilities
+NOVA AgentOps is a full-stack AI engineering platform demonstrating production multi-agent orchestration: server-side Gemini API execution, Zero-Trust RBAC tool permissions, Human-in-the-Loop approval gates, automated LLM-as-a-judge evaluation benchmarks, live telemetry tracing, and SHA-256 signed audit logs.
 
-- **Agent Studio (`/api/v1/agents/test`)**: Configure system prompts and active Gemini models (`gemini-4-hydrogen`, `gemini-3.5-flash-lite`) and run live server-side sandbox prompts.
-- **Multi-Agent Workflow Engine (`/api/v1/workflows/:id/execute`)**: Sequential multi-agent pipeline execution that passes context between agents, verifies tool RBAC policies before every step, and pauses for human review when high-risk tools are invoked.
-- **Zero-Trust Connector Hub & Human Review Gate (`/api/v1/tools/*`, `/api/v1/approvals/:id/action`)**: Blocks unauthorized role calls (e.g., `stripe_api`) and queues gated actions (`postgres_query`, `kubernetes_deploy`) for engineering sign-off or rejection.
-- **Evaluation Lab (`/api/v1/evaluation/run`)**: Executes benchmark prompts against target agents and grades outputs with a structured JSON Gemini evaluator.
-- **Telemetry & Audit Center (`/api/v1/telemetry/*`)**: Computes live P95 latency, token counts, error rate, distributed span traces, and SHA-256 signed audit logs with JSON export.
+---
 
-## Local Development & Verification
+## System Architecture
+
+```mermaid
+flowchart LR
+    UI["React + TypeScript Control Plane"] -->|"/api/v1/*"| API["Express API Server (server.ts)"]
+    API -->|"RBAC Check"| PERM["Permission Engine (server/engine.ts)"]
+    PERM -->|"Unauthorized Role"| BLOCK["Halt Workflow + Security Alert"]
+    PERM -->|"High-Risk Tool"| GATE["Human Review Gate (Pause & Queue)"]
+    PERM -->|"Authorized"| GEMINI["@google/genai Server SDK (Gemini 4 / 3.5)"]
+    GATE -->|"Approve / Reject"| API
+    API --> STORE[("Persistent State (.nova-data/state.json) + PostgreSQL DDL")]
+    API --> TRACE["Live P95 Latency, Token Metrics & SHA-256 Audit Ledger"]
+```
+
+## Multi-Agent Workflow & Approval Flow
+
+```mermaid
+sequenceDiagram
+    participant U as Engineer / Trigger
+    participant S as Express Orchestrator
+    participant P as Permission Engine
+    participant G as Gemini API
+    participant H as Human Review Gate
+
+    U->>S: POST /api/v1/workflows/:id/execute
+    loop Each Workflow Step
+        S->>P: evaluateToolPermission(agentRole, toolName)
+        alt Role Not Allowed
+            P-->>S: DENY + SHA-256 Signature
+            S-->>U: Workflow Halted (security_alert logged)
+        else Requires Human Approval
+            P-->>S: PAUSE + Queue PendingApproval
+            S-->>H: Await Engineer Sign-off
+            H->>S: POST /api/v1/approvals/:id/action (APPROVED / REJECTED)
+        else Authorized Autonomous Tool
+            S->>G: generateContent(systemPrompt + priorStepContext)
+            G-->>S: Output + Token Usage + Latency
+        end
+    end
+```
+
+---
+
+## Core Modules
+
+| Module | Capability | Backing Endpoint |
+| :--- | :--- | :--- |
+| **Dashboard & Metrics** | Real-time agent status, pipeline progress, and live audit stream | `GET /api/v1/state` |
+| **Phase 0 Architecture** | System architecture, sequential pipeline flow, and RBAC blueprint | `docs/ARCHITECTURE.md` |
+| **Phase 1 Backend & DB** | Server health verification and PostgreSQL 16 schema registry | `GET /api/v1/health`, `/api/v1/schema` |
+| **Agent Studio** | Edit prompts/models/tools and run live server-side Gemini prompts | `PUT /api/v1/agents/:id`, `POST /api/v1/agents/test` |
+| **Workflow Engine** | Execute multi-agent pipelines with context handoff and step logs | `POST /api/v1/workflows/:id/execute` |
+| **Connector Hub & Tools** | Toggle RBAC `allowedRoles` and `requireHumanApproval` policies | `PATCH /api/v1/tools/:id`, `POST /api/v1/tools/verify` |
+| **Human Review Gate** | Approve to resume paused pipelines or reject to abort execution | `POST /api/v1/approvals/:id/action` |
+| **Evaluation Lab** | Live Gemini execution + structured JSON LLM-as-a-judge grading | `POST /api/v1/evaluation/run` |
+| **Telemetry & Observability** | Computed P95 latency, token spend, error rate, and span traces | `GET /api/v1/telemetry/metrics`, `/traces` |
+| **Audit Center & Export** | Searchable SHA-256 signed event ledger with `.json` file download | `GET /api/v1/state` |
+| **Phase 6 Release Gate** | Live readiness checks across Gemini key, RBAC, evals, and audit | `GET /api/v1/release/status`, `POST /verify` |
+
+---
+
+## Quick Start (Local & Docker)
+
+### 1. Local Development
 
 ```bash
 npm install
-npm run lint     # TypeScript type-check
-npm test         # Automated unit tests (RBAC, audit signatures, telemetry)
-npm run dev      # Starts full-stack Express + Vite server on port 3000
-npm run build    # Production bundle (dist/ + server.js)
+cp .env.example .env   # Add GEMINI_API_KEY
+npm run lint           # TypeScript type-check
+npm test               # Automated unit tests (RBAC, SHA-256 signatures, P95 math)
+npm run dev            # Runs full-stack Express + Vite server on http://localhost:3000
 ```
 
-Set `GEMINI_API_KEY` in your environment (or AI Studio **Settings > Secrets**) to enable live Gemini execution.
+### 2. Docker Compose (App + PostgreSQL 16)
 
-## Architecture & Deployment
+```bash
+GEMINI_API_KEY=your_key_here docker compose up --build
+```
 
-- `docs/ARCHITECTURE.md`: PRD, ADR-001, and security acceptance criteria.
-- `src/db/schema.sql`: PostgreSQL 16 relational migration schema.
-- `Dockerfile` & `docker-compose.yml`: Containerized app + PostgreSQL 16 stack.
-- `.github/workflows/ci.yml`: Automated lint, test, and build CI pipeline.
+---
+
+## Repository Structure
+
+```text
+├── .github/workflows/ci.yml   # GitHub Actions CI (lint, test, build)
+├── docs/ARCHITECTURE.md       # PRD, ADR-001, and security criteria
+├── server/
+│   ├── engine.ts              # RBAC Permission Engine, telemetry math & Gemini SDK
+│   └── store.ts               # Persistent state store & SHA-256 audit logging
+├── server.ts                  # Express REST API + Vite middleware entry point
+├── src/
+│   ├── components/            # 14 modular React + TypeScript UI views
+│   ├── data/mockData.ts       # Seed agents, workflows, tool policies & eval cases
+│   ├── db/schema.sql          # PostgreSQL 16 DDL migration schema
+│   ├── services/geminiService.ts
+│   └── types/agentops.ts
+├── tests/agentops.test.ts     # Automated unit tests (node:test)
+├── Dockerfile
+└── docker-compose.yml
+```

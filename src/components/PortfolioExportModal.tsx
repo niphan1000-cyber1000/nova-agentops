@@ -4,7 +4,7 @@
  */
 
 import React, { useState } from 'react';
-import { X, Terminal, Copy, Check, FileCode, Server, ShieldCheck } from 'lucide-react';
+import { X, Terminal, Copy, Check } from 'lucide-react';
 
 interface PortfolioExportModalProps {
   isOpen: boolean;
@@ -12,78 +12,72 @@ interface PortfolioExportModalProps {
 }
 
 export const PortfolioExportModal: React.FC<PortfolioExportModalProps> = ({ isOpen, onClose }) => {
-  const [activeTab, setActiveTab] = useState<'docker' | 'fastapi' | 'resume'>('docker');
+  const [activeTab, setActiveTab] = useState<'docker' | 'engine' | 'resume'>('docker');
   const [copied, setCopied] = useState(false);
 
   if (!isOpen) return null;
 
-  const dockerContent = `version: '3.8'
-
-services:
-  nova-orchestrator:
+  const dockerContent = `services:
+  nova-agentops:
     build: .
     ports:
-      - "8000:8000"
+      - "3000:3000"
     environment:
+      - NODE_ENV=production
+      - PORT=3000
       - GEMINI_API_KEY=\${GEMINI_API_KEY}
-      - POSTGRES_URL=postgresql://postgres:secret@postgres:5432/nova_agentops
-      - REDIS_URL=redis://redis:6379
-    depends_on:
-      - postgres
-      - redis
+    volumes:
+      - nova_state:/app/.nova-data
+    restart: unless-stopped
 
   postgres:
     image: postgres:16-alpine
     environment:
       POSTGRES_DB: nova_agentops
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: secret
+      POSTGRES_PASSWORD: \${POSTGRES_PASSWORD:-changeme}
     ports:
       - "5432:5432"
+    volumes:
+      - ./src/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - pg_data:/var/lib/postgresql/data
 
-  redis:
-    image: redis:7-alpine
-    ports:
-      - "6379:6379"
-`;
+volumes:
+  nova_state:
+  pg_data:`;
 
-  const fastapiContent = `"""
-NOVA AgentOps - Python FastAPI Backend & LangGraph Multi-Agent Orchestrator
-"""
-from fastapi import FastAPI, Depends, HTTPException, Security
-from pydantic import BaseModel
-from typing import List, Optional
-import os
+  const engineContent = `// server/engine.ts — Zero-Trust RBAC & Server-Side Gemini Orchestrator
+import { GoogleGenAI, Type } from '@google/genai';
 
-app = FastAPI(title="NOVA AgentOps Enterprise API", version="2.4.0")
-
-class AgentTask(BaseModel):
-    workflow_id: str
-    prompt: str
-    target_agents: List[str]
-
-@app.post("/api/v1/workflows/execute")
-async def execute_multi_agent_workflow(task: AgentTask):
-    """
-    Orchestrates multi-agent software engineering workflow with LangGraph,
-    enforcing zero-trust tool permission gates and cryptographic audit logging.
-    """
+export function evaluateToolPermission(agentRole, toolName, toolPermissions) {
+  const policy = toolPermissions.find((t) => t.toolName === toolName);
+  if (!policy) {
+    return { allowed: false, requireHumanApproval: true, riskLevel: 'critical' };
+  }
+  const roleAllowed = policy.allowedRoles.includes(agentRole);
+  if (!roleAllowed) {
     return {
-        "status": "success",
-        "workflow_id": task.workflow_id,
-        "executed_agents": task.target_agents,
-        "security_gate": "PASSED",
-        "audit_signature": "sha256:99f82c1b7a..."
-    }
-`;
+      allowed: false,
+      requireHumanApproval: true,
+      riskLevel: policy.riskLevel,
+      reason: \`RBAC violation: role "\${agentRole}" cannot invoke "\${toolName}"\`,
+    };
+  }
+  return {
+    allowed: true,
+    requireHumanApproval: policy.requireHumanApproval,
+    riskLevel: policy.riskLevel,
+  };
+}`;
 
-  const resumeContent = `• Built NOVA AgentOps: Enterprise AI Agent Orchestration & Reliability Platform (React, TypeScript, Python FastAPI, PostgreSQL, LangGraph, Gemini 2.5 Pro).
-• Engineered a multi-agent software engineering workflow for automated requirement analysis, tech architecture design, code generation, and security auditing.
-• Implemented a zero-trust Permission Engine & Human Review Gate to intercept high-risk tool calls (DDL execution, production deployments, secrets access).
-• Created an Evaluation Lab benchmark suite measuring hallucination rates, SQL injection vulnerability prevention, and token latency percentiles.
-• Deployed production-grade architecture with OpenTelemetry tracing and immutable audit logs.`;
+  const resumeContent = `• Built NOVA AgentOps: AI Agent Orchestration, Governance & Evaluation Platform (React, TypeScript, Node.js/Express, @google/genai, Docker, GitHub Actions).
+• Engineered a sequential multi-agent workflow engine that passes structured context across specialized agents (Analyst, Architect, Developer, Tester, Security Reviewer) using server-side Gemini API calls.
+• Implemented a Zero-Trust RBAC Permission Engine & Human-in-the-Loop Review Gate that blocks unauthorized tool invocations and pauses high-risk actions (e.g., production DDL) for engineering sign-off or rejection.
+• Built an Evaluation Lab using structured JSON LLM-as-a-judge grading (0-100 score + reasoning), live P95 latency & token telemetry tracing, and SHA-256 signed Audit Log export.
+• Added automated unit tests (node:test), PostgreSQL 16 migration schema, Dockerfile/Compose, and GitHub Actions CI.`;
 
-  const currentContent = activeTab === 'docker' ? dockerContent : activeTab === 'fastapi' ? fastapiContent : resumeContent;
+  const currentContent =
+    activeTab === 'docker' ? dockerContent : activeTab === 'engine' ? engineContent : resumeContent;
 
   const handleCopy = () => {
     navigator.clipboard.writeText(currentContent);
@@ -101,7 +95,9 @@ async def execute_multi_agent_workflow(task: AgentTask):
             </div>
             <div>
               <h2 className="text-base font-bold text-white">AI Engineer Portfolio & Architecture Export</h2>
-              <p className="text-xs text-slate-400">Production assets & resume highlights for AI Agent Engineer interviews</p>
+              <p className="text-xs text-slate-400">
+                Synced with actual repository config, RBAC engine, and resume highlights
+              </p>
             </div>
           </div>
           <button onClick={onClose} className="text-slate-400 hover:text-white cursor-pointer">
@@ -122,14 +118,14 @@ async def execute_multi_agent_workflow(task: AgentTask):
             Docker Compose Spec
           </button>
           <button
-            onClick={() => setActiveTab('fastapi')}
+            onClick={() => setActiveTab('engine')}
             className={`px-4 py-2 text-xs font-semibold rounded-t-lg border-b-2 transition-all cursor-pointer ${
-              activeTab === 'fastapi'
+              activeTab === 'engine'
                 ? 'border-cyan-500 text-cyan-300 bg-slate-900'
                 : 'border-transparent text-slate-400 hover:text-slate-200'
             }`}
           >
-            Python FastAPI Backend
+            RBAC Permission Engine
           </button>
           <button
             onClick={() => setActiveTab('resume')}
@@ -147,7 +143,11 @@ async def execute_multi_agent_workflow(task: AgentTask):
         <div className="p-6 flex-1 overflow-y-auto space-y-4">
           <div className="flex items-center justify-between">
             <span className="text-xs font-mono text-slate-400 uppercase tracking-wider">
-              {activeTab === 'docker' ? 'docker-compose.yml' : activeTab === 'fastapi' ? 'main.py' : 'Portfolio Highlights'}
+              {activeTab === 'docker'
+                ? 'docker-compose.yml'
+                : activeTab === 'engine'
+                ? 'server/engine.ts'
+                : 'Portfolio Highlights'}
             </span>
             <button
               onClick={handleCopy}
@@ -164,7 +164,7 @@ async def execute_multi_agent_workflow(task: AgentTask):
         </div>
 
         <div className="px-6 py-4 border-t border-slate-800 bg-slate-950/60 flex items-center justify-between text-xs text-slate-400">
-          <span>NOVA AgentOps • Enterprise AI Engineering Portfolio</span>
+          <span>NOVA AgentOps • Release v1.0.0</span>
           <button
             onClick={onClose}
             className="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-xl font-semibold cursor-pointer"

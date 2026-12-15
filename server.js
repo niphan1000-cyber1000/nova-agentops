@@ -15,11 +15,20 @@ var __glob = (map2) => (path6) => {
   if (fn3) return fn3();
   throw new Error("Module not found in bundle: " + path6);
 };
-var __esm = (fn3, res) => function __init() {
-  return fn3 && (res = (0, fn3[__getOwnPropNames(fn3)[0]])(fn3 = 0)), res;
+var __esm = (fn3, res, err2) => function __init() {
+  if (err2) throw err2[0];
+  try {
+    return fn3 && (res = (0, fn3[__getOwnPropNames(fn3)[0]])(fn3 = 0)), res;
+  } catch (e5) {
+    throw err2 = [e5], e5;
+  }
 };
 var __commonJS = (cb, mod) => function __require7() {
-  return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  try {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  } catch (e5) {
+    throw mod = 0, e5;
+  }
 };
 var __export = (target, all) => {
   for (var name in all)
@@ -16066,7 +16075,7 @@ var require_shams = __commonJS({
         return true;
       }
       var obj = {};
-      var sym = Symbol("test");
+      var sym = /* @__PURE__ */ Symbol("test");
       var symObj = Object(sym);
       if (typeof sym === "string") {
         return false;
@@ -16125,7 +16134,7 @@ var require_has_symbols = __commonJS({
       if (typeof origSymbol("foo") !== "symbol") {
         return false;
       }
-      if (typeof Symbol("bar") !== "symbol") {
+      if (typeof /* @__PURE__ */ Symbol("bar") !== "symbol") {
         return false;
       }
       return hasSymbolSham();
@@ -25055,7 +25064,7 @@ var init_normalize_string_or_regex_DltRKoSs = __esm({
         this._options = _options;
       }
     };
-    BUILTIN_PLUGIN_BRAND = Symbol.for("rolldown.BuiltinPlugin");
+    BUILTIN_PLUGIN_BRAND = /* @__PURE__ */ Symbol.for("rolldown.BuiltinPlugin");
     Object.defineProperty(BuiltinPlugin.prototype, BUILTIN_PLUGIN_BRAND, { value: VERSION });
   }
 });
@@ -27656,7 +27665,7 @@ var init_prompt_C8pEKJl9 = __esm({
       ])
     };
     globalThis.process.platform.startsWith("win");
-    S = Symbol("clack:cancel");
+    S = /* @__PURE__ */ Symbol("clack:cancel");
     AD = Object.defineProperty;
     pD = (t5, u7, F6) => u7 in t5 ? AD(t5, u7, {
       enumerable: true,
@@ -28056,7 +28065,7 @@ ${e.cyan(d)}
       }).prompt();
     };
     `${e.gray(o)}`;
-    kCancel = Symbol.for("cancel");
+    kCancel = /* @__PURE__ */ Symbol.for("cancel");
   }
 });
 
@@ -31256,7 +31265,7 @@ ${log3.url}`;
       }
     };
     import_binding3 = /* @__PURE__ */ __toESM2(require_binding(), 1);
-    LAZY_FIELDS_KEY = Symbol("__lazy_fields__");
+    LAZY_FIELDS_KEY = /* @__PURE__ */ Symbol("__lazy_fields__");
     PlainObjectLike = class {
       constructor() {
         setupLazyProperties(this);
@@ -32189,12 +32198,12 @@ ${log3.url}`;
     OVERLAP_TOLERANCE = 0.01;
     recorders = /* @__PURE__ */ new WeakMap();
     OUTPUT_OPTIONS_OWNER = {
-      key: Symbol("output options"),
+      key: /* @__PURE__ */ Symbol("output options"),
       name: "output options",
       kind: "outputOption"
     };
     INPUT_OPTIONS_OWNER = {
-      key: Symbol("input options"),
+      key: /* @__PURE__ */ Symbol("input options"),
       name: "input options",
       kind: "inputOption"
     };
@@ -32304,7 +32313,7 @@ var init_watch_DV787WVF = __esm({
     if (process.platform !== "win32") signals.push("SIGALRM", "SIGABRT", "SIGVTALRM", "SIGXCPU", "SIGXFSZ", "SIGUSR2", "SIGTRAP", "SIGSYS", "SIGQUIT", "SIGIOT");
     if (process.platform === "linux") signals.push("SIGIO", "SIGPOLL", "SIGPWR", "SIGSTKFLT");
     processOk = (process2) => !!process2 && typeof process2 === "object" && typeof process2.removeListener === "function" && typeof process2.emit === "function" && typeof process2.reallyExit === "function" && typeof process2.listeners === "function" && typeof process2.kill === "function" && typeof process2.pid === "number" && typeof process2.on === "function";
-    kExitEmitter = Symbol.for("signal-exit emitter");
+    kExitEmitter = /* @__PURE__ */ Symbol.for("signal-exit emitter");
     global2 = globalThis;
     ObjectDefineProperty = Object.defineProperty.bind(Object);
     Emitter = class {
@@ -33974,7 +33983,7 @@ var init_rolldown_JuyotaBO = __esm({
       }
     };
     __decorate([lazyProp], RolldownOutputImpl.prototype, "output", null);
-    Symbol.asyncDispose ??= Symbol("Symbol.asyncDispose");
+    Symbol.asyncDispose ??= /* @__PURE__ */ Symbol("Symbol.asyncDispose");
     RolldownBuild = class {
       #inputOptions;
       #bundler;
@@ -38868,9 +38877,9 @@ var init_false = __esm({
   }
 });
 
-// node_modules/tsx/node_modules/esbuild/lib/main.js
+// node_modules/esbuild/lib/main.js
 var require_main2 = __commonJS({
-  "node_modules/tsx/node_modules/esbuild/lib/main.js"(exports, module) {
+  "node_modules/esbuild/lib/main.js"(exports, module) {
     "use strict";
     var __defProp5 = Object.defineProperty;
     var __getOwnPropDesc5 = Object.getOwnPropertyDescriptor;
@@ -44884,7 +44893,7 @@ var init_require_Ca4CyT5U = __esm({
         } else if (b5) return w4;
       }
     }, "resolveExtendsPathUncached");
-    we = Symbol("implicitBaseUrl");
+    we = /* @__PURE__ */ Symbol("implicitBaseUrl");
     U2 = "${configDir}";
     xe2 = /^\.{1,2}(\/.*)?$/;
     ie = c5((e5) => {
@@ -45244,7 +45253,7 @@ var init_require_Ca4CyT5U = __esm({
     fe3 = /\/(?:$|[?#])/;
     pt2 = `${m4.sep}node_modules${m4.sep}`;
     $e2 = l4((e5) => e5?.split(m4.sep).includes("node_modules") ?? false, "isDependencyPath");
-    X = Symbol.for("tsx:global-cjs-loader-count");
+    X = /* @__PURE__ */ Symbol.for("tsx:global-cjs-loader-count");
     Y4 = globalThis;
     Gn = l4(() => (Y4[X] ?? 0) > 0, "isGlobalCjsLoaderActive");
     Kn = l4(() => (Y4[X] = (Y4[X] ?? 0) + 1, () => {
@@ -46023,7 +46032,7 @@ var require_jiti = __commonJS({
         !(function(e7) {
           e7[e7.InvalidSymbol = 1] = "InvalidSymbol", e7[e7.InvalidNumberFormat = 2] = "InvalidNumberFormat", e7[e7.PropertyNameExpected = 3] = "PropertyNameExpected", e7[e7.ValueExpected = 4] = "ValueExpected", e7[e7.ColonExpected = 5] = "ColonExpected", e7[e7.CommaExpected = 6] = "CommaExpected", e7[e7.CloseBraceExpected = 7] = "CloseBraceExpected", e7[e7.CloseBracketExpected = 8] = "CloseBracketExpected", e7[e7.EndOfFileExpected = 9] = "EndOfFileExpected", e7[e7.InvalidCommentToken = 10] = "InvalidCommentToken", e7[e7.UnexpectedEndOfComment = 11] = "UnexpectedEndOfComment", e7[e7.UnexpectedEndOfString = 12] = "UnexpectedEndOfString", e7[e7.UnexpectedEndOfNumber = 13] = "UnexpectedEndOfNumber", e7[e7.InvalidUnicode = 14] = "InvalidUnicode", e7[e7.InvalidEscapeCharacter = 15] = "InvalidEscapeCharacter", e7[e7.InvalidCharacter = 16] = "InvalidCharacter";
         })(Z4 || (Z4 = {}));
-        const X2 = r9((e7, t7) => Q6(N5(t7, e7, "utf8")), "readJsonc"), te2 = Symbol("implicitBaseUrl"), ie2 = "${configDir}", se2 = r9(() => {
+        const X2 = r9((e7, t7) => Q6(N5(t7, e7, "utf8")), "readJsonc"), te2 = /* @__PURE__ */ Symbol("implicitBaseUrl"), ie2 = "${configDir}", se2 = r9(() => {
           const { findPnpApi: e7 } = l6;
           return e7 && e7(process.cwd());
         }, "getPnpApi"), re3 = r9((e7, t7, i7, n7) => {
@@ -48503,7 +48512,7 @@ var require_jiti = __commonJS({
           } else i6 = e8;
           return i6;
         }
-        Symbol.for("ufo:protocolRelative");
+        /* @__PURE__ */ Symbol.for("ufo:protocolRelative");
         const Ke3 = /^[A-Za-z]:\//;
         function pathe_M_eThtNZ_normalizeWindowsPath(e7 = "") {
           return e7 ? e7.replace(/\\/g, "/").replace(Ke3, (e8) => e8.toUpperCase()) : e7;
@@ -49084,7 +49093,7 @@ Default "index" lookups for the main are deprecated for ES modules.`, "Deprecati
           if ("string" != typeof e7) throw new TypeError("Expected a string");
           return e7.replace(/[|\\{}()[\]^$+*?.]/g, "\\$&").replace(/-/g, "\\x2d");
         }
-        const $t2 = /* @__PURE__ */ new Set(["/", "\\", void 0]), qt2 = Symbol.for("pathe:normalizedAlias"), Wt = /[/\\]/;
+        const $t2 = /* @__PURE__ */ new Set(["/", "\\", void 0]), qt2 = /* @__PURE__ */ Symbol.for("pathe:normalizedAlias"), Wt = /[/\\]/;
         function normalizeAliases(e7) {
           if (e7[qt2]) return e7;
           const t7 = Object.fromEntries(Object.entries(e7).sort(([e8], [t8]) => (function(e9, t9) {
@@ -55833,2219 +55842,6 @@ var init_lexer_asm = __esm({
     c6 = "xportportlassrometavoyiedeleinstantyreturdebuggeawaithrwhileforifcatcfinallelsbreacontinsyncunctionourceefer;ypenterfacenewkeyofinfertypeofuniqueimportreadonlyabstractthencatchfinallyeclarextendsnumamespaceonstoduleequirelobalsatisfies";
     init3 = () => Promise.resolve();
     l5 = /\r\n?/g;
-  }
-});
-
-// node_modules/esbuild/lib/main.js
-var require_main3 = __commonJS({
-  "node_modules/esbuild/lib/main.js"(exports, module) {
-    "use strict";
-    var __defProp5 = Object.defineProperty;
-    var __getOwnPropDesc5 = Object.getOwnPropertyDescriptor;
-    var __getOwnPropNames5 = Object.getOwnPropertyNames;
-    var __hasOwnProp5 = Object.prototype.hasOwnProperty;
-    var __export2 = (target, all) => {
-      for (var name in all)
-        __defProp5(target, name, { get: all[name], enumerable: true });
-    };
-    var __copyProps5 = (to, from, except, desc) => {
-      if (from && typeof from === "object" || typeof from === "function") {
-        for (let key of __getOwnPropNames5(from))
-          if (!__hasOwnProp5.call(to, key) && key !== except)
-            __defProp5(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc5(from, key)) || desc.enumerable });
-      }
-      return to;
-    };
-    var __toCommonJS3 = (mod) => __copyProps5(__defProp5({}, "__esModule", { value: true }), mod);
-    var node_exports3 = {};
-    __export2(node_exports3, {
-      analyzeMetafile: () => analyzeMetafile,
-      analyzeMetafileSync: () => analyzeMetafileSync,
-      build: () => build4,
-      buildSync: () => buildSync,
-      context: () => context,
-      default: () => node_default2,
-      formatMessages: () => formatMessages,
-      formatMessagesSync: () => formatMessagesSync,
-      initialize: () => initialize,
-      stop: () => stop,
-      transform: () => transform3,
-      transformSync: () => transformSync2,
-      version: () => version3
-    });
-    module.exports = __toCommonJS3(node_exports3);
-    function encodePacket(packet) {
-      let visit = (value2) => {
-        if (value2 === null) {
-          bb.write8(0);
-        } else if (typeof value2 === "boolean") {
-          bb.write8(1);
-          bb.write8(+value2);
-        } else if (typeof value2 === "number") {
-          bb.write8(2);
-          bb.write32(value2 | 0);
-        } else if (typeof value2 === "string") {
-          bb.write8(3);
-          bb.write(encodeUTF8(value2));
-        } else if (value2 instanceof Uint8Array) {
-          bb.write8(4);
-          bb.write(value2);
-        } else if (value2 instanceof Array) {
-          bb.write8(5);
-          bb.write32(value2.length);
-          for (let item of value2) {
-            visit(item);
-          }
-        } else {
-          let keys = Object.keys(value2);
-          bb.write8(6);
-          bb.write32(keys.length);
-          for (let key of keys) {
-            bb.write(encodeUTF8(key));
-            visit(value2[key]);
-          }
-        }
-      };
-      let bb = new ByteBuffer();
-      bb.write32(0);
-      bb.write32(packet.id << 1 | +!packet.isRequest);
-      visit(packet.value);
-      writeUInt32LE(bb.buf, bb.len - 4, 0);
-      return bb.buf.subarray(0, bb.len);
-    }
-    function decodePacket(bytes) {
-      let visit = () => {
-        switch (bb.read8()) {
-          case 0:
-            return null;
-          case 1:
-            return !!bb.read8();
-          case 2:
-            return bb.read32();
-          case 3:
-            return decodeUTF8(bb.read());
-          case 4:
-            return bb.read();
-          case 5: {
-            let count = bb.read32();
-            let value22 = [];
-            for (let i5 = 0; i5 < count; i5++) {
-              value22.push(visit());
-            }
-            return value22;
-          }
-          case 6: {
-            let count = bb.read32();
-            let value22 = {};
-            for (let i5 = 0; i5 < count; i5++) {
-              value22[decodeUTF8(bb.read())] = visit();
-            }
-            return value22;
-          }
-          default:
-            throw new Error("Invalid packet");
-        }
-      };
-      let bb = new ByteBuffer(bytes);
-      let id2 = bb.read32();
-      let isRequest2 = (id2 & 1) === 0;
-      id2 >>>= 1;
-      let value2 = visit();
-      if (bb.ptr !== bytes.length) {
-        throw new Error("Invalid packet");
-      }
-      return { id: id2, isRequest: isRequest2, value: value2 };
-    }
-    var ByteBuffer = class {
-      constructor(buf = new Uint8Array(1024)) {
-        this.buf = buf;
-        this.len = 0;
-        this.ptr = 0;
-      }
-      _write(delta) {
-        if (this.len + delta > this.buf.length) {
-          let clone2 = new Uint8Array((this.len + delta) * 2);
-          clone2.set(this.buf);
-          this.buf = clone2;
-        }
-        this.len += delta;
-        return this.len - delta;
-      }
-      write8(value2) {
-        let offset2 = this._write(1);
-        this.buf[offset2] = value2;
-      }
-      write32(value2) {
-        let offset2 = this._write(4);
-        writeUInt32LE(this.buf, value2, offset2);
-      }
-      write(bytes) {
-        let offset2 = this._write(4 + bytes.length);
-        writeUInt32LE(this.buf, bytes.length, offset2);
-        this.buf.set(bytes, offset2 + 4);
-      }
-      _read(delta) {
-        if (this.ptr + delta > this.buf.length) {
-          throw new Error("Invalid packet");
-        }
-        this.ptr += delta;
-        return this.ptr - delta;
-      }
-      read8() {
-        return this.buf[this._read(1)];
-      }
-      read32() {
-        return readUInt32LE(this.buf, this._read(4));
-      }
-      read() {
-        let length = this.read32();
-        let bytes = new Uint8Array(length);
-        let ptr = this._read(bytes.length);
-        bytes.set(this.buf.subarray(ptr, ptr + length));
-        return bytes;
-      }
-    };
-    var encodeUTF8;
-    var decodeUTF8;
-    var encodeInvariant;
-    if (typeof TextEncoder !== "undefined" && typeof TextDecoder !== "undefined") {
-      let encoder = new TextEncoder();
-      let decoder2 = new TextDecoder();
-      encodeUTF8 = (text) => encoder.encode(text);
-      decodeUTF8 = (bytes) => decoder2.decode(bytes);
-      encodeInvariant = 'new TextEncoder().encode("")';
-    } else if (typeof Buffer !== "undefined") {
-      encodeUTF8 = (text) => Buffer.from(text);
-      decodeUTF8 = (bytes) => {
-        let { buffer, byteOffset, byteLength } = bytes;
-        return Buffer.from(buffer, byteOffset, byteLength).toString();
-      };
-      encodeInvariant = 'Buffer.from("")';
-    } else {
-      throw new Error("No UTF-8 codec found");
-    }
-    if (!(encodeUTF8("") instanceof Uint8Array))
-      throw new Error(`Invariant violation: "${encodeInvariant} instanceof Uint8Array" is incorrectly false
-
-This indicates that your JavaScript environment is broken. You cannot use
-esbuild in this environment because esbuild relies on this invariant. This
-is not a problem with esbuild. You need to fix your environment instead.
-`);
-    function readUInt32LE(buffer, offset2) {
-      return buffer[offset2++] | buffer[offset2++] << 8 | buffer[offset2++] << 16 | buffer[offset2++] << 24;
-    }
-    function writeUInt32LE(buffer, value2, offset2) {
-      buffer[offset2++] = value2;
-      buffer[offset2++] = value2 >> 8;
-      buffer[offset2++] = value2 >> 16;
-      buffer[offset2++] = value2 >> 24;
-    }
-    var quote = JSON.stringify;
-    var buildLogLevelDefault = "warning";
-    var transformLogLevelDefault = "silent";
-    function validateAndJoinStringArray(values, what) {
-      const toJoin = [];
-      for (const value2 of values) {
-        validateStringValue(value2, what);
-        if (value2.indexOf(",") >= 0) throw new Error(`Invalid ${what}: ${value2}`);
-        toJoin.push(value2);
-      }
-      return toJoin.join(",");
-    }
-    var canBeAnything = () => null;
-    var mustBeBoolean = (value2) => typeof value2 === "boolean" ? null : "a boolean";
-    var mustBeString = (value2) => typeof value2 === "string" ? null : "a string";
-    var mustBeRegExp = (value2) => value2 instanceof RegExp ? null : "a RegExp object";
-    var mustBeInteger = (value2) => typeof value2 === "number" && value2 === (value2 | 0) ? null : "an integer";
-    var mustBeValidPortNumber = (value2) => typeof value2 === "number" && value2 === (value2 | 0) && value2 >= 0 && value2 <= 65535 ? null : "a valid port number";
-    var mustBeFunction = (value2) => typeof value2 === "function" ? null : "a function";
-    var mustBeArray = (value2) => Array.isArray(value2) ? null : "an array";
-    var mustBeArrayOfStrings = (value2) => Array.isArray(value2) && value2.every((x4) => typeof x4 === "string") ? null : "an array of strings";
-    var mustBeObject = (value2) => typeof value2 === "object" && value2 !== null && !Array.isArray(value2) ? null : "an object";
-    var mustBeEntryPoints = (value2) => typeof value2 === "object" && value2 !== null ? null : "an array or an object";
-    var mustBeWebAssemblyModule = (value2) => value2 instanceof WebAssembly.Module ? null : "a WebAssembly.Module";
-    var mustBeObjectOrNull = (value2) => typeof value2 === "object" && !Array.isArray(value2) ? null : "an object or null";
-    var mustBeStringOrBoolean = (value2) => typeof value2 === "string" || typeof value2 === "boolean" ? null : "a string or a boolean";
-    var mustBeStringOrObject = (value2) => typeof value2 === "string" || typeof value2 === "object" && value2 !== null && !Array.isArray(value2) ? null : "a string or an object";
-    var mustBeStringOrArrayOfStrings = (value2) => typeof value2 === "string" || Array.isArray(value2) && value2.every((x4) => typeof x4 === "string") ? null : "a string or an array of strings";
-    var mustBeStringOrUint8Array = (value2) => typeof value2 === "string" || value2 instanceof Uint8Array ? null : "a string or a Uint8Array";
-    var mustBeStringOrURL = (value2) => typeof value2 === "string" || value2 instanceof URL ? null : "a string or a URL";
-    function getFlag(object2, keys, key, mustBeFn) {
-      let value2 = object2[key];
-      keys[key + ""] = true;
-      if (value2 === void 0) return void 0;
-      let mustBe = mustBeFn(value2);
-      if (mustBe !== null) throw new Error(`${quote(key)} must be ${mustBe}`);
-      return value2;
-    }
-    function checkForInvalidFlags(object2, keys, where) {
-      for (let key in object2) {
-        if (!(key in keys)) {
-          throw new Error(`Invalid option ${where}: ${quote(key)}`);
-        }
-      }
-    }
-    function validateInitializeOptions(options) {
-      let keys = /* @__PURE__ */ Object.create(null);
-      let wasmURL = getFlag(options, keys, "wasmURL", mustBeStringOrURL);
-      let wasmModule = getFlag(options, keys, "wasmModule", mustBeWebAssemblyModule);
-      let worker = getFlag(options, keys, "worker", mustBeBoolean);
-      checkForInvalidFlags(options, keys, "in initialize() call");
-      return {
-        wasmURL,
-        wasmModule,
-        worker
-      };
-    }
-    function validateMangleCache(mangleCache) {
-      let validated;
-      if (mangleCache !== void 0) {
-        validated = /* @__PURE__ */ Object.create(null);
-        for (let key in mangleCache) {
-          let value2 = mangleCache[key];
-          if (typeof value2 === "string" || value2 === false) {
-            validated[key] = value2;
-          } else {
-            throw new Error(`Expected ${quote(key)} in mangle cache to map to either a string or false`);
-          }
-        }
-      }
-      return validated;
-    }
-    function pushLogFlags(flags, options, keys, isTTY2, logLevelDefault) {
-      let color = getFlag(options, keys, "color", mustBeBoolean);
-      let logLevel = getFlag(options, keys, "logLevel", mustBeString);
-      let logLimit = getFlag(options, keys, "logLimit", mustBeInteger);
-      if (color !== void 0) flags.push(`--color=${color}`);
-      else if (isTTY2) flags.push(`--color=true`);
-      flags.push(`--log-level=${logLevel || logLevelDefault}`);
-      flags.push(`--log-limit=${logLimit || 0}`);
-    }
-    function validateStringValue(value2, what, key) {
-      if (typeof value2 !== "string") {
-        throw new Error(`Expected value for ${what}${key !== void 0 ? " " + quote(key) : ""} to be a string, got ${typeof value2} instead`);
-      }
-      return value2;
-    }
-    function pushCommonFlags(flags, options, keys) {
-      let legalComments = getFlag(options, keys, "legalComments", mustBeString);
-      let sourceRoot = getFlag(options, keys, "sourceRoot", mustBeString);
-      let sourcesContent = getFlag(options, keys, "sourcesContent", mustBeBoolean);
-      let target = getFlag(options, keys, "target", mustBeStringOrArrayOfStrings);
-      let format2 = getFlag(options, keys, "format", mustBeString);
-      let globalName = getFlag(options, keys, "globalName", mustBeString);
-      let mangleProps = getFlag(options, keys, "mangleProps", mustBeRegExp);
-      let reserveProps = getFlag(options, keys, "reserveProps", mustBeRegExp);
-      let mangleQuoted = getFlag(options, keys, "mangleQuoted", mustBeBoolean);
-      let minify2 = getFlag(options, keys, "minify", mustBeBoolean);
-      let minifySyntax = getFlag(options, keys, "minifySyntax", mustBeBoolean);
-      let minifyWhitespace = getFlag(options, keys, "minifyWhitespace", mustBeBoolean);
-      let minifyIdentifiers = getFlag(options, keys, "minifyIdentifiers", mustBeBoolean);
-      let lineLimit = getFlag(options, keys, "lineLimit", mustBeInteger);
-      let drop = getFlag(options, keys, "drop", mustBeArrayOfStrings);
-      let dropLabels = getFlag(options, keys, "dropLabels", mustBeArrayOfStrings);
-      let charset = getFlag(options, keys, "charset", mustBeString);
-      let treeShaking = getFlag(options, keys, "treeShaking", mustBeBoolean);
-      let ignoreAnnotations = getFlag(options, keys, "ignoreAnnotations", mustBeBoolean);
-      let jsx = getFlag(options, keys, "jsx", mustBeString);
-      let jsxFactory = getFlag(options, keys, "jsxFactory", mustBeString);
-      let jsxFragment = getFlag(options, keys, "jsxFragment", mustBeString);
-      let jsxImportSource = getFlag(options, keys, "jsxImportSource", mustBeString);
-      let jsxDev = getFlag(options, keys, "jsxDev", mustBeBoolean);
-      let jsxSideEffects = getFlag(options, keys, "jsxSideEffects", mustBeBoolean);
-      let define2 = getFlag(options, keys, "define", mustBeObject);
-      let logOverride = getFlag(options, keys, "logOverride", mustBeObject);
-      let supported = getFlag(options, keys, "supported", mustBeObject);
-      let pure = getFlag(options, keys, "pure", mustBeArrayOfStrings);
-      let keepNames = getFlag(options, keys, "keepNames", mustBeBoolean);
-      let platform3 = getFlag(options, keys, "platform", mustBeString);
-      let tsconfigRaw = getFlag(options, keys, "tsconfigRaw", mustBeStringOrObject);
-      let absPaths = getFlag(options, keys, "absPaths", mustBeArrayOfStrings);
-      if (legalComments) flags.push(`--legal-comments=${legalComments}`);
-      if (sourceRoot !== void 0) flags.push(`--source-root=${sourceRoot}`);
-      if (sourcesContent !== void 0) flags.push(`--sources-content=${sourcesContent}`);
-      if (target) flags.push(`--target=${validateAndJoinStringArray(Array.isArray(target) ? target : [target], "target")}`);
-      if (format2) flags.push(`--format=${format2}`);
-      if (globalName) flags.push(`--global-name=${globalName}`);
-      if (platform3) flags.push(`--platform=${platform3}`);
-      if (tsconfigRaw) flags.push(`--tsconfig-raw=${typeof tsconfigRaw === "string" ? tsconfigRaw : JSON.stringify(tsconfigRaw)}`);
-      if (minify2) flags.push("--minify");
-      if (minifySyntax) flags.push("--minify-syntax");
-      if (minifyWhitespace) flags.push("--minify-whitespace");
-      if (minifyIdentifiers) flags.push("--minify-identifiers");
-      if (lineLimit) flags.push(`--line-limit=${lineLimit}`);
-      if (charset) flags.push(`--charset=${charset}`);
-      if (treeShaking !== void 0) flags.push(`--tree-shaking=${treeShaking}`);
-      if (ignoreAnnotations) flags.push(`--ignore-annotations`);
-      if (drop) for (let what of drop) flags.push(`--drop:${validateStringValue(what, "drop")}`);
-      if (dropLabels) flags.push(`--drop-labels=${validateAndJoinStringArray(dropLabels, "drop label")}`);
-      if (absPaths) flags.push(`--abs-paths=${validateAndJoinStringArray(absPaths, "abs paths")}`);
-      if (mangleProps) flags.push(`--mangle-props=${jsRegExpToGoRegExp(mangleProps)}`);
-      if (reserveProps) flags.push(`--reserve-props=${jsRegExpToGoRegExp(reserveProps)}`);
-      if (mangleQuoted !== void 0) flags.push(`--mangle-quoted=${mangleQuoted}`);
-      if (jsx) flags.push(`--jsx=${jsx}`);
-      if (jsxFactory) flags.push(`--jsx-factory=${jsxFactory}`);
-      if (jsxFragment) flags.push(`--jsx-fragment=${jsxFragment}`);
-      if (jsxImportSource) flags.push(`--jsx-import-source=${jsxImportSource}`);
-      if (jsxDev) flags.push(`--jsx-dev`);
-      if (jsxSideEffects) flags.push(`--jsx-side-effects`);
-      if (define2) {
-        for (let key in define2) {
-          if (key.indexOf("=") >= 0) throw new Error(`Invalid define: ${key}`);
-          flags.push(`--define:${key}=${validateStringValue(define2[key], "define", key)}`);
-        }
-      }
-      if (logOverride) {
-        for (let key in logOverride) {
-          if (key.indexOf("=") >= 0) throw new Error(`Invalid log override: ${key}`);
-          flags.push(`--log-override:${key}=${validateStringValue(logOverride[key], "log override", key)}`);
-        }
-      }
-      if (supported) {
-        for (let key in supported) {
-          if (key.indexOf("=") >= 0) throw new Error(`Invalid supported: ${key}`);
-          const value2 = supported[key];
-          if (typeof value2 !== "boolean") throw new Error(`Expected value for supported ${quote(key)} to be a boolean, got ${typeof value2} instead`);
-          flags.push(`--supported:${key}=${value2}`);
-        }
-      }
-      if (pure) for (let fn3 of pure) flags.push(`--pure:${validateStringValue(fn3, "pure")}`);
-      if (keepNames) flags.push(`--keep-names`);
-    }
-    function flagsForBuildOptions(callName, options, isTTY2, logLevelDefault, writeDefault) {
-      var _a22;
-      let flags = [];
-      let entries = [];
-      let keys = /* @__PURE__ */ Object.create(null);
-      let stdinContents = null;
-      let stdinResolveDir = null;
-      pushLogFlags(flags, options, keys, isTTY2, logLevelDefault);
-      pushCommonFlags(flags, options, keys);
-      let sourcemap = getFlag(options, keys, "sourcemap", mustBeStringOrBoolean);
-      let bundle2 = getFlag(options, keys, "bundle", mustBeBoolean);
-      let splitting = getFlag(options, keys, "splitting", mustBeBoolean);
-      let preserveSymlinks = getFlag(options, keys, "preserveSymlinks", mustBeBoolean);
-      let metafile = getFlag(options, keys, "metafile", mustBeBoolean);
-      let outfile = getFlag(options, keys, "outfile", mustBeString);
-      let outdir = getFlag(options, keys, "outdir", mustBeString);
-      let outbase = getFlag(options, keys, "outbase", mustBeString);
-      let tsconfig = getFlag(options, keys, "tsconfig", mustBeString);
-      let resolveExtensions = getFlag(options, keys, "resolveExtensions", mustBeArrayOfStrings);
-      let nodePathsInput = getFlag(options, keys, "nodePaths", mustBeArrayOfStrings);
-      let mainFields = getFlag(options, keys, "mainFields", mustBeArrayOfStrings);
-      let conditions = getFlag(options, keys, "conditions", mustBeArrayOfStrings);
-      let external = getFlag(options, keys, "external", mustBeArrayOfStrings);
-      let packages = getFlag(options, keys, "packages", mustBeString);
-      let alias2 = getFlag(options, keys, "alias", mustBeObject);
-      let loader = getFlag(options, keys, "loader", mustBeObject);
-      let outExtension = getFlag(options, keys, "outExtension", mustBeObject);
-      let publicPath = getFlag(options, keys, "publicPath", mustBeString);
-      let entryNames = getFlag(options, keys, "entryNames", mustBeString);
-      let chunkNames = getFlag(options, keys, "chunkNames", mustBeString);
-      let assetNames = getFlag(options, keys, "assetNames", mustBeString);
-      let inject = getFlag(options, keys, "inject", mustBeArrayOfStrings);
-      let banner = getFlag(options, keys, "banner", mustBeObject);
-      let footer = getFlag(options, keys, "footer", mustBeObject);
-      let entryPoints = getFlag(options, keys, "entryPoints", mustBeEntryPoints);
-      let absWorkingDir = getFlag(options, keys, "absWorkingDir", mustBeString);
-      let stdin2 = getFlag(options, keys, "stdin", mustBeObject);
-      let write = (_a22 = getFlag(options, keys, "write", mustBeBoolean)) != null ? _a22 : writeDefault;
-      let allowOverwrite = getFlag(options, keys, "allowOverwrite", mustBeBoolean);
-      let mangleCache = getFlag(options, keys, "mangleCache", mustBeObject);
-      keys.plugins = true;
-      checkForInvalidFlags(options, keys, `in ${callName}() call`);
-      if (sourcemap) flags.push(`--sourcemap${sourcemap === true ? "" : `=${sourcemap}`}`);
-      if (bundle2) flags.push("--bundle");
-      if (allowOverwrite) flags.push("--allow-overwrite");
-      if (splitting) flags.push("--splitting");
-      if (preserveSymlinks) flags.push("--preserve-symlinks");
-      if (metafile) flags.push(`--metafile`);
-      if (outfile) flags.push(`--outfile=${outfile}`);
-      if (outdir) flags.push(`--outdir=${outdir}`);
-      if (outbase) flags.push(`--outbase=${outbase}`);
-      if (tsconfig) flags.push(`--tsconfig=${tsconfig}`);
-      if (packages) flags.push(`--packages=${packages}`);
-      if (resolveExtensions) flags.push(`--resolve-extensions=${validateAndJoinStringArray(resolveExtensions, "resolve extension")}`);
-      if (publicPath) flags.push(`--public-path=${publicPath}`);
-      if (entryNames) flags.push(`--entry-names=${entryNames}`);
-      if (chunkNames) flags.push(`--chunk-names=${chunkNames}`);
-      if (assetNames) flags.push(`--asset-names=${assetNames}`);
-      if (mainFields) flags.push(`--main-fields=${validateAndJoinStringArray(mainFields, "main field")}`);
-      if (conditions) flags.push(`--conditions=${validateAndJoinStringArray(conditions, "condition")}`);
-      if (external) for (let name of external) flags.push(`--external:${validateStringValue(name, "external")}`);
-      if (alias2) {
-        for (let old in alias2) {
-          if (old.indexOf("=") >= 0) throw new Error(`Invalid package name in alias: ${old}`);
-          flags.push(`--alias:${old}=${validateStringValue(alias2[old], "alias", old)}`);
-        }
-      }
-      if (banner) {
-        for (let type in banner) {
-          if (type.indexOf("=") >= 0) throw new Error(`Invalid banner file type: ${type}`);
-          flags.push(`--banner:${type}=${validateStringValue(banner[type], "banner", type)}`);
-        }
-      }
-      if (footer) {
-        for (let type in footer) {
-          if (type.indexOf("=") >= 0) throw new Error(`Invalid footer file type: ${type}`);
-          flags.push(`--footer:${type}=${validateStringValue(footer[type], "footer", type)}`);
-        }
-      }
-      if (inject) for (let path32 of inject) flags.push(`--inject:${validateStringValue(path32, "inject")}`);
-      if (loader) {
-        for (let ext in loader) {
-          if (ext.indexOf("=") >= 0) throw new Error(`Invalid loader extension: ${ext}`);
-          flags.push(`--loader:${ext}=${validateStringValue(loader[ext], "loader", ext)}`);
-        }
-      }
-      if (outExtension) {
-        for (let ext in outExtension) {
-          if (ext.indexOf("=") >= 0) throw new Error(`Invalid out extension: ${ext}`);
-          flags.push(`--out-extension:${ext}=${validateStringValue(outExtension[ext], "out extension", ext)}`);
-        }
-      }
-      if (entryPoints) {
-        if (Array.isArray(entryPoints)) {
-          for (let i5 = 0, n6 = entryPoints.length; i5 < n6; i5++) {
-            let entryPoint = entryPoints[i5];
-            if (typeof entryPoint === "object" && entryPoint !== null) {
-              let entryPointKeys = /* @__PURE__ */ Object.create(null);
-              let input = getFlag(entryPoint, entryPointKeys, "in", mustBeString);
-              let output = getFlag(entryPoint, entryPointKeys, "out", mustBeString);
-              checkForInvalidFlags(entryPoint, entryPointKeys, "in entry point at index " + i5);
-              if (input === void 0) throw new Error('Missing property "in" for entry point at index ' + i5);
-              if (output === void 0) throw new Error('Missing property "out" for entry point at index ' + i5);
-              entries.push([output, input]);
-            } else {
-              entries.push(["", validateStringValue(entryPoint, "entry point at index " + i5)]);
-            }
-          }
-        } else {
-          for (let key in entryPoints) {
-            entries.push([key, validateStringValue(entryPoints[key], "entry point", key)]);
-          }
-        }
-      }
-      if (stdin2) {
-        let stdinKeys = /* @__PURE__ */ Object.create(null);
-        let contents = getFlag(stdin2, stdinKeys, "contents", mustBeStringOrUint8Array);
-        let resolveDir = getFlag(stdin2, stdinKeys, "resolveDir", mustBeString);
-        let sourcefile = getFlag(stdin2, stdinKeys, "sourcefile", mustBeString);
-        let loader2 = getFlag(stdin2, stdinKeys, "loader", mustBeString);
-        checkForInvalidFlags(stdin2, stdinKeys, 'in "stdin" object');
-        if (sourcefile) flags.push(`--sourcefile=${sourcefile}`);
-        if (loader2) flags.push(`--loader=${loader2}`);
-        if (resolveDir) stdinResolveDir = resolveDir;
-        if (typeof contents === "string") stdinContents = encodeUTF8(contents);
-        else if (contents instanceof Uint8Array) stdinContents = contents;
-      }
-      let nodePaths = [];
-      if (nodePathsInput) {
-        for (let value2 of nodePathsInput) {
-          value2 += "";
-          nodePaths.push(value2);
-        }
-      }
-      return {
-        entries,
-        flags,
-        write,
-        stdinContents,
-        stdinResolveDir,
-        absWorkingDir,
-        nodePaths,
-        mangleCache: validateMangleCache(mangleCache)
-      };
-    }
-    function flagsForTransformOptions(callName, options, isTTY2, logLevelDefault) {
-      let flags = [];
-      let keys = /* @__PURE__ */ Object.create(null);
-      pushLogFlags(flags, options, keys, isTTY2, logLevelDefault);
-      pushCommonFlags(flags, options, keys);
-      let sourcemap = getFlag(options, keys, "sourcemap", mustBeStringOrBoolean);
-      let sourcefile = getFlag(options, keys, "sourcefile", mustBeString);
-      let loader = getFlag(options, keys, "loader", mustBeString);
-      let banner = getFlag(options, keys, "banner", mustBeString);
-      let footer = getFlag(options, keys, "footer", mustBeString);
-      let mangleCache = getFlag(options, keys, "mangleCache", mustBeObject);
-      checkForInvalidFlags(options, keys, `in ${callName}() call`);
-      if (sourcemap) flags.push(`--sourcemap=${sourcemap === true ? "external" : sourcemap}`);
-      if (sourcefile) flags.push(`--sourcefile=${sourcefile}`);
-      if (loader) flags.push(`--loader=${loader}`);
-      if (banner) flags.push(`--banner=${banner}`);
-      if (footer) flags.push(`--footer=${footer}`);
-      return {
-        flags,
-        mangleCache: validateMangleCache(mangleCache)
-      };
-    }
-    function createChannel(streamIn) {
-      const requestCallbacksByKey = {};
-      const closeData = { didClose: false, reason: "" };
-      let responseCallbacks = {};
-      let nextRequestID = 0;
-      let nextBuildKey = 0;
-      let stdout2 = new Uint8Array(16 * 1024);
-      let stdoutUsed = 0;
-      let readFromStdout = (chunk) => {
-        let limit = stdoutUsed + chunk.length;
-        if (limit > stdout2.length) {
-          let swap = new Uint8Array(limit * 2);
-          swap.set(stdout2);
-          stdout2 = swap;
-        }
-        stdout2.set(chunk, stdoutUsed);
-        stdoutUsed += chunk.length;
-        let offset2 = 0;
-        while (offset2 + 4 <= stdoutUsed) {
-          let length = readUInt32LE(stdout2, offset2);
-          if (offset2 + 4 + length > stdoutUsed) {
-            break;
-          }
-          offset2 += 4;
-          handleIncomingPacket(stdout2.subarray(offset2, offset2 + length));
-          offset2 += length;
-        }
-        if (offset2 > 0) {
-          stdout2.copyWithin(0, offset2, stdoutUsed);
-          stdoutUsed -= offset2;
-        }
-      };
-      let afterClose = (error3) => {
-        closeData.didClose = true;
-        if (error3) closeData.reason = ": " + (error3.message || error3);
-        const text = "The service was stopped" + closeData.reason;
-        for (let id2 in responseCallbacks) {
-          responseCallbacks[id2](text, null);
-        }
-        responseCallbacks = {};
-      };
-      let sendRequest = (refs, value2, callback2) => {
-        if (closeData.didClose) return callback2("The service is no longer running" + closeData.reason, null);
-        let id2 = nextRequestID++;
-        responseCallbacks[id2] = (error3, response) => {
-          try {
-            callback2(error3, response);
-          } finally {
-            if (refs) refs.unref();
-          }
-        };
-        if (refs) refs.ref();
-        streamIn.writeToStdin(encodePacket({ id: id2, isRequest: true, value: value2 }));
-      };
-      let sendResponse = (id2, value2) => {
-        if (closeData.didClose) throw new Error("The service is no longer running" + closeData.reason);
-        streamIn.writeToStdin(encodePacket({ id: id2, isRequest: false, value: value2 }));
-      };
-      let handleRequest = async (id2, request) => {
-        try {
-          if (request.command === "ping") {
-            sendResponse(id2, {});
-            return;
-          }
-          if (typeof request.key === "number") {
-            const requestCallbacks = requestCallbacksByKey[request.key];
-            if (!requestCallbacks) {
-              return;
-            }
-            const callback2 = requestCallbacks[request.command];
-            if (callback2) {
-              await callback2(id2, request);
-              return;
-            }
-          }
-          throw new Error(`Invalid command: ` + request.command);
-        } catch (e5) {
-          const errors = [extractErrorMessageV8(e5, streamIn, null, void 0, "")];
-          try {
-            sendResponse(id2, { errors });
-          } catch {
-          }
-        }
-      };
-      let isFirstPacket = true;
-      let handleIncomingPacket = (bytes) => {
-        if (isFirstPacket) {
-          isFirstPacket = false;
-          let binaryVersion = String.fromCharCode(...bytes);
-          if (binaryVersion !== "0.25.12") {
-            throw new Error(`Cannot start service: Host version "${"0.25.12"}" does not match binary version ${quote(binaryVersion)}`);
-          }
-          return;
-        }
-        let packet = decodePacket(bytes);
-        if (packet.isRequest) {
-          handleRequest(packet.id, packet.value);
-        } else {
-          let callback2 = responseCallbacks[packet.id];
-          delete responseCallbacks[packet.id];
-          if (packet.value.error) callback2(packet.value.error, {});
-          else callback2(null, packet.value);
-        }
-      };
-      let buildOrContext = ({ callName, refs, options, isTTY: isTTY2, defaultWD: defaultWD2, callback: callback2 }) => {
-        let refCount = 0;
-        const buildKey = nextBuildKey++;
-        const requestCallbacks = {};
-        const buildRefs = {
-          ref() {
-            if (++refCount === 1) {
-              if (refs) refs.ref();
-            }
-          },
-          unref() {
-            if (--refCount === 0) {
-              delete requestCallbacksByKey[buildKey];
-              if (refs) refs.unref();
-            }
-          }
-        };
-        requestCallbacksByKey[buildKey] = requestCallbacks;
-        buildRefs.ref();
-        buildOrContextImpl(
-          callName,
-          buildKey,
-          sendRequest,
-          sendResponse,
-          buildRefs,
-          streamIn,
-          requestCallbacks,
-          options,
-          isTTY2,
-          defaultWD2,
-          (err2, res) => {
-            try {
-              callback2(err2, res);
-            } finally {
-              buildRefs.unref();
-            }
-          }
-        );
-      };
-      let transform22 = ({ callName, refs, input, options, isTTY: isTTY2, fs: fs32, callback: callback2 }) => {
-        const details = createObjectStash();
-        let start = (inputPath) => {
-          try {
-            if (typeof input !== "string" && !(input instanceof Uint8Array))
-              throw new Error('The input to "transform" must be a string or a Uint8Array');
-            let {
-              flags,
-              mangleCache
-            } = flagsForTransformOptions(callName, options, isTTY2, transformLogLevelDefault);
-            let request = {
-              command: "transform",
-              flags,
-              inputFS: inputPath !== null,
-              input: inputPath !== null ? encodeUTF8(inputPath) : typeof input === "string" ? encodeUTF8(input) : input
-            };
-            if (mangleCache) request.mangleCache = mangleCache;
-            sendRequest(refs, request, (error3, response) => {
-              if (error3) return callback2(new Error(error3), null);
-              let errors = replaceDetailsInMessages(response.errors, details);
-              let warnings = replaceDetailsInMessages(response.warnings, details);
-              let outstanding = 1;
-              let next = () => {
-                if (--outstanding === 0) {
-                  let result = {
-                    warnings,
-                    code: response.code,
-                    map: response.map,
-                    mangleCache: void 0,
-                    legalComments: void 0
-                  };
-                  if ("legalComments" in response) result.legalComments = response == null ? void 0 : response.legalComments;
-                  if (response.mangleCache) result.mangleCache = response == null ? void 0 : response.mangleCache;
-                  callback2(null, result);
-                }
-              };
-              if (errors.length > 0) return callback2(failureErrorWithLog("Transform failed", errors, warnings), null);
-              if (response.codeFS) {
-                outstanding++;
-                fs32.readFile(response.code, (err2, contents) => {
-                  if (err2 !== null) {
-                    callback2(err2, null);
-                  } else {
-                    response.code = contents;
-                    next();
-                  }
-                });
-              }
-              if (response.mapFS) {
-                outstanding++;
-                fs32.readFile(response.map, (err2, contents) => {
-                  if (err2 !== null) {
-                    callback2(err2, null);
-                  } else {
-                    response.map = contents;
-                    next();
-                  }
-                });
-              }
-              next();
-            });
-          } catch (e5) {
-            let flags = [];
-            try {
-              pushLogFlags(flags, options, {}, isTTY2, transformLogLevelDefault);
-            } catch {
-            }
-            const error3 = extractErrorMessageV8(e5, streamIn, details, void 0, "");
-            sendRequest(refs, { command: "error", flags, error: error3 }, () => {
-              error3.detail = details.load(error3.detail);
-              callback2(failureErrorWithLog("Transform failed", [error3], []), null);
-            });
-          }
-        };
-        if ((typeof input === "string" || input instanceof Uint8Array) && input.length > 1024 * 1024) {
-          let next = start;
-          start = () => fs32.writeFile(input, next);
-        }
-        start(null);
-      };
-      let formatMessages2 = ({ callName, refs, messages: messages2, options, callback: callback2 }) => {
-        if (!options) throw new Error(`Missing second argument in ${callName}() call`);
-        let keys = {};
-        let kind = getFlag(options, keys, "kind", mustBeString);
-        let color = getFlag(options, keys, "color", mustBeBoolean);
-        let terminalWidth = getFlag(options, keys, "terminalWidth", mustBeInteger);
-        checkForInvalidFlags(options, keys, `in ${callName}() call`);
-        if (kind === void 0) throw new Error(`Missing "kind" in ${callName}() call`);
-        if (kind !== "error" && kind !== "warning") throw new Error(`Expected "kind" to be "error" or "warning" in ${callName}() call`);
-        let request = {
-          command: "format-msgs",
-          messages: sanitizeMessages(messages2, "messages", null, "", terminalWidth),
-          isWarning: kind === "warning"
-        };
-        if (color !== void 0) request.color = color;
-        if (terminalWidth !== void 0) request.terminalWidth = terminalWidth;
-        sendRequest(refs, request, (error3, response) => {
-          if (error3) return callback2(new Error(error3), null);
-          callback2(null, response.messages);
-        });
-      };
-      let analyzeMetafile2 = ({ callName, refs, metafile, options, callback: callback2 }) => {
-        if (options === void 0) options = {};
-        let keys = {};
-        let color = getFlag(options, keys, "color", mustBeBoolean);
-        let verbose = getFlag(options, keys, "verbose", mustBeBoolean);
-        checkForInvalidFlags(options, keys, `in ${callName}() call`);
-        let request = {
-          command: "analyze-metafile",
-          metafile
-        };
-        if (color !== void 0) request.color = color;
-        if (verbose !== void 0) request.verbose = verbose;
-        sendRequest(refs, request, (error3, response) => {
-          if (error3) return callback2(new Error(error3), null);
-          callback2(null, response.result);
-        });
-      };
-      return {
-        readFromStdout,
-        afterClose,
-        service: {
-          buildOrContext,
-          transform: transform22,
-          formatMessages: formatMessages2,
-          analyzeMetafile: analyzeMetafile2
-        }
-      };
-    }
-    function buildOrContextImpl(callName, buildKey, sendRequest, sendResponse, refs, streamIn, requestCallbacks, options, isTTY2, defaultWD2, callback2) {
-      const details = createObjectStash();
-      const isContext = callName === "context";
-      const handleError = (e5, pluginName) => {
-        const flags = [];
-        try {
-          pushLogFlags(flags, options, {}, isTTY2, buildLogLevelDefault);
-        } catch {
-        }
-        const message = extractErrorMessageV8(e5, streamIn, details, void 0, pluginName);
-        sendRequest(refs, { command: "error", flags, error: message }, () => {
-          message.detail = details.load(message.detail);
-          callback2(failureErrorWithLog(isContext ? "Context failed" : "Build failed", [message], []), null);
-        });
-      };
-      let plugins;
-      if (typeof options === "object") {
-        const value2 = options.plugins;
-        if (value2 !== void 0) {
-          if (!Array.isArray(value2)) return handleError(new Error(`"plugins" must be an array`), "");
-          plugins = value2;
-        }
-      }
-      if (plugins && plugins.length > 0) {
-        if (streamIn.isSync) return handleError(new Error("Cannot use plugins in synchronous API calls"), "");
-        handlePlugins(
-          buildKey,
-          sendRequest,
-          sendResponse,
-          refs,
-          streamIn,
-          requestCallbacks,
-          options,
-          plugins,
-          details
-        ).then(
-          (result) => {
-            if (!result.ok) return handleError(result.error, result.pluginName);
-            try {
-              buildOrContextContinue(result.requestPlugins, result.runOnEndCallbacks, result.scheduleOnDisposeCallbacks);
-            } catch (e5) {
-              handleError(e5, "");
-            }
-          },
-          (e5) => handleError(e5, "")
-        );
-        return;
-      }
-      try {
-        buildOrContextContinue(null, (result, done) => done([], []), () => {
-        });
-      } catch (e5) {
-        handleError(e5, "");
-      }
-      function buildOrContextContinue(requestPlugins, runOnEndCallbacks, scheduleOnDisposeCallbacks) {
-        const writeDefault = streamIn.hasFS;
-        const {
-          entries,
-          flags,
-          write,
-          stdinContents,
-          stdinResolveDir,
-          absWorkingDir,
-          nodePaths,
-          mangleCache
-        } = flagsForBuildOptions(callName, options, isTTY2, buildLogLevelDefault, writeDefault);
-        if (write && !streamIn.hasFS) throw new Error(`The "write" option is unavailable in this environment`);
-        const request = {
-          command: "build",
-          key: buildKey,
-          entries,
-          flags,
-          write,
-          stdinContents,
-          stdinResolveDir,
-          absWorkingDir: absWorkingDir || defaultWD2,
-          nodePaths,
-          context: isContext
-        };
-        if (requestPlugins) request.plugins = requestPlugins;
-        if (mangleCache) request.mangleCache = mangleCache;
-        const buildResponseToResult = (response, callback22) => {
-          const result = {
-            errors: replaceDetailsInMessages(response.errors, details),
-            warnings: replaceDetailsInMessages(response.warnings, details),
-            outputFiles: void 0,
-            metafile: void 0,
-            mangleCache: void 0
-          };
-          const originalErrors = result.errors.slice();
-          const originalWarnings = result.warnings.slice();
-          if (response.outputFiles) result.outputFiles = response.outputFiles.map(convertOutputFiles);
-          if (response.metafile) result.metafile = JSON.parse(response.metafile);
-          if (response.mangleCache) result.mangleCache = response.mangleCache;
-          if (response.writeToStdout !== void 0) console.log(decodeUTF8(response.writeToStdout).replace(/\n$/, ""));
-          runOnEndCallbacks(result, (onEndErrors, onEndWarnings) => {
-            if (originalErrors.length > 0 || onEndErrors.length > 0) {
-              const error3 = failureErrorWithLog("Build failed", originalErrors.concat(onEndErrors), originalWarnings.concat(onEndWarnings));
-              return callback22(error3, null, onEndErrors, onEndWarnings);
-            }
-            callback22(null, result, onEndErrors, onEndWarnings);
-          });
-        };
-        let latestResultPromise;
-        let provideLatestResult;
-        if (isContext)
-          requestCallbacks["on-end"] = (id2, request2) => new Promise((resolve5) => {
-            buildResponseToResult(request2, (err2, result, onEndErrors, onEndWarnings) => {
-              const response = {
-                errors: onEndErrors,
-                warnings: onEndWarnings
-              };
-              if (provideLatestResult) provideLatestResult(err2, result);
-              latestResultPromise = void 0;
-              provideLatestResult = void 0;
-              sendResponse(id2, response);
-              resolve5();
-            });
-          });
-        sendRequest(refs, request, (error3, response) => {
-          if (error3) return callback2(new Error(error3), null);
-          if (!isContext) {
-            return buildResponseToResult(response, (err2, res) => {
-              scheduleOnDisposeCallbacks();
-              return callback2(err2, res);
-            });
-          }
-          if (response.errors.length > 0) {
-            return callback2(failureErrorWithLog("Context failed", response.errors, response.warnings), null);
-          }
-          let didDispose = false;
-          const result = {
-            rebuild: () => {
-              if (!latestResultPromise) latestResultPromise = new Promise((resolve5, reject) => {
-                let settlePromise;
-                provideLatestResult = (err2, result2) => {
-                  if (!settlePromise) settlePromise = () => err2 ? reject(err2) : resolve5(result2);
-                };
-                const triggerAnotherBuild = () => {
-                  const request2 = {
-                    command: "rebuild",
-                    key: buildKey
-                  };
-                  sendRequest(refs, request2, (error22, response2) => {
-                    if (error22) {
-                      reject(new Error(error22));
-                    } else if (settlePromise) {
-                      settlePromise();
-                    } else {
-                      triggerAnotherBuild();
-                    }
-                  });
-                };
-                triggerAnotherBuild();
-              });
-              return latestResultPromise;
-            },
-            watch: (options2 = {}) => new Promise((resolve5, reject) => {
-              if (!streamIn.hasFS) throw new Error(`Cannot use the "watch" API in this environment`);
-              const keys = {};
-              const delay2 = getFlag(options2, keys, "delay", mustBeInteger);
-              checkForInvalidFlags(options2, keys, `in watch() call`);
-              const request2 = {
-                command: "watch",
-                key: buildKey
-              };
-              if (delay2) request2.delay = delay2;
-              sendRequest(refs, request2, (error22) => {
-                if (error22) reject(new Error(error22));
-                else resolve5(void 0);
-              });
-            }),
-            serve: (options2 = {}) => new Promise((resolve5, reject) => {
-              if (!streamIn.hasFS) throw new Error(`Cannot use the "serve" API in this environment`);
-              const keys = {};
-              const port = getFlag(options2, keys, "port", mustBeValidPortNumber);
-              const host = getFlag(options2, keys, "host", mustBeString);
-              const servedir = getFlag(options2, keys, "servedir", mustBeString);
-              const keyfile = getFlag(options2, keys, "keyfile", mustBeString);
-              const certfile = getFlag(options2, keys, "certfile", mustBeString);
-              const fallback = getFlag(options2, keys, "fallback", mustBeString);
-              const cors = getFlag(options2, keys, "cors", mustBeObject);
-              const onRequest = getFlag(options2, keys, "onRequest", mustBeFunction);
-              checkForInvalidFlags(options2, keys, `in serve() call`);
-              const request2 = {
-                command: "serve",
-                key: buildKey,
-                onRequest: !!onRequest
-              };
-              if (port !== void 0) request2.port = port;
-              if (host !== void 0) request2.host = host;
-              if (servedir !== void 0) request2.servedir = servedir;
-              if (keyfile !== void 0) request2.keyfile = keyfile;
-              if (certfile !== void 0) request2.certfile = certfile;
-              if (fallback !== void 0) request2.fallback = fallback;
-              if (cors) {
-                const corsKeys = {};
-                const origin = getFlag(cors, corsKeys, "origin", mustBeStringOrArrayOfStrings);
-                checkForInvalidFlags(cors, corsKeys, `on "cors" object`);
-                if (Array.isArray(origin)) request2.corsOrigin = origin;
-                else if (origin !== void 0) request2.corsOrigin = [origin];
-              }
-              sendRequest(refs, request2, (error22, response2) => {
-                if (error22) return reject(new Error(error22));
-                if (onRequest) {
-                  requestCallbacks["serve-request"] = (id2, request3) => {
-                    onRequest(request3.args);
-                    sendResponse(id2, {});
-                  };
-                }
-                resolve5(response2);
-              });
-            }),
-            cancel: () => new Promise((resolve5) => {
-              if (didDispose) return resolve5();
-              const request2 = {
-                command: "cancel",
-                key: buildKey
-              };
-              sendRequest(refs, request2, () => {
-                resolve5();
-              });
-            }),
-            dispose: () => new Promise((resolve5) => {
-              if (didDispose) return resolve5();
-              didDispose = true;
-              const request2 = {
-                command: "dispose",
-                key: buildKey
-              };
-              sendRequest(refs, request2, () => {
-                resolve5();
-                scheduleOnDisposeCallbacks();
-                refs.unref();
-              });
-            })
-          };
-          refs.ref();
-          callback2(null, result);
-        });
-      }
-    }
-    var handlePlugins = async (buildKey, sendRequest, sendResponse, refs, streamIn, requestCallbacks, initialOptions, plugins, details) => {
-      let onStartCallbacks = [];
-      let onEndCallbacks = [];
-      let onResolveCallbacks = {};
-      let onLoadCallbacks = {};
-      let onDisposeCallbacks = [];
-      let nextCallbackID = 0;
-      let i5 = 0;
-      let requestPlugins = [];
-      let isSetupDone = false;
-      plugins = [...plugins];
-      for (let item of plugins) {
-        let keys = {};
-        if (typeof item !== "object") throw new Error(`Plugin at index ${i5} must be an object`);
-        const name = getFlag(item, keys, "name", mustBeString);
-        if (typeof name !== "string" || name === "") throw new Error(`Plugin at index ${i5} is missing a name`);
-        try {
-          let setup2 = getFlag(item, keys, "setup", mustBeFunction);
-          if (typeof setup2 !== "function") throw new Error(`Plugin is missing a setup function`);
-          checkForInvalidFlags(item, keys, `on plugin ${quote(name)}`);
-          let plugin2 = {
-            name,
-            onStart: false,
-            onEnd: false,
-            onResolve: [],
-            onLoad: []
-          };
-          i5++;
-          let resolve5 = (path32, options = {}) => {
-            if (!isSetupDone) throw new Error('Cannot call "resolve" before plugin setup has completed');
-            if (typeof path32 !== "string") throw new Error(`The path to resolve must be a string`);
-            let keys2 = /* @__PURE__ */ Object.create(null);
-            let pluginName = getFlag(options, keys2, "pluginName", mustBeString);
-            let importer2 = getFlag(options, keys2, "importer", mustBeString);
-            let namespace = getFlag(options, keys2, "namespace", mustBeString);
-            let resolveDir = getFlag(options, keys2, "resolveDir", mustBeString);
-            let kind = getFlag(options, keys2, "kind", mustBeString);
-            let pluginData = getFlag(options, keys2, "pluginData", canBeAnything);
-            let importAttributes = getFlag(options, keys2, "with", mustBeObject);
-            checkForInvalidFlags(options, keys2, "in resolve() call");
-            return new Promise((resolve22, reject) => {
-              const request = {
-                command: "resolve",
-                path: path32,
-                key: buildKey,
-                pluginName: name
-              };
-              if (pluginName != null) request.pluginName = pluginName;
-              if (importer2 != null) request.importer = importer2;
-              if (namespace != null) request.namespace = namespace;
-              if (resolveDir != null) request.resolveDir = resolveDir;
-              if (kind != null) request.kind = kind;
-              else throw new Error(`Must specify "kind" when calling "resolve"`);
-              if (pluginData != null) request.pluginData = details.store(pluginData);
-              if (importAttributes != null) request.with = sanitizeStringMap(importAttributes, "with");
-              sendRequest(refs, request, (error3, response) => {
-                if (error3 !== null) reject(new Error(error3));
-                else resolve22({
-                  errors: replaceDetailsInMessages(response.errors, details),
-                  warnings: replaceDetailsInMessages(response.warnings, details),
-                  path: response.path,
-                  external: response.external,
-                  sideEffects: response.sideEffects,
-                  namespace: response.namespace,
-                  suffix: response.suffix,
-                  pluginData: details.load(response.pluginData)
-                });
-              });
-            });
-          };
-          let promise3 = setup2({
-            initialOptions,
-            resolve: resolve5,
-            onStart(callback2) {
-              let registeredText = `This error came from the "onStart" callback registered here:`;
-              let registeredNote = extractCallerV8(new Error(registeredText), streamIn, "onStart");
-              onStartCallbacks.push({ name, callback: callback2, note: registeredNote });
-              plugin2.onStart = true;
-            },
-            onEnd(callback2) {
-              let registeredText = `This error came from the "onEnd" callback registered here:`;
-              let registeredNote = extractCallerV8(new Error(registeredText), streamIn, "onEnd");
-              onEndCallbacks.push({ name, callback: callback2, note: registeredNote });
-              plugin2.onEnd = true;
-            },
-            onResolve(options, callback2) {
-              let registeredText = `This error came from the "onResolve" callback registered here:`;
-              let registeredNote = extractCallerV8(new Error(registeredText), streamIn, "onResolve");
-              let keys2 = {};
-              let filter2 = getFlag(options, keys2, "filter", mustBeRegExp);
-              let namespace = getFlag(options, keys2, "namespace", mustBeString);
-              checkForInvalidFlags(options, keys2, `in onResolve() call for plugin ${quote(name)}`);
-              if (filter2 == null) throw new Error(`onResolve() call is missing a filter`);
-              let id2 = nextCallbackID++;
-              onResolveCallbacks[id2] = { name, callback: callback2, note: registeredNote };
-              plugin2.onResolve.push({ id: id2, filter: jsRegExpToGoRegExp(filter2), namespace: namespace || "" });
-            },
-            onLoad(options, callback2) {
-              let registeredText = `This error came from the "onLoad" callback registered here:`;
-              let registeredNote = extractCallerV8(new Error(registeredText), streamIn, "onLoad");
-              let keys2 = {};
-              let filter2 = getFlag(options, keys2, "filter", mustBeRegExp);
-              let namespace = getFlag(options, keys2, "namespace", mustBeString);
-              checkForInvalidFlags(options, keys2, `in onLoad() call for plugin ${quote(name)}`);
-              if (filter2 == null) throw new Error(`onLoad() call is missing a filter`);
-              let id2 = nextCallbackID++;
-              onLoadCallbacks[id2] = { name, callback: callback2, note: registeredNote };
-              plugin2.onLoad.push({ id: id2, filter: jsRegExpToGoRegExp(filter2), namespace: namespace || "" });
-            },
-            onDispose(callback2) {
-              onDisposeCallbacks.push(callback2);
-            },
-            esbuild: streamIn.esbuild
-          });
-          if (promise3) await promise3;
-          requestPlugins.push(plugin2);
-        } catch (e5) {
-          return { ok: false, error: e5, pluginName: name };
-        }
-      }
-      requestCallbacks["on-start"] = async (id2, request) => {
-        details.clear();
-        let response = { errors: [], warnings: [] };
-        await Promise.all(onStartCallbacks.map(async ({ name, callback: callback2, note }) => {
-          try {
-            let result = await callback2();
-            if (result != null) {
-              if (typeof result !== "object") throw new Error(`Expected onStart() callback in plugin ${quote(name)} to return an object`);
-              let keys = {};
-              let errors = getFlag(result, keys, "errors", mustBeArray);
-              let warnings = getFlag(result, keys, "warnings", mustBeArray);
-              checkForInvalidFlags(result, keys, `from onStart() callback in plugin ${quote(name)}`);
-              if (errors != null) response.errors.push(...sanitizeMessages(errors, "errors", details, name, void 0));
-              if (warnings != null) response.warnings.push(...sanitizeMessages(warnings, "warnings", details, name, void 0));
-            }
-          } catch (e5) {
-            response.errors.push(extractErrorMessageV8(e5, streamIn, details, note && note(), name));
-          }
-        }));
-        sendResponse(id2, response);
-      };
-      requestCallbacks["on-resolve"] = async (id2, request) => {
-        let response = {}, name = "", callback2, note;
-        for (let id22 of request.ids) {
-          try {
-            ({ name, callback: callback2, note } = onResolveCallbacks[id22]);
-            let result = await callback2({
-              path: request.path,
-              importer: request.importer,
-              namespace: request.namespace,
-              resolveDir: request.resolveDir,
-              kind: request.kind,
-              pluginData: details.load(request.pluginData),
-              with: request.with
-            });
-            if (result != null) {
-              if (typeof result !== "object") throw new Error(`Expected onResolve() callback in plugin ${quote(name)} to return an object`);
-              let keys = {};
-              let pluginName = getFlag(result, keys, "pluginName", mustBeString);
-              let path32 = getFlag(result, keys, "path", mustBeString);
-              let namespace = getFlag(result, keys, "namespace", mustBeString);
-              let suffix = getFlag(result, keys, "suffix", mustBeString);
-              let external = getFlag(result, keys, "external", mustBeBoolean);
-              let sideEffects = getFlag(result, keys, "sideEffects", mustBeBoolean);
-              let pluginData = getFlag(result, keys, "pluginData", canBeAnything);
-              let errors = getFlag(result, keys, "errors", mustBeArray);
-              let warnings = getFlag(result, keys, "warnings", mustBeArray);
-              let watchFiles = getFlag(result, keys, "watchFiles", mustBeArrayOfStrings);
-              let watchDirs = getFlag(result, keys, "watchDirs", mustBeArrayOfStrings);
-              checkForInvalidFlags(result, keys, `from onResolve() callback in plugin ${quote(name)}`);
-              response.id = id22;
-              if (pluginName != null) response.pluginName = pluginName;
-              if (path32 != null) response.path = path32;
-              if (namespace != null) response.namespace = namespace;
-              if (suffix != null) response.suffix = suffix;
-              if (external != null) response.external = external;
-              if (sideEffects != null) response.sideEffects = sideEffects;
-              if (pluginData != null) response.pluginData = details.store(pluginData);
-              if (errors != null) response.errors = sanitizeMessages(errors, "errors", details, name, void 0);
-              if (warnings != null) response.warnings = sanitizeMessages(warnings, "warnings", details, name, void 0);
-              if (watchFiles != null) response.watchFiles = sanitizeStringArray(watchFiles, "watchFiles");
-              if (watchDirs != null) response.watchDirs = sanitizeStringArray(watchDirs, "watchDirs");
-              break;
-            }
-          } catch (e5) {
-            response = { id: id22, errors: [extractErrorMessageV8(e5, streamIn, details, note && note(), name)] };
-            break;
-          }
-        }
-        sendResponse(id2, response);
-      };
-      requestCallbacks["on-load"] = async (id2, request) => {
-        let response = {}, name = "", callback2, note;
-        for (let id22 of request.ids) {
-          try {
-            ({ name, callback: callback2, note } = onLoadCallbacks[id22]);
-            let result = await callback2({
-              path: request.path,
-              namespace: request.namespace,
-              suffix: request.suffix,
-              pluginData: details.load(request.pluginData),
-              with: request.with
-            });
-            if (result != null) {
-              if (typeof result !== "object") throw new Error(`Expected onLoad() callback in plugin ${quote(name)} to return an object`);
-              let keys = {};
-              let pluginName = getFlag(result, keys, "pluginName", mustBeString);
-              let contents = getFlag(result, keys, "contents", mustBeStringOrUint8Array);
-              let resolveDir = getFlag(result, keys, "resolveDir", mustBeString);
-              let pluginData = getFlag(result, keys, "pluginData", canBeAnything);
-              let loader = getFlag(result, keys, "loader", mustBeString);
-              let errors = getFlag(result, keys, "errors", mustBeArray);
-              let warnings = getFlag(result, keys, "warnings", mustBeArray);
-              let watchFiles = getFlag(result, keys, "watchFiles", mustBeArrayOfStrings);
-              let watchDirs = getFlag(result, keys, "watchDirs", mustBeArrayOfStrings);
-              checkForInvalidFlags(result, keys, `from onLoad() callback in plugin ${quote(name)}`);
-              response.id = id22;
-              if (pluginName != null) response.pluginName = pluginName;
-              if (contents instanceof Uint8Array) response.contents = contents;
-              else if (contents != null) response.contents = encodeUTF8(contents);
-              if (resolveDir != null) response.resolveDir = resolveDir;
-              if (pluginData != null) response.pluginData = details.store(pluginData);
-              if (loader != null) response.loader = loader;
-              if (errors != null) response.errors = sanitizeMessages(errors, "errors", details, name, void 0);
-              if (warnings != null) response.warnings = sanitizeMessages(warnings, "warnings", details, name, void 0);
-              if (watchFiles != null) response.watchFiles = sanitizeStringArray(watchFiles, "watchFiles");
-              if (watchDirs != null) response.watchDirs = sanitizeStringArray(watchDirs, "watchDirs");
-              break;
-            }
-          } catch (e5) {
-            response = { id: id22, errors: [extractErrorMessageV8(e5, streamIn, details, note && note(), name)] };
-            break;
-          }
-        }
-        sendResponse(id2, response);
-      };
-      let runOnEndCallbacks = (result, done) => done([], []);
-      if (onEndCallbacks.length > 0) {
-        runOnEndCallbacks = (result, done) => {
-          (async () => {
-            const onEndErrors = [];
-            const onEndWarnings = [];
-            for (const { name, callback: callback2, note } of onEndCallbacks) {
-              let newErrors;
-              let newWarnings;
-              try {
-                const value2 = await callback2(result);
-                if (value2 != null) {
-                  if (typeof value2 !== "object") throw new Error(`Expected onEnd() callback in plugin ${quote(name)} to return an object`);
-                  let keys = {};
-                  let errors = getFlag(value2, keys, "errors", mustBeArray);
-                  let warnings = getFlag(value2, keys, "warnings", mustBeArray);
-                  checkForInvalidFlags(value2, keys, `from onEnd() callback in plugin ${quote(name)}`);
-                  if (errors != null) newErrors = sanitizeMessages(errors, "errors", details, name, void 0);
-                  if (warnings != null) newWarnings = sanitizeMessages(warnings, "warnings", details, name, void 0);
-                }
-              } catch (e5) {
-                newErrors = [extractErrorMessageV8(e5, streamIn, details, note && note(), name)];
-              }
-              if (newErrors) {
-                onEndErrors.push(...newErrors);
-                try {
-                  result.errors.push(...newErrors);
-                } catch {
-                }
-              }
-              if (newWarnings) {
-                onEndWarnings.push(...newWarnings);
-                try {
-                  result.warnings.push(...newWarnings);
-                } catch {
-                }
-              }
-            }
-            done(onEndErrors, onEndWarnings);
-          })();
-        };
-      }
-      let scheduleOnDisposeCallbacks = () => {
-        for (const cb of onDisposeCallbacks) {
-          setTimeout(() => cb(), 0);
-        }
-      };
-      isSetupDone = true;
-      return {
-        ok: true,
-        requestPlugins,
-        runOnEndCallbacks,
-        scheduleOnDisposeCallbacks
-      };
-    };
-    function createObjectStash() {
-      const map2 = /* @__PURE__ */ new Map();
-      let nextID = 0;
-      return {
-        clear() {
-          map2.clear();
-        },
-        load(id2) {
-          return map2.get(id2);
-        },
-        store(value2) {
-          if (value2 === void 0) return -1;
-          const id2 = nextID++;
-          map2.set(id2, value2);
-          return id2;
-        }
-      };
-    }
-    function extractCallerV8(e5, streamIn, ident) {
-      let note;
-      let tried = false;
-      return () => {
-        if (tried) return note;
-        tried = true;
-        try {
-          let lines = (e5.stack + "").split("\n");
-          lines.splice(1, 1);
-          let location2 = parseStackLinesV8(streamIn, lines, ident);
-          if (location2) {
-            note = { text: e5.message, location: location2 };
-            return note;
-          }
-        } catch {
-        }
-      };
-    }
-    function extractErrorMessageV8(e5, streamIn, stash, note, pluginName) {
-      let text = "Internal error";
-      let location2 = null;
-      try {
-        text = (e5 && e5.message || e5) + "";
-      } catch {
-      }
-      try {
-        location2 = parseStackLinesV8(streamIn, (e5.stack + "").split("\n"), "");
-      } catch {
-      }
-      return { id: "", pluginName, text, location: location2, notes: note ? [note] : [], detail: stash ? stash.store(e5) : -1 };
-    }
-    function parseStackLinesV8(streamIn, lines, ident) {
-      let at3 = "    at ";
-      if (streamIn.readFileSync && !lines[0].startsWith(at3) && lines[1].startsWith(at3)) {
-        for (let i5 = 1; i5 < lines.length; i5++) {
-          let line = lines[i5];
-          if (!line.startsWith(at3)) continue;
-          line = line.slice(at3.length);
-          while (true) {
-            let match2 = /^(?:new |async )?\S+ \((.*)\)$/.exec(line);
-            if (match2) {
-              line = match2[1];
-              continue;
-            }
-            match2 = /^eval at \S+ \((.*)\)(?:, \S+:\d+:\d+)?$/.exec(line);
-            if (match2) {
-              line = match2[1];
-              continue;
-            }
-            match2 = /^(\S+):(\d+):(\d+)$/.exec(line);
-            if (match2) {
-              let contents;
-              try {
-                contents = streamIn.readFileSync(match2[1], "utf8");
-              } catch {
-                break;
-              }
-              let lineText = contents.split(/\r\n|\r|\n|\u2028|\u2029/)[+match2[2] - 1] || "";
-              let column = +match2[3] - 1;
-              let length = lineText.slice(column, column + ident.length) === ident ? ident.length : 0;
-              return {
-                file: match2[1],
-                namespace: "file",
-                line: +match2[2],
-                column: encodeUTF8(lineText.slice(0, column)).length,
-                length: encodeUTF8(lineText.slice(column, column + length)).length,
-                lineText: lineText + "\n" + lines.slice(1).join("\n"),
-                suggestion: ""
-              };
-            }
-            break;
-          }
-        }
-      }
-      return null;
-    }
-    function failureErrorWithLog(text, errors, warnings) {
-      let limit = 5;
-      text += errors.length < 1 ? "" : ` with ${errors.length} error${errors.length < 2 ? "" : "s"}:` + errors.slice(0, limit + 1).map((e5, i5) => {
-        if (i5 === limit) return "\n...";
-        if (!e5.location) return `
-error: ${e5.text}`;
-        let { file, line, column } = e5.location;
-        let pluginText = e5.pluginName ? `[plugin: ${e5.pluginName}] ` : "";
-        return `
-${file}:${line}:${column}: ERROR: ${pluginText}${e5.text}`;
-      }).join("");
-      let error3 = new Error(text);
-      for (const [key, value2] of [["errors", errors], ["warnings", warnings]]) {
-        Object.defineProperty(error3, key, {
-          configurable: true,
-          enumerable: true,
-          get: () => value2,
-          set: (value22) => Object.defineProperty(error3, key, {
-            configurable: true,
-            enumerable: true,
-            value: value22
-          })
-        });
-      }
-      return error3;
-    }
-    function replaceDetailsInMessages(messages2, stash) {
-      for (const message of messages2) {
-        message.detail = stash.load(message.detail);
-      }
-      return messages2;
-    }
-    function sanitizeLocation(location2, where, terminalWidth) {
-      if (location2 == null) return null;
-      let keys = {};
-      let file = getFlag(location2, keys, "file", mustBeString);
-      let namespace = getFlag(location2, keys, "namespace", mustBeString);
-      let line = getFlag(location2, keys, "line", mustBeInteger);
-      let column = getFlag(location2, keys, "column", mustBeInteger);
-      let length = getFlag(location2, keys, "length", mustBeInteger);
-      let lineText = getFlag(location2, keys, "lineText", mustBeString);
-      let suggestion = getFlag(location2, keys, "suggestion", mustBeString);
-      checkForInvalidFlags(location2, keys, where);
-      if (lineText) {
-        const relevantASCII = lineText.slice(
-          0,
-          (column && column > 0 ? column : 0) + (length && length > 0 ? length : 0) + (terminalWidth && terminalWidth > 0 ? terminalWidth : 80)
-        );
-        if (!/[\x7F-\uFFFF]/.test(relevantASCII) && !/\n/.test(lineText)) {
-          lineText = relevantASCII;
-        }
-      }
-      return {
-        file: file || "",
-        namespace: namespace || "",
-        line: line || 0,
-        column: column || 0,
-        length: length || 0,
-        lineText: lineText || "",
-        suggestion: suggestion || ""
-      };
-    }
-    function sanitizeMessages(messages2, property, stash, fallbackPluginName, terminalWidth) {
-      let messagesClone = [];
-      let index2 = 0;
-      for (const message of messages2) {
-        let keys = {};
-        let id2 = getFlag(message, keys, "id", mustBeString);
-        let pluginName = getFlag(message, keys, "pluginName", mustBeString);
-        let text = getFlag(message, keys, "text", mustBeString);
-        let location2 = getFlag(message, keys, "location", mustBeObjectOrNull);
-        let notes = getFlag(message, keys, "notes", mustBeArray);
-        let detail = getFlag(message, keys, "detail", canBeAnything);
-        let where = `in element ${index2} of "${property}"`;
-        checkForInvalidFlags(message, keys, where);
-        let notesClone = [];
-        if (notes) {
-          for (const note of notes) {
-            let noteKeys = {};
-            let noteText = getFlag(note, noteKeys, "text", mustBeString);
-            let noteLocation = getFlag(note, noteKeys, "location", mustBeObjectOrNull);
-            checkForInvalidFlags(note, noteKeys, where);
-            notesClone.push({
-              text: noteText || "",
-              location: sanitizeLocation(noteLocation, where, terminalWidth)
-            });
-          }
-        }
-        messagesClone.push({
-          id: id2 || "",
-          pluginName: pluginName || fallbackPluginName,
-          text: text || "",
-          location: sanitizeLocation(location2, where, terminalWidth),
-          notes: notesClone,
-          detail: stash ? stash.store(detail) : -1
-        });
-        index2++;
-      }
-      return messagesClone;
-    }
-    function sanitizeStringArray(values, property) {
-      const result = [];
-      for (const value2 of values) {
-        if (typeof value2 !== "string") throw new Error(`${quote(property)} must be an array of strings`);
-        result.push(value2);
-      }
-      return result;
-    }
-    function sanitizeStringMap(map2, property) {
-      const result = /* @__PURE__ */ Object.create(null);
-      for (const key in map2) {
-        const value2 = map2[key];
-        if (typeof value2 !== "string") throw new Error(`key ${quote(key)} in object ${quote(property)} must be a string`);
-        result[key] = value2;
-      }
-      return result;
-    }
-    function convertOutputFiles({ path: path32, contents, hash: hash2 }) {
-      let text = null;
-      return {
-        path: path32,
-        contents,
-        hash: hash2,
-        get text() {
-          const binary = this.contents;
-          if (text === null || binary !== contents) {
-            contents = binary;
-            text = decodeUTF8(binary);
-          }
-          return text;
-        }
-      };
-    }
-    function jsRegExpToGoRegExp(regexp) {
-      let result = regexp.source;
-      if (regexp.flags) result = `(?${regexp.flags})${result}`;
-      return result;
-    }
-    var fs5 = __require("fs");
-    var os2 = __require("os");
-    var path6 = __require("path");
-    var ESBUILD_BINARY_PATH = process.env.ESBUILD_BINARY_PATH || ESBUILD_BINARY_PATH;
-    var isValidBinaryPath = (x4) => !!x4 && x4 !== "/usr/bin/esbuild";
-    var packageDarwin_arm64 = "@esbuild/darwin-arm64";
-    var packageDarwin_x64 = "@esbuild/darwin-x64";
-    var knownWindowsPackages = {
-      "win32 arm64 LE": "@esbuild/win32-arm64",
-      "win32 ia32 LE": "@esbuild/win32-ia32",
-      "win32 x64 LE": "@esbuild/win32-x64"
-    };
-    var knownUnixlikePackages = {
-      "aix ppc64 BE": "@esbuild/aix-ppc64",
-      "android arm64 LE": "@esbuild/android-arm64",
-      "darwin arm64 LE": "@esbuild/darwin-arm64",
-      "darwin x64 LE": "@esbuild/darwin-x64",
-      "freebsd arm64 LE": "@esbuild/freebsd-arm64",
-      "freebsd x64 LE": "@esbuild/freebsd-x64",
-      "linux arm LE": "@esbuild/linux-arm",
-      "linux arm64 LE": "@esbuild/linux-arm64",
-      "linux ia32 LE": "@esbuild/linux-ia32",
-      "linux mips64el LE": "@esbuild/linux-mips64el",
-      "linux ppc64 LE": "@esbuild/linux-ppc64",
-      "linux riscv64 LE": "@esbuild/linux-riscv64",
-      "linux s390x BE": "@esbuild/linux-s390x",
-      "linux x64 LE": "@esbuild/linux-x64",
-      "linux loong64 LE": "@esbuild/linux-loong64",
-      "netbsd arm64 LE": "@esbuild/netbsd-arm64",
-      "netbsd x64 LE": "@esbuild/netbsd-x64",
-      "openbsd arm64 LE": "@esbuild/openbsd-arm64",
-      "openbsd x64 LE": "@esbuild/openbsd-x64",
-      "sunos x64 LE": "@esbuild/sunos-x64"
-    };
-    var knownWebAssemblyFallbackPackages = {
-      "android arm LE": "@esbuild/android-arm",
-      "android x64 LE": "@esbuild/android-x64",
-      "openharmony arm64 LE": "@esbuild/openharmony-arm64"
-    };
-    function pkgAndSubpathForCurrentPlatform() {
-      let pkg;
-      let subpath;
-      let isWASM = false;
-      let platformKey = `${process.platform} ${os2.arch()} ${os2.endianness()}`;
-      if (platformKey in knownWindowsPackages) {
-        pkg = knownWindowsPackages[platformKey];
-        subpath = "esbuild.exe";
-      } else if (platformKey in knownUnixlikePackages) {
-        pkg = knownUnixlikePackages[platformKey];
-        subpath = "bin/esbuild";
-      } else if (platformKey in knownWebAssemblyFallbackPackages) {
-        pkg = knownWebAssemblyFallbackPackages[platformKey];
-        subpath = "bin/esbuild";
-        isWASM = true;
-      } else {
-        throw new Error(`Unsupported platform: ${platformKey}`);
-      }
-      return { pkg, subpath, isWASM };
-    }
-    function pkgForSomeOtherPlatform() {
-      const libMainJS = __require.resolve("esbuild");
-      const nodeModulesDirectory = path6.dirname(path6.dirname(path6.dirname(libMainJS)));
-      if (path6.basename(nodeModulesDirectory) === "node_modules") {
-        for (const unixKey in knownUnixlikePackages) {
-          try {
-            const pkg = knownUnixlikePackages[unixKey];
-            if (fs5.existsSync(path6.join(nodeModulesDirectory, pkg))) return pkg;
-          } catch {
-          }
-        }
-        for (const windowsKey in knownWindowsPackages) {
-          try {
-            const pkg = knownWindowsPackages[windowsKey];
-            if (fs5.existsSync(path6.join(nodeModulesDirectory, pkg))) return pkg;
-          } catch {
-          }
-        }
-      }
-      return null;
-    }
-    function downloadedBinPath(pkg, subpath) {
-      const esbuildLibDir = path6.dirname(__require.resolve("esbuild"));
-      return path6.join(esbuildLibDir, `downloaded-${pkg.replace("/", "-")}-${path6.basename(subpath)}`);
-    }
-    function generateBinPath() {
-      if (isValidBinaryPath(ESBUILD_BINARY_PATH)) {
-        if (!fs5.existsSync(ESBUILD_BINARY_PATH)) {
-          console.warn(`[esbuild] Ignoring bad configuration: ESBUILD_BINARY_PATH=${ESBUILD_BINARY_PATH}`);
-        } else {
-          return { binPath: ESBUILD_BINARY_PATH, isWASM: false };
-        }
-      }
-      const { pkg, subpath, isWASM } = pkgAndSubpathForCurrentPlatform();
-      let binPath;
-      try {
-        binPath = __require.resolve(`${pkg}/${subpath}`);
-      } catch (e5) {
-        binPath = downloadedBinPath(pkg, subpath);
-        if (!fs5.existsSync(binPath)) {
-          try {
-            __require.resolve(pkg);
-          } catch {
-            const otherPkg = pkgForSomeOtherPlatform();
-            if (otherPkg) {
-              let suggestions = `
-Specifically the "${otherPkg}" package is present but this platform
-needs the "${pkg}" package instead. People often get into this
-situation by installing esbuild on Windows or macOS and copying "node_modules"
-into a Docker image that runs Linux, or by copying "node_modules" between
-Windows and WSL environments.
-
-If you are installing with npm, you can try not copying the "node_modules"
-directory when you copy the files over, and running "npm ci" or "npm install"
-on the destination platform after the copy. Or you could consider using yarn
-instead of npm which has built-in support for installing a package on multiple
-platforms simultaneously.
-
-If you are installing with yarn, you can try listing both this platform and the
-other platform in your ".yarnrc.yml" file using the "supportedArchitectures"
-feature: https://yarnpkg.com/configuration/yarnrc/#supportedArchitectures
-Keep in mind that this means multiple copies of esbuild will be present.
-`;
-              if (pkg === packageDarwin_x64 && otherPkg === packageDarwin_arm64 || pkg === packageDarwin_arm64 && otherPkg === packageDarwin_x64) {
-                suggestions = `
-Specifically the "${otherPkg}" package is present but this platform
-needs the "${pkg}" package instead. People often get into this
-situation by installing esbuild with npm running inside of Rosetta 2 and then
-trying to use it with node running outside of Rosetta 2, or vice versa (Rosetta
-2 is Apple's on-the-fly x86_64-to-arm64 translation service).
-
-If you are installing with npm, you can try ensuring that both npm and node are
-not running under Rosetta 2 and then reinstalling esbuild. This likely involves
-changing how you installed npm and/or node. For example, installing node with
-the universal installer here should work: https://nodejs.org/en/download/. Or
-you could consider using yarn instead of npm which has built-in support for
-installing a package on multiple platforms simultaneously.
-
-If you are installing with yarn, you can try listing both "arm64" and "x64"
-in your ".yarnrc.yml" file using the "supportedArchitectures" feature:
-https://yarnpkg.com/configuration/yarnrc/#supportedArchitectures
-Keep in mind that this means multiple copies of esbuild will be present.
-`;
-              }
-              throw new Error(`
-You installed esbuild for another platform than the one you're currently using.
-This won't work because esbuild is written with native code and needs to
-install a platform-specific binary executable.
-${suggestions}
-Another alternative is to use the "esbuild-wasm" package instead, which works
-the same way on all platforms. But it comes with a heavy performance cost and
-can sometimes be 10x slower than the "esbuild" package, so you may also not
-want to do that.
-`);
-            }
-            throw new Error(`The package "${pkg}" could not be found, and is needed by esbuild.
-
-If you are installing esbuild with npm, make sure that you don't specify the
-"--no-optional" or "--omit=optional" flags. The "optionalDependencies" feature
-of "package.json" is used by esbuild to install the correct binary executable
-for your current platform.`);
-          }
-          throw e5;
-        }
-      }
-      if (/\.zip\//.test(binPath)) {
-        let pnpapi;
-        try {
-          pnpapi = __require("pnpapi");
-        } catch (e5) {
-        }
-        if (pnpapi) {
-          const root2 = pnpapi.getPackageInformation(pnpapi.topLevel).packageLocation;
-          const binTargetPath = path6.join(
-            root2,
-            "node_modules",
-            ".cache",
-            "esbuild",
-            `pnpapi-${pkg.replace("/", "-")}-${"0.25.12"}-${path6.basename(subpath)}`
-          );
-          if (!fs5.existsSync(binTargetPath)) {
-            fs5.mkdirSync(path6.dirname(binTargetPath), { recursive: true });
-            fs5.copyFileSync(binPath, binTargetPath);
-            fs5.chmodSync(binTargetPath, 493);
-          }
-          return { binPath: binTargetPath, isWASM };
-        }
-      }
-      return { binPath, isWASM };
-    }
-    var child_process = __require("child_process");
-    var crypto4 = __require("crypto");
-    var path22 = __require("path");
-    var fs22 = __require("fs");
-    var os22 = __require("os");
-    var tty2 = __require("tty");
-    var worker_threads;
-    if (process.env.ESBUILD_WORKER_THREADS !== "0") {
-      try {
-        worker_threads = __require("worker_threads");
-      } catch {
-      }
-      let [major, minor] = process.versions.node.split(".");
-      if (
-        // <v12.17.0 does not work
-        +major < 12 || +major === 12 && +minor < 17 || +major === 13 && +minor < 13
-      ) {
-        worker_threads = void 0;
-      }
-    }
-    var _a2;
-    var isInternalWorkerThread = ((_a2 = worker_threads == null ? void 0 : worker_threads.workerData) == null ? void 0 : _a2.esbuildVersion) === "0.25.12";
-    var esbuildCommandAndArgs = () => {
-      if ((!ESBUILD_BINARY_PATH || false) && (path22.basename(__filename) !== "main.js" || path22.basename(__dirname) !== "lib")) {
-        throw new Error(
-          `The esbuild JavaScript API cannot be bundled. Please mark the "esbuild" package as external so it's not included in the bundle.
-
-More information: The file containing the code for esbuild's JavaScript API (${__filename}) does not appear to be inside the esbuild package on the file system, which usually means that the esbuild package was bundled into another file. This is problematic because the API needs to run a binary executable inside the esbuild package which is located using a relative path from the API code to the executable. If the esbuild package is bundled, the relative path will be incorrect and the executable won't be found.`
-        );
-      }
-      if (false) {
-        return ["node", [path22.join(__dirname, "..", "bin", "esbuild")]];
-      } else {
-        const { binPath, isWASM } = generateBinPath();
-        if (isWASM) {
-          return ["node", [binPath]];
-        } else {
-          return [binPath, []];
-        }
-      }
-    };
-    var isTTY = () => tty2.isatty(2);
-    var fsSync = {
-      readFile(tempFile, callback2) {
-        try {
-          let contents = fs22.readFileSync(tempFile, "utf8");
-          try {
-            fs22.unlinkSync(tempFile);
-          } catch {
-          }
-          callback2(null, contents);
-        } catch (err2) {
-          callback2(err2, null);
-        }
-      },
-      writeFile(contents, callback2) {
-        try {
-          let tempFile = randomFileName();
-          fs22.writeFileSync(tempFile, contents);
-          callback2(tempFile);
-        } catch {
-          callback2(null);
-        }
-      }
-    };
-    var fsAsync = {
-      readFile(tempFile, callback2) {
-        try {
-          fs22.readFile(tempFile, "utf8", (err2, contents) => {
-            try {
-              fs22.unlink(tempFile, () => callback2(err2, contents));
-            } catch {
-              callback2(err2, contents);
-            }
-          });
-        } catch (err2) {
-          callback2(err2, null);
-        }
-      },
-      writeFile(contents, callback2) {
-        try {
-          let tempFile = randomFileName();
-          fs22.writeFile(tempFile, contents, (err2) => err2 !== null ? callback2(null) : callback2(tempFile));
-        } catch {
-          callback2(null);
-        }
-      }
-    };
-    var version3 = "0.25.12";
-    var build4 = (options) => ensureServiceIsRunning().build(options);
-    var context = (buildOptions) => ensureServiceIsRunning().context(buildOptions);
-    var transform3 = (input, options) => ensureServiceIsRunning().transform(input, options);
-    var formatMessages = (messages2, options) => ensureServiceIsRunning().formatMessages(messages2, options);
-    var analyzeMetafile = (messages2, options) => ensureServiceIsRunning().analyzeMetafile(messages2, options);
-    var buildSync = (options) => {
-      if (worker_threads && !isInternalWorkerThread) {
-        if (!workerThreadService) workerThreadService = startWorkerThreadService(worker_threads);
-        return workerThreadService.buildSync(options);
-      }
-      let result;
-      runServiceSync((service) => service.buildOrContext({
-        callName: "buildSync",
-        refs: null,
-        options,
-        isTTY: isTTY(),
-        defaultWD,
-        callback: (err2, res) => {
-          if (err2) throw err2;
-          result = res;
-        }
-      }));
-      return result;
-    };
-    var transformSync2 = (input, options) => {
-      if (worker_threads && !isInternalWorkerThread) {
-        if (!workerThreadService) workerThreadService = startWorkerThreadService(worker_threads);
-        return workerThreadService.transformSync(input, options);
-      }
-      let result;
-      runServiceSync((service) => service.transform({
-        callName: "transformSync",
-        refs: null,
-        input,
-        options: options || {},
-        isTTY: isTTY(),
-        fs: fsSync,
-        callback: (err2, res) => {
-          if (err2) throw err2;
-          result = res;
-        }
-      }));
-      return result;
-    };
-    var formatMessagesSync = (messages2, options) => {
-      if (worker_threads && !isInternalWorkerThread) {
-        if (!workerThreadService) workerThreadService = startWorkerThreadService(worker_threads);
-        return workerThreadService.formatMessagesSync(messages2, options);
-      }
-      let result;
-      runServiceSync((service) => service.formatMessages({
-        callName: "formatMessagesSync",
-        refs: null,
-        messages: messages2,
-        options,
-        callback: (err2, res) => {
-          if (err2) throw err2;
-          result = res;
-        }
-      }));
-      return result;
-    };
-    var analyzeMetafileSync = (metafile, options) => {
-      if (worker_threads && !isInternalWorkerThread) {
-        if (!workerThreadService) workerThreadService = startWorkerThreadService(worker_threads);
-        return workerThreadService.analyzeMetafileSync(metafile, options);
-      }
-      let result;
-      runServiceSync((service) => service.analyzeMetafile({
-        callName: "analyzeMetafileSync",
-        refs: null,
-        metafile: typeof metafile === "string" ? metafile : JSON.stringify(metafile),
-        options,
-        callback: (err2, res) => {
-          if (err2) throw err2;
-          result = res;
-        }
-      }));
-      return result;
-    };
-    var stop = () => {
-      if (stopService) stopService();
-      if (workerThreadService) workerThreadService.stop();
-      return Promise.resolve();
-    };
-    var initializeWasCalled = false;
-    var initialize = (options) => {
-      options = validateInitializeOptions(options || {});
-      if (options.wasmURL) throw new Error(`The "wasmURL" option only works in the browser`);
-      if (options.wasmModule) throw new Error(`The "wasmModule" option only works in the browser`);
-      if (options.worker) throw new Error(`The "worker" option only works in the browser`);
-      if (initializeWasCalled) throw new Error('Cannot call "initialize" more than once');
-      ensureServiceIsRunning();
-      initializeWasCalled = true;
-      return Promise.resolve();
-    };
-    var defaultWD = process.cwd();
-    var longLivedService;
-    var stopService;
-    var ensureServiceIsRunning = () => {
-      if (longLivedService) return longLivedService;
-      let [command, args2] = esbuildCommandAndArgs();
-      let child = child_process.spawn(command, args2.concat(`--service=${"0.25.12"}`, "--ping"), {
-        windowsHide: true,
-        stdio: ["pipe", "pipe", "inherit"],
-        cwd: defaultWD
-      });
-      let { readFromStdout, afterClose, service } = createChannel({
-        writeToStdin(bytes) {
-          child.stdin.write(bytes, (err2) => {
-            if (err2) afterClose(err2);
-          });
-        },
-        readFileSync: fs22.readFileSync,
-        isSync: false,
-        hasFS: true,
-        esbuild: node_exports3
-      });
-      child.stdin.on("error", afterClose);
-      child.on("error", afterClose);
-      const stdin2 = child.stdin;
-      const stdout2 = child.stdout;
-      stdout2.on("data", readFromStdout);
-      stdout2.on("end", afterClose);
-      stopService = () => {
-        stdin2.destroy();
-        stdout2.destroy();
-        child.kill();
-        initializeWasCalled = false;
-        longLivedService = void 0;
-        stopService = void 0;
-      };
-      let refCount = 0;
-      child.unref();
-      if (stdin2.unref) {
-        stdin2.unref();
-      }
-      if (stdout2.unref) {
-        stdout2.unref();
-      }
-      const refs = {
-        ref() {
-          if (++refCount === 1) child.ref();
-        },
-        unref() {
-          if (--refCount === 0) child.unref();
-        }
-      };
-      longLivedService = {
-        build: (options) => new Promise((resolve5, reject) => {
-          service.buildOrContext({
-            callName: "build",
-            refs,
-            options,
-            isTTY: isTTY(),
-            defaultWD,
-            callback: (err2, res) => err2 ? reject(err2) : resolve5(res)
-          });
-        }),
-        context: (options) => new Promise((resolve5, reject) => service.buildOrContext({
-          callName: "context",
-          refs,
-          options,
-          isTTY: isTTY(),
-          defaultWD,
-          callback: (err2, res) => err2 ? reject(err2) : resolve5(res)
-        })),
-        transform: (input, options) => new Promise((resolve5, reject) => service.transform({
-          callName: "transform",
-          refs,
-          input,
-          options: options || {},
-          isTTY: isTTY(),
-          fs: fsAsync,
-          callback: (err2, res) => err2 ? reject(err2) : resolve5(res)
-        })),
-        formatMessages: (messages2, options) => new Promise((resolve5, reject) => service.formatMessages({
-          callName: "formatMessages",
-          refs,
-          messages: messages2,
-          options,
-          callback: (err2, res) => err2 ? reject(err2) : resolve5(res)
-        })),
-        analyzeMetafile: (metafile, options) => new Promise((resolve5, reject) => service.analyzeMetafile({
-          callName: "analyzeMetafile",
-          refs,
-          metafile: typeof metafile === "string" ? metafile : JSON.stringify(metafile),
-          options,
-          callback: (err2, res) => err2 ? reject(err2) : resolve5(res)
-        }))
-      };
-      return longLivedService;
-    };
-    var runServiceSync = (callback2) => {
-      let [command, args2] = esbuildCommandAndArgs();
-      let stdin2 = new Uint8Array();
-      let { readFromStdout, afterClose, service } = createChannel({
-        writeToStdin(bytes) {
-          if (stdin2.length !== 0) throw new Error("Must run at most one command");
-          stdin2 = bytes;
-        },
-        isSync: true,
-        hasFS: true,
-        esbuild: node_exports3
-      });
-      callback2(service);
-      let stdout2 = child_process.execFileSync(command, args2.concat(`--service=${"0.25.12"}`), {
-        cwd: defaultWD,
-        windowsHide: true,
-        input: stdin2,
-        // We don't know how large the output could be. If it's too large, the
-        // command will fail with ENOBUFS. Reserve 16mb for now since that feels
-        // like it should be enough. Also allow overriding this with an environment
-        // variable.
-        maxBuffer: +process.env.ESBUILD_MAX_BUFFER || 16 * 1024 * 1024
-      });
-      readFromStdout(stdout2);
-      afterClose(null);
-    };
-    var randomFileName = () => {
-      return path22.join(os22.tmpdir(), `esbuild-${crypto4.randomBytes(32).toString("hex")}`);
-    };
-    var workerThreadService = null;
-    var startWorkerThreadService = (worker_threads2) => {
-      let { port1: mainPort, port2: workerPort } = new worker_threads2.MessageChannel();
-      let worker = new worker_threads2.Worker(__filename, {
-        workerData: { workerPort, defaultWD, esbuildVersion: "0.25.12" },
-        transferList: [workerPort],
-        // From node's documentation: https://nodejs.org/api/worker_threads.html
-        //
-        //   Take care when launching worker threads from preload scripts (scripts loaded
-        //   and run using the `-r` command line flag). Unless the `execArgv` option is
-        //   explicitly set, new Worker threads automatically inherit the command line flags
-        //   from the running process and will preload the same preload scripts as the main
-        //   thread. If the preload script unconditionally launches a worker thread, every
-        //   thread spawned will spawn another until the application crashes.
-        //
-        execArgv: []
-      });
-      let nextID = 0;
-      let fakeBuildError = (text) => {
-        let error3 = new Error(`Build failed with 1 error:
-error: ${text}`);
-        let errors = [{ id: "", pluginName: "", text, location: null, notes: [], detail: void 0 }];
-        error3.errors = errors;
-        error3.warnings = [];
-        return error3;
-      };
-      let validateBuildSyncOptions = (options) => {
-        if (!options) return;
-        let plugins = options.plugins;
-        if (plugins && plugins.length > 0) throw fakeBuildError(`Cannot use plugins in synchronous API calls`);
-      };
-      let applyProperties = (object2, properties) => {
-        for (let key in properties) {
-          object2[key] = properties[key];
-        }
-      };
-      let runCallSync = (command, args2) => {
-        let id2 = nextID++;
-        let sharedBuffer = new SharedArrayBuffer(8);
-        let sharedBufferView = new Int32Array(sharedBuffer);
-        let msg = { sharedBuffer, id: id2, command, args: args2 };
-        worker.postMessage(msg);
-        let status = Atomics.wait(sharedBufferView, 0, 0);
-        if (status !== "ok" && status !== "not-equal") throw new Error("Internal error: Atomics.wait() failed: " + status);
-        let { message: { id: id22, resolve: resolve5, reject, properties } } = worker_threads2.receiveMessageOnPort(mainPort);
-        if (id2 !== id22) throw new Error(`Internal error: Expected id ${id2} but got id ${id22}`);
-        if (reject) {
-          applyProperties(reject, properties);
-          throw reject;
-        }
-        return resolve5;
-      };
-      worker.unref();
-      return {
-        buildSync(options) {
-          validateBuildSyncOptions(options);
-          return runCallSync("build", [options]);
-        },
-        transformSync(input, options) {
-          return runCallSync("transform", [input, options]);
-        },
-        formatMessagesSync(messages2, options) {
-          return runCallSync("formatMessages", [messages2, options]);
-        },
-        analyzeMetafileSync(metafile, options) {
-          return runCallSync("analyzeMetafile", [metafile, options]);
-        },
-        stop() {
-          worker.terminate();
-          workerThreadService = null;
-        }
-      };
-    };
-    var startSyncServiceWorker = () => {
-      let workerPort = worker_threads.workerData.workerPort;
-      let parentPort = worker_threads.parentPort;
-      let extractProperties = (object2) => {
-        let properties = {};
-        if (object2 && typeof object2 === "object") {
-          for (let key in object2) {
-            properties[key] = object2[key];
-          }
-        }
-        return properties;
-      };
-      try {
-        let service = ensureServiceIsRunning();
-        defaultWD = worker_threads.workerData.defaultWD;
-        parentPort.on("message", (msg) => {
-          (async () => {
-            let { sharedBuffer, id: id2, command, args: args2 } = msg;
-            let sharedBufferView = new Int32Array(sharedBuffer);
-            try {
-              switch (command) {
-                case "build":
-                  workerPort.postMessage({ id: id2, resolve: await service.build(args2[0]) });
-                  break;
-                case "transform":
-                  workerPort.postMessage({ id: id2, resolve: await service.transform(args2[0], args2[1]) });
-                  break;
-                case "formatMessages":
-                  workerPort.postMessage({ id: id2, resolve: await service.formatMessages(args2[0], args2[1]) });
-                  break;
-                case "analyzeMetafile":
-                  workerPort.postMessage({ id: id2, resolve: await service.analyzeMetafile(args2[0], args2[1]) });
-                  break;
-                default:
-                  throw new Error(`Invalid command: ${command}`);
-              }
-            } catch (reject) {
-              workerPort.postMessage({ id: id2, reject, properties: extractProperties(reject) });
-            }
-            Atomics.add(sharedBufferView, 0, 1);
-            Atomics.notify(sharedBufferView, 0, Infinity);
-          })();
-        });
-      } catch (reject) {
-        parentPort.on("message", (msg) => {
-          let { sharedBuffer, id: id2 } = msg;
-          let sharedBufferView = new Int32Array(sharedBuffer);
-          workerPort.postMessage({ id: id2, reject, properties: extractProperties(reject) });
-          Atomics.add(sharedBufferView, 0, 1);
-          Atomics.notify(sharedBufferView, 0, Infinity);
-        });
-      }
-    };
-    if (isInternalWorkerThread) {
-      startSyncServiceWorker();
-    }
-    var node_default2 = node_exports3;
   }
 });
 
@@ -70902,7 +68698,7 @@ var init_build = __esm({
         if (array2.length > 0 && isSpacing(array2[array2.length - 1])) array2.pop();
         return array2;
       }
-      const isPureSelectorSymbol = Symbol("is-pure-selector");
+      const isPureSelectorSymbol = /* @__PURE__ */ Symbol("is-pure-selector");
       function localizeNode(rule2, mode, localAliasMap) {
         const transform3 = (node, context) => {
           if (context.ignoreNextSpacing && !isSpacing(node)) throw new Error("Missing whitespace after " + context.ignoreNextSpacing);
@@ -72619,8 +70415,8 @@ var require_stringify3 = __commonJS({
 var require_symbols = __commonJS({
   "node_modules/postcss/lib/symbols.js"(exports, module) {
     "use strict";
-    module.exports.isClean = Symbol("isClean");
-    module.exports.my = Symbol("my");
+    module.exports.isClean = /* @__PURE__ */ Symbol("isClean");
+    module.exports.my = /* @__PURE__ */ Symbol("my");
   }
 });
 
@@ -75928,7 +73724,7 @@ var require_input = __commonJS({
     var CssSyntaxError2 = require_css_syntax_error();
     var PreviousMap = require_previous_map();
     var terminalHighlight = require_terminal_highlight();
-    var lineToIndexCache = Symbol("lineToIndexCache");
+    var lineToIndexCache = /* @__PURE__ */ Symbol("lineToIndexCache");
     var sourceMapAvailable = Boolean(SourceMapConsumer && SourceMapGenerator);
     var pathAvailable = Boolean(resolve5 && isAbsolute4);
     function getLineToIndex(input) {
@@ -100353,7 +98149,7 @@ Error: ${e5.message}`);
       "import-meta": true
     };
     importEsbuild$1 = () => {
-      esbuild ||= Promise.resolve().then(() => __toESM(require_main3(), 1));
+      esbuild ||= Promise.resolve().then(() => __toESM(require_main2(), 1));
       return esbuild;
     };
     warnedTransformWithEsbuild = false;
@@ -109317,10 +107113,10 @@ ${err22.stack || err22.message}
         EMPTY_BUFFER: Buffer.alloc(0),
         GUID: "258EAFA5-E914-47DA-95CA-C5AB0DC85B11",
         hasBlob,
-        kForOnEventAttribute: Symbol("kIsForOnEventAttribute"),
-        kListener: Symbol("kListener"),
-        kStatusCode: Symbol("status-code"),
-        kWebSocket: Symbol("websocket"),
+        kForOnEventAttribute: /* @__PURE__ */ Symbol("kIsForOnEventAttribute"),
+        kListener: /* @__PURE__ */ Symbol("kListener"),
+        kStatusCode: /* @__PURE__ */ Symbol("status-code"),
+        kWebSocket: /* @__PURE__ */ Symbol("websocket"),
         NOOP: () => {
         }
       };
@@ -109415,8 +107211,8 @@ ${err22.stack || err22.message}
       }
     }));
     require_limiter = /* @__PURE__ */ __commonJSMin2(((exports, module) => {
-      const kDone = Symbol("kDone");
-      const kRun = Symbol("kRun");
+      const kDone = /* @__PURE__ */ Symbol("kDone");
+      const kRun = /* @__PURE__ */ Symbol("kRun");
       var Limiter = class {
         /**
         * Creates a new `Limiter`.
@@ -109471,11 +107267,11 @@ ${err22.stack || err22.message}
         255,
         255
       ]);
-      const kPerMessageDeflate = Symbol("permessage-deflate");
-      const kTotalLength = Symbol("total-length");
-      const kCallback = Symbol("callback");
-      const kBuffers = Symbol("buffers");
-      const kError = Symbol("error");
+      const kPerMessageDeflate = /* @__PURE__ */ Symbol("permessage-deflate");
+      const kTotalLength = /* @__PURE__ */ Symbol("total-length");
+      const kCallback = /* @__PURE__ */ Symbol("callback");
+      const kBuffers = /* @__PURE__ */ Symbol("buffers");
+      const kError = /* @__PURE__ */ Symbol("error");
       const windowBitsRegex = /^(?:[89]|1[0-5])$/;
       let zlibLimiter;
       var PerMessageDeflate2 = class {
@@ -110430,7 +108226,7 @@ ${err22.stack || err22.message}
       const { EMPTY_BUFFER, kWebSocket, NOOP } = require_constants3();
       const { isBlob: isBlob2, isValidStatusCode } = require_validation();
       const { mask: applyMask, toBuffer } = require_buffer_util();
-      const kByteLength = Symbol("kByteLength");
+      const kByteLength = /* @__PURE__ */ Symbol("kByteLength");
       const maskBuffer = Buffer.alloc(4);
       const RANDOM_POOL_SIZE = 8192;
       let randomPool;
@@ -110904,14 +108700,14 @@ ${err22.stack || err22.message}
     }));
     require_event_target = /* @__PURE__ */ __commonJSMin2(((exports, module) => {
       const { kForOnEventAttribute, kListener } = require_constants3();
-      const kCode = Symbol("kCode");
-      const kData = Symbol("kData");
-      const kError = Symbol("kError");
-      const kMessage = Symbol("kMessage");
-      const kReason = Symbol("kReason");
-      const kTarget = Symbol("kTarget");
-      const kType = Symbol("kType");
-      const kWasClean = Symbol("kWasClean");
+      const kCode = /* @__PURE__ */ Symbol("kCode");
+      const kData = /* @__PURE__ */ Symbol("kData");
+      const kError = /* @__PURE__ */ Symbol("kError");
+      const kMessage = /* @__PURE__ */ Symbol("kMessage");
+      const kReason = /* @__PURE__ */ Symbol("kReason");
+      const kTarget = /* @__PURE__ */ Symbol("kTarget");
+      const kType = /* @__PURE__ */ Symbol("kType");
+      const kWasClean = /* @__PURE__ */ Symbol("kWasClean");
       var Event2 = class {
         /**
         * Create a new `Event`.
@@ -111243,7 +109039,7 @@ ${err22.stack || err22.message}
       const { EventTarget: { addEventListener, removeEventListener } } = require_event_target();
       const { format: format2, parse: parse7 } = require_extension();
       const { toBuffer } = require_buffer_util();
-      const kAborted = Symbol("kAborted");
+      const kAborted = /* @__PURE__ */ Symbol("kAborted");
       const protocolVersions = [8, 13];
       const readyStates = [
         "CONNECTING",
@@ -112525,7 +110321,7 @@ ${err22.stack || err22.message}
     require_websocket();
     import_websocket_server = /* @__PURE__ */ __toESM4(require_websocket_server(), 1);
     WebSocketServerRaw = process.versions.bun ? import.meta.require("ws").WebSocketServer : import_websocket_server.default;
-    isWebSocketServer = Symbol("isWebSocketServer");
+    isWebSocketServer = /* @__PURE__ */ Symbol("isWebSocketServer");
     wsServerEvents = [
       "connection",
       "error",
@@ -113447,7 +111243,7 @@ ${err22.stack || err22.message}
       "stylus"
     ]);
     absoluteOrProtocolRelativeUrlRE = /^(?:[a-z]+:)?\/\//i;
-    importEsbuild = createCachedImport(() => Promise.resolve().then(() => __toESM(require_main3(), 1)));
+    importEsbuild = createCachedImport(() => Promise.resolve().then(() => __toESM(require_main2(), 1)));
     importLightningCSS = createCachedImport(() => Promise.resolve().then(() => (init_node(), node_exports)));
     map = {
       chrome: "chrome",
@@ -115016,7 +112812,7 @@ ${glueCode}
     ssrConfigDefaults = _ssrConfigDefaults;
     debug = createDebugger("vite:config", { depth: 10 });
     promisifiedRealpath = promisify(fs$1.realpath);
-    SYMBOL_RESOLVED_CONFIG = Symbol("vite:resolved-config");
+    SYMBOL_RESOLVED_CONFIG = /* @__PURE__ */ Symbol("vite:resolved-config");
     configDefaults = Object.freeze({
       define: {},
       dev: {
@@ -115642,7 +113438,7 @@ var require_common2 = __commonJS({
     var extend_1 = __importDefault(require_extend());
     var util_cjs_1 = __importDefault(require_util3());
     var pkg = util_cjs_1.default.pkg;
-    exports.GAXIOS_ERROR_SYMBOL = Symbol.for(`${pkg.name}-gaxios-error`);
+    exports.GAXIOS_ERROR_SYMBOL = /* @__PURE__ */ Symbol.for(`${pkg.name}-gaxios-error`);
     var GaxiosError = class _GaxiosError extends Error {
       config;
       response;
@@ -116746,7 +114542,7 @@ var require_dist2 = __commonJS({
     var http3 = __importStar(__require("http"));
     var https_1 = __require("https");
     __exportStar(require_helpers(), exports);
-    var INTERNAL = Symbol("AgentBaseInternalState");
+    var INTERNAL = /* @__PURE__ */ Symbol("AgentBaseInternalState");
     var Agent = class extends http3.Agent {
       constructor(opts) {
         super(opts);
@@ -117317,11 +115113,11 @@ var require_ponyfill_es2018 = __commonJS({
           return front._elements[cursor];
         }
       }
-      const AbortSteps = Symbol("[[AbortSteps]]");
-      const ErrorSteps = Symbol("[[ErrorSteps]]");
-      const CancelSteps = Symbol("[[CancelSteps]]");
-      const PullSteps = Symbol("[[PullSteps]]");
-      const ReleaseSteps = Symbol("[[ReleaseSteps]]");
+      const AbortSteps = /* @__PURE__ */ Symbol("[[AbortSteps]]");
+      const ErrorSteps = /* @__PURE__ */ Symbol("[[ErrorSteps]]");
+      const CancelSteps = /* @__PURE__ */ Symbol("[[CancelSteps]]");
+      const PullSteps = /* @__PURE__ */ Symbol("[[PullSteps]]");
+      const ReleaseSteps = /* @__PURE__ */ Symbol("[[ReleaseSteps]]");
       function ReadableStreamReaderGenericInitialize(reader, stream) {
         reader._ownerReadableStream = stream;
         stream._reader = reader;
@@ -122385,7 +120181,7 @@ var init_body = __esm({
     init_base();
     init_is();
     pipeline2 = promisify2(Stream.pipeline);
-    INTERNALS = Symbol("Body internals");
+    INTERNALS = /* @__PURE__ */ Symbol("Body internals");
     Body = class {
       constructor(body, {
         size = 0
@@ -122755,7 +120551,7 @@ var init_headers = __esm({
       /**
        * For better console.log(headers) and also to convert Headers into Node.js Request compatible format
        */
-      [Symbol.for("nodejs.util.inspect.custom")]() {
+      [/* @__PURE__ */ Symbol.for("nodejs.util.inspect.custom")]() {
         return [...this.keys()].reduce((result, key) => {
           const values = this.getAll(key);
           if (key === "host") {
@@ -122795,7 +120591,7 @@ var init_response = __esm({
     init_headers();
     init_body();
     init_is_redirect();
-    INTERNALS2 = Symbol("Response internals");
+    INTERNALS2 = /* @__PURE__ */ Symbol("Response internals");
     Response2 = class _Response extends Body {
       constructor(body = null, options = {}) {
         super(body, options);
@@ -123085,7 +120881,7 @@ var init_request = __esm({
     init_is();
     init_get_search();
     init_referrer();
-    INTERNALS3 = Symbol("Request internals");
+    INTERNALS3 = /* @__PURE__ */ Symbol("Request internals");
     isRequest = (object2) => {
       return typeof object2 === "object" && typeof object2[INTERNALS3] === "object";
     };
@@ -123266,7 +121062,7 @@ var init_request = __esm({
         path: parsedURL.pathname + search,
         // The following options are not expressed in the URL
         method: request.method,
-        headers: headers[Symbol.for("nodejs.util.inspect.custom")](),
+        headers: headers[/* @__PURE__ */ Symbol.for("nodejs.util.inspect.custom")](),
         insecureHTTPParser: request.insecureHTTPParser,
         agent
       };
@@ -127297,8 +125093,8 @@ var require_authclient = __commonJS({
        * making an RPC call, for logging purposes, as well as a string ID that can be
        * used to correlate calls and responses.
        */
-      static RequestMethodNameSymbol = Symbol("request method name");
-      static RequestLogIdSymbol = Symbol("request log id");
+      static RequestMethodNameSymbol = /* @__PURE__ */ Symbol("request method name");
+      static RequestLogIdSymbol = /* @__PURE__ */ Symbol("request log id");
       constructor(opts = {}) {
         super();
         const options = (0, util_1.originalOrCamelOptions)(opts);
@@ -132508,7 +130304,7 @@ var require_gdchclient = __commonJS({
           }
         };
       }
-      [Symbol.for("nodejs.util.inspect.custom")]() {
+      [/* @__PURE__ */ Symbol.for("nodejs.util.inspect.custom")]() {
         return this.toJSON();
       }
       base64UrlEncode(str) {
@@ -133743,10 +131539,10 @@ var require_constants4 = __commonJS({
       EMPTY_BUFFER: Buffer.alloc(0),
       GUID: "258EAFA5-E914-47DA-95CA-C5AB0DC85B11",
       hasBlob,
-      kForOnEventAttribute: Symbol("kIsForOnEventAttribute"),
-      kListener: Symbol("kListener"),
-      kStatusCode: Symbol("status-code"),
-      kWebSocket: Symbol("websocket"),
+      kForOnEventAttribute: /* @__PURE__ */ Symbol("kIsForOnEventAttribute"),
+      kListener: /* @__PURE__ */ Symbol("kListener"),
+      kStatusCode: /* @__PURE__ */ Symbol("status-code"),
+      kWebSocket: /* @__PURE__ */ Symbol("websocket"),
       NOOP: () => {
       }
     };
@@ -133867,8 +131663,8 @@ var require_buffer_util2 = __commonJS({
 var require_limiter2 = __commonJS({
   "node_modules/ws/lib/limiter.js"(exports, module) {
     "use strict";
-    var kDone = Symbol("kDone");
-    var kRun = Symbol("kRun");
+    var kDone = /* @__PURE__ */ Symbol("kDone");
+    var kRun = /* @__PURE__ */ Symbol("kRun");
     var Limiter = class {
       /**
        * Creates a new `Limiter`.
@@ -133923,11 +131719,11 @@ var require_permessage_deflate2 = __commonJS({
     var { kStatusCode } = require_constants4();
     var FastBuffer = Buffer[Symbol.species];
     var TRAILER = Buffer.from([0, 0, 255, 255]);
-    var kPerMessageDeflate = Symbol("permessage-deflate");
-    var kTotalLength = Symbol("total-length");
-    var kCallback = Symbol("callback");
-    var kBuffers = Symbol("buffers");
-    var kError = Symbol("error");
+    var kPerMessageDeflate = /* @__PURE__ */ Symbol("permessage-deflate");
+    var kTotalLength = /* @__PURE__ */ Symbol("total-length");
+    var kCallback = /* @__PURE__ */ Symbol("callback");
+    var kBuffers = /* @__PURE__ */ Symbol("buffers");
+    var kError = /* @__PURE__ */ Symbol("error");
     var windowBitsRegex = /^(?:[89]|1[0-5])$/;
     var zlibLimiter;
     var PerMessageDeflate2 = class {
@@ -135162,7 +132958,7 @@ var require_sender2 = __commonJS({
     var { EMPTY_BUFFER, kWebSocket, NOOP } = require_constants4();
     var { isBlob: isBlob2, isValidStatusCode } = require_validation2();
     var { mask: applyMask, toBuffer } = require_buffer_util2();
-    var kByteLength = Symbol("kByteLength");
+    var kByteLength = /* @__PURE__ */ Symbol("kByteLength");
     var maskBuffer = Buffer.alloc(4);
     var RANDOM_POOL_SIZE = 8 * 1024;
     var randomPool;
@@ -135650,14 +133446,14 @@ var require_event_target2 = __commonJS({
   "node_modules/ws/lib/event-target.js"(exports, module) {
     "use strict";
     var { kForOnEventAttribute, kListener } = require_constants4();
-    var kCode = Symbol("kCode");
-    var kData = Symbol("kData");
-    var kError = Symbol("kError");
-    var kMessage = Symbol("kMessage");
-    var kReason = Symbol("kReason");
-    var kTarget = Symbol("kTarget");
-    var kType = Symbol("kType");
-    var kWasClean = Symbol("kWasClean");
+    var kCode = /* @__PURE__ */ Symbol("kCode");
+    var kData = /* @__PURE__ */ Symbol("kData");
+    var kError = /* @__PURE__ */ Symbol("kError");
+    var kMessage = /* @__PURE__ */ Symbol("kMessage");
+    var kReason = /* @__PURE__ */ Symbol("kReason");
+    var kTarget = /* @__PURE__ */ Symbol("kTarget");
+    var kType = /* @__PURE__ */ Symbol("kType");
+    var kWasClean = /* @__PURE__ */ Symbol("kWasClean");
     var Event2 = class {
       /**
        * Create a new `Event`.
@@ -136060,7 +133856,7 @@ var require_websocket2 = __commonJS({
     } = require_event_target2();
     var { format: format2, parse: parse7 } = require_extension2();
     var { toBuffer } = require_buffer_util2();
-    var kAborted = Symbol("kAborted");
+    var kAborted = /* @__PURE__ */ Symbol("kAborted");
     var protocolVersions = [8, 13];
     var readyStates = ["CONNECTING", "OPEN", "CLOSING", "CLOSED"];
     var subprotocolRegex = /^[!#$%&'*+\-.0-9A-Z^_`|a-z~]+$/;
@@ -145884,7 +143680,7 @@ function fillGlobals(options) {
   return clone2;
 }
 var GOOGLE_GENAI_API_REVISION = "2026-05-20";
-var UNDICI_GLOBAL_DISPATCHER_SYMBOL$1 = Symbol.for("undici.globalDispatcher.1");
+var UNDICI_GLOBAL_DISPATCHER_SYMBOL$1 = /* @__PURE__ */ Symbol.for("undici.globalDispatcher.1");
 var GoogleGenAISecurityProvider = class {
   constructor(options) {
     this.options = options;
@@ -158077,7 +155873,7 @@ var LIBRARY_LABEL = `google-genai-sdk/${SDK_VERSION}`;
 var VERTEX_AI_API_DEFAULT_VERSION = "v1beta1";
 var defaultGoogleAiApiVersionOverride;
 var MULTI_REGIONAL_LOCATIONS = /* @__PURE__ */ new Set(["us", "eu"]);
-var UNDICI_GLOBAL_DISPATCHER_SYMBOL = Symbol.for("undici.globalDispatcher.1");
+var UNDICI_GLOBAL_DISPATCHER_SYMBOL = /* @__PURE__ */ Symbol.for("undici.globalDispatcher.1");
 function isNodeRuntime() {
   var _a2, _b;
   const globals = globalThis;
