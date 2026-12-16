@@ -32,6 +32,19 @@ import {
   type NovaState,
 } from './store.js';
 
+function resetRemainingSteps(workflow: Workflow, fromIndex: number, reason: string): void {
+  for (let idx = fromIndex + 1; idx < workflow.steps.length; idx++) {
+    const s = workflow.steps[idx] as WorkflowStep & { errorDetails?: string; approvalRequired?: boolean };
+    s.status = 'pending';
+    s.output = '';
+    s.logs = [`[PENDING] Halted prior to step: ${reason}`];
+    s.durationMs = 0;
+    s.tokensUsed = 0;
+    s.errorDetails = undefined;
+    s.approvalRequired = false;
+  }
+}
+
 async function executeWorkflowStepsFrom(
   state: NovaState,
   workflow: Workflow,
@@ -65,6 +78,7 @@ async function executeWorkflowStepsFrom(
       workflow.status = 'failed';
       workflow.lastRun = 'Just now';
       workflow.duration = `${((Date.now() - startTime) / 1000).toFixed(2)}s (Halted)`;
+      resetRemainingSteps(workflow, i, perm.reason);
 
       appendAuditLog(state, {
         agentName: agent.name,

@@ -116,3 +116,8 @@ GEMINI_API_KEY=your_key_here docker compose up --build
 ├── Dockerfile
 └── docker-compose.yml
 ```
+
+## Workflow Step State Reset Fix
+
+- Added `resetRemainingSteps` in `server/app.ts` to reset subsequent workflow steps (`status: 'pending'`, cleared `output`, halted `logs`, `durationMs: 0`, `tokensUsed: 0`, cleared `errorDetails`, `approvalRequired: false`) when an upstream step is blocked by RBAC/Zero-Trust or fails during execution.
+- Verified with `npm run lint` (`tsc --noEmit`), `npm test` (8/8 passing), and live UI execution on `http://localhost:3000`.
