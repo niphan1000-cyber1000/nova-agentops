@@ -6,9 +6,7 @@
 ![Gemini API](https://img.shields.io/badge/Gemini_API-@google%2Fgenai-4285F4?style=flat-square&logo=google&logoColor=white)
 ![CI](https://img.shields.io/badge/CI-lint%20%7C%20test%20%7C%20build-22C55E?style=flat-square)
 
-**Enterprise AI Agent Orchestration, Governance & Reliability Platform**
-
-NOVA AgentOps is a full-stack AI engineering platform demonstrating production multi-agent orchestration: server-side Gemini API execution, Zero-Trust RBAC tool permissions, Human-in-the-Loop approval gates, automated LLM-as-a-judge evaluation benchmarks, live telemetry tracing, and SHA-256 signed audit logs.
+Prototype multi-agent workflow platform (Gemini via server-side SDK) with role-based tool permissions, a human approval gate, LLM-as-a-judge evaluation, telemetry traces and a SHA-256 hashed audit log. Some dashboard content is seeded demo data (src/data/mockData.ts); live runs appear in /api/v1/telemetry/traces.
 
 ---
 
