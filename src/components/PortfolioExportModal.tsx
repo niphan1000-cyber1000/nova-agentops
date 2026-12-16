@@ -164,7 +164,7 @@ export function evaluateToolPermission(agentRole, toolName, toolPermissions) {
         </div>
 
         <div className="px-6 py-4 border-t border-slate-800 bg-slate-950/60 flex items-center justify-between text-xs text-slate-400">
-          <span>NOVA AgentOps • Release v1.0.0</span>
+          <span>NOVA AgentOps • Prototype v1.0.0</span>
           <button
             onClick={onClose}
             className="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-xl font-semibold cursor-pointer"

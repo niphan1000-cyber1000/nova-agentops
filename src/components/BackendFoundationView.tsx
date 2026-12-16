@@ -40,7 +40,7 @@ export const BackendFoundationView: React.FC = () => {
             <Server className="w-3.5 h-3.5" />
             <span>Phase 1 — Backend Foundation & PostgreSQL</span>
           </div>
-          <h1 className="text-3xl font-extrabold text-white">Enterprise Backend & DB Migration</h1>
+          <h1 className="text-3xl font-extrabold text-white">Prototype Backend & DB Migration</h1>
           <p className="text-slate-400 max-w-2xl text-sm leading-relaxed">
             FastAPI / Node.js Express backend connected to PostgreSQL 16 with JWT authentication, RBAC authorization, and relational migration schemas.
           </p>

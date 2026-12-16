@@ -37,7 +37,8 @@ function resetRemainingSteps(workflow: Workflow, fromIndex: number, reason: stri
     const s = workflow.steps[idx] as WorkflowStep & { errorDetails?: string; approvalRequired?: boolean };
     s.status = 'pending';
     s.output = '';
-    s.logs = [`[PENDING] Halted prior to step: ${reason}`];
+        const cleanReason = String(reason || "").replace(/\s+/g, " ").slice(0, 120);
+        s.logs = [`[PENDING] Halted: ${cleanReason}`];
     s.durationMs = 0;
     s.tokensUsed = 0;
     s.errorDetails = undefined;

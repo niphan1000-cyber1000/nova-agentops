@@ -34,7 +34,7 @@ async function startServer() {
 
   const port = Number(process.env.PORT || 3000);
   app.listen(port, '0.0.0.0', () => {
-    console.log(`NOVA AgentOps Enterprise Backend running on port ${port}`);
+    console.log(`NOVA AgentOps Prototype Backend running on port ${port}`);
   });
 }
 

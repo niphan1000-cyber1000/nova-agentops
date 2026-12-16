@@ -51,7 +51,7 @@ export const EnterpriseReleaseView: React.FC<EnterpriseReleaseViewProps> = ({
       const data = await res.json();
       if (!res.ok) {
         if (res.status === 401) {
-          onAuthRequired('Sign in as Admin to sign off Release v1.0.0.');
+          onAuthRequired('Sign in as Admin to sign off Prototype v1.0.0.');
         }
         setVerifyError(data.error || 'Release verification failed.');
       } else {
@@ -71,7 +71,7 @@ export const EnterpriseReleaseView: React.FC<EnterpriseReleaseViewProps> = ({
         <div className="space-y-3">
           <div className="inline-flex items-center space-x-2 bg-cyan-500/10 border border-cyan-500/30 px-3 py-1 rounded-full text-cyan-300 text-xs font-semibold">
             <Rocket className="w-3.5 h-3.5" />
-            <span>Phase 6 — Enterprise Release v1.0.0</span>
+            <span>Phase 6 — Enterprise Prototype v1.0.0</span>
           </div>
           <h1 className="text-3xl font-extrabold text-white">Production Release Sign-Off</h1>
           <p className="text-slate-400 max-w-2xl text-sm leading-relaxed">
@@ -84,7 +84,7 @@ export const EnterpriseReleaseView: React.FC<EnterpriseReleaseViewProps> = ({
           className="bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white px-5 py-3 rounded-xl text-xs font-bold shadow-lg shadow-cyan-500/20 border border-cyan-400/30 flex items-center space-x-2 cursor-pointer transition-all disabled:opacity-50"
         >
           <RefreshCw className={`w-4 h-4 ${verifying ? 'animate-spin' : ''}`} />
-          <span>{verifying ? 'Running Live Checks...' : 'Verify & Sign-Off Release v1.0.0'}</span>
+          <span>{verifying ? 'Running Live Checks...' : 'Verify & Sign-Off Prototype v1.0.0'}</span>
         </button>
       </div>
 
