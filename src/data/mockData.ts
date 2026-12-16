@@ -189,7 +189,7 @@ export const initialWorkflows: Workflow[] = [
         input: 'Analyze slow query log on audit_logs(organization_id, timestamp) and propose safe concurrent index DDL.',
         output: 'Identified missing composite index on audit_logs(organization_id, timestamp).',
         logs: ['Connected to read replica', 'Analyzed EXPLAIN ANALYZE output', 'Formulated DDL migration statement'],
-        durationMs: 1120,
+        durationMs: 0,
         tokensUsed: 620,
         approvalRequired: false,
         toolCalled: 'github_api',

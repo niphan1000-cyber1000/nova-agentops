@@ -195,7 +195,9 @@ async function executeWorkflowStepsFrom(
       step.logs = [`[ERROR] ${message}`];
       workflow.status = 'failed';
       workflow.lastRun = 'Just now';
-      workflow.duration = `${((Date.now() - startTime) / 1000).toFixed(2)}s (Failed)`;
+      const failedDurationMs = Math.max(0, Math.round((Date.now() - startTime)));
+      workflow.duration = `${(failedDurationMs / 1000).toFixed(2)}s (Failed)`;
+      step.durationMs = failedDurationMs;
       step.tokensUsed = 0;
       resetRemainingSteps(workflow, i, message);
 
