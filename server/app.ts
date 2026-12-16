@@ -196,6 +196,8 @@ async function executeWorkflowStepsFrom(
       workflow.status = 'failed';
       workflow.lastRun = 'Just now';
       workflow.duration = `${((Date.now() - startTime) / 1000).toFixed(2)}s (Failed)`;
+      step.tokensUsed = 0;
+      resetRemainingSteps(workflow, i, message);
 
       appendAuditLog(state, {
         agentName: agent.name,
